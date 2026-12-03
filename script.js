@@ -820,132 +820,22 @@ function copyCodeFallback(text) {
 }
 
 function descargarPDF() {
-    // Evita lanzar varias generaciones a la vez por dobles clics
+    // La impresión nativa conserva el texto seleccionable y buscable.
+    // En el diálogo del navegador, el usuario debe elegir "Guardar como PDF".
     if (descargarPDF.enCurso) return;
-
-    // Si la librería no se ha cargado (p. ej. sin conexión), se usa la impresión del navegador
-    if (typeof html2pdf === 'undefined') {
-        alert('No se ha podido cargar la librería html2pdf (¿sin conexión a Internet?).\n' +
-              'Se abrirá el diálogo de impresión: elige "Guardar como PDF".');
-        window.print();
-        return;
-    }
-
-    // Seleccionamos el contenedor principal de la página
-    const origen = document.querySelector('.main-content') || document.querySelector('main') || document.body;
-
-    // Con la página abierta como archivo local (file://), Chrome bloquea la exportación
-    // del canvas si contiene imágenes. En ese caso se ofrece generar sin imágenes o imprimir.
-    let omitirImagenes = false;
-    if (location.protocol === 'file:' && origen.querySelector('img, canvas, svg image')) {
-        const sinImagenes = confirm(
-            'La página está abierta como archivo local (file://) y Chrome no permite incluir sus imágenes en el PDF.\n\n' +
-            'Aceptar → descargar el PDF SIN imágenes.\n' +
-            'Cancelar → abrir el diálogo de impresión ("Guardar como PDF") CON imágenes.');
-        if (!sinImagenes) {
-            window.print();
-            return;
-        }
-        omitirImagenes = true;
-    }
-
-    // Obtenemos el título de la página o del recurso para nombrar el PDF
-    const tituloDoc = document.title.replace(/[^a-zA-Z0-9_-]/g, "_");
-    const nombreArchivo = `${tituloDoc}.pdf`;
-
-    const opciones = {
-        margin:       [15, 10, 18, 10], // [superior, izquierdo, inferior, derecho] en mm
-        filename:     nombreArchivo,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  {
-            scale: 2,
-            useCORS: true,
-            letterRendering: true,
-            scrollX: 0,
-            scrollY: 0,
-            ignoreElements: el =>
-                (el.classList && (el.classList.contains('headerlink') || el.classList.contains('copy-btn'))) ||
-                (omitirImagenes && ['IMG', 'CANVAS', 'IMAGE', 'image'].includes(el.tagName))
-        },
-        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        
-        // REGLAS CLAVE PARA EVITAR CORTES SIN CREAR PÁGINAS VACÍAS:
-        // No forzamos avoid en encabezados para evitar saltos de página artificiales entre apartados.
-        pagebreak:    { 
-            mode: ['css', 'legacy'], 
-            avoid: ['table', 'img', 'figure', 'tr'] 
-        }
-    };
-
     descargarPDF.enCurso = true;
 
-    // Abrimos temporalmente los desplegables para que su contenido salga en el PDF
-    const cerrados = Array.from(origen.querySelectorAll('details:not([open])'));
-    cerrados.forEach(d => { d.open = true; });
-
-    // Preparamos el elemento de origen directamente aplicándole la clase de exportación
-    // Esto garantiza que html2pdf capture el documento auténtico una sola vez, sin duplicarlo ni fragmentarlo
-    origen.classList.add('pdf-export');
-
-    // Ocultar botones y enlaces auxiliares durante la exportación
-    const botonesOcultar = Array.from(origen.querySelectorAll('.copy-btn, button, .headerlink'));
-    botonesOcultar.forEach(el => { el.dataset.prevDisplay = el.style.display; el.style.display = 'none'; });
-
-    // Recortar espacios y saltos de línea superfluos dentro de bloques de código
-    const codigosTrim = [];
-    origen.querySelectorAll('pre code, pre').forEach(el => {
-        if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
-            codigosTrim.push({ el, original: el.textContent });
-            el.textContent = el.textContent.trim();
-        }
-    });
+    const cerrados = Array.from(document.querySelectorAll('details:not([open])'));
+    cerrados.forEach(detalle => { detalle.open = true; });
 
     const restaurar = () => {
-        origen.classList.remove('pdf-export');
-        botonesOcultar.forEach(el => { el.style.display = el.dataset.prevDisplay || ''; });
-        codigosTrim.forEach(item => { item.el.textContent = item.original; });
-        cerrados.forEach(d => { d.open = false; });
+        cerrados.forEach(detalle => { detalle.open = false; });
         descargarPDF.enCurso = false;
+        window.removeEventListener('afterprint', restaurar);
     };
 
-    // Generar el PDF directamente desde el origen limpio
-    html2pdf().set(opciones).from(origen).toPdf().get('pdf').then(pdf => {
-        const totalPages = pdf.internal.getNumberOfPages();
-        const tituloOriginal = document.title;
-
-        for (let i = 1; i <= totalPages; i++) {
-            pdf.setPage(i);
-            pdf.setFont("helvetica", "normal");
-            pdf.setFontSize(9);
-            pdf.setTextColor(100, 100, 100);
-
-            // --- ENCABEZADO ---
-            pdf.text(tituloOriginal, 10, 8);
-            pdf.setLineWidth(0.2);
-            pdf.line(10, 10, pdf.internal.pageSize.getWidth() - 10, 10);
-
-            // --- PIE DE PÁGINA ---
-            const anchoPagina = pdf.internal.pageSize.getWidth();
-            const altoPagina = pdf.internal.pageSize.getHeight();
-            pdf.line(10, altoPagina - 14, anchoPagina - 10, altoPagina - 14);
-            pdf.text(`Página ${i} de ${totalPages}`, anchoPagina - 10, altoPagina - 9, { align: "right" });
-            pdf.text("Curso 2026/2027", 10, altoPagina - 9);
-        }
-
-        return pdf;
-    }).save(nombreArchivo).then(restaurar).catch(err => {
-        restaurar();
-        console.error('Error al generar el PDF:', err);
-        const local = location.protocol === 'file:';
-        const motivo = local
-            ? 'La página se ha abierto como archivo local (file://) y el navegador bloquea la captura de imágenes.\n' +
-              'Ábrela desde un servidor web (p. ej. Live Server o "python3 -m http.server").\n\n'
-            : '';
-        if (confirm('No se ha podido generar el PDF.\n\n' + motivo +
-                    '¿Quieres abrir el diálogo de impresión para "Guardar como PDF"?')) {
-            window.print();
-        }
-    });
+    window.addEventListener('afterprint', restaurar);
+    window.print();
 }
 
 

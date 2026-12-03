@@ -1415,9 +1415,24 @@ body > footer {
     a[download],
     button,
     .copy-btn,
-    .headerlink,
+    .headerlink {
+        display: none !important;
+    }
+
     summary,
     .summary-title {
+        display: flex !important;
+        min-height: 0 !important;
+        padding: 0.25rem 0 !important;
+        border: none !important;
+        background: transparent !important;
+        font-size: 1.1rem !important;
+        box-shadow: none !important;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    summary::after {
         display: none !important;
     }
 
