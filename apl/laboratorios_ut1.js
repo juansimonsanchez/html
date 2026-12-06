@@ -26,16 +26,27 @@
         return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     }
 
-    /* ---------- Inyección al final del article de una sección ---------- */
-    function inyectarEnSeccion(sectionId, html) {
-        const det = document.getElementById(sectionId);
-        if (!det) return null;
-        const art = det.querySelector('article.box-card') || det.querySelector('.box-card');
-        if (!art) return null;
+    function codeHtmlTags(s) {
+        const escaped = esc(s);
+        if (/^textarea$/i.test(String(s))) return `<code>${escaped}</code>`;
+        return escaped.replace(/(&lt;\/?[a-z][a-z0-9:-]*&gt;)/gi, '<code>$1</code>');
+    }
+
+    /* ---------- Inserción en el punto de teoría correspondiente ---------- */
+    function inyectarEnPunto(slotId, html) {
+        const slot = document.getElementById(slotId);
+        if (!slot) {
+            console.error(`No se encontró el punto de inserción ${slotId}.`);
+            return null;
+        }
         const wrap = document.createElement('div');
         wrap.innerHTML = html.trim();
         const node = wrap.firstElementChild;
-        art.appendChild(node);
+        if (!node) {
+            console.error(`No se pudo crear el laboratorio para ${slotId}.`);
+            return null;
+        }
+        slot.replaceWith(node);
         return node;
     }
 
@@ -103,7 +114,7 @@
                 <div class="lab-row-between">
                     <span class="lab-case-title">${esc(c.title)}</span>
                     <div class="lab-btn-group">
-                        ${c.opts.map(o => `<button type="button" class="lab-btn lab-btn-choice" data-hcase="${c.id}" data-hpick="${esc(o)}">${esc(o)}</button>`).join('')}
+                        ${c.opts.map(o => `<button type="button" class="lab-btn lab-btn-choice" data-hcase="${c.id}" data-hpick="${esc(o)}">${codeHtmlTags(o)}</button>`).join('')}
                     </div>
                 </div>
                 <div id="lab-hfb-${c.id}" class="lab-feedback hidden"></div>
@@ -198,7 +209,7 @@
                 if (!item || !fb) return;
                 const ok = item.best === cBtn.dataset.hpick;
                 fb.className = `lab-feedback ${ok ? 'fb-ok' : 'fb-warn'}`;
-                fb.innerHTML = `<strong>${ok ? '✔ ¡Correcto!' : '💡 Revisa la teoría:'}</strong> La opción adecuada es <code>${esc(item.best)}</code>. ${esc(item.reason)}`;
+                fb.innerHTML = `<strong>${ok ? '✔ ¡Correcto!' : '💡 Revisa la teoría:'}</strong> La opción adecuada es ${codeHtmlTags(item.best)}. ${codeHtmlTags(item.reason)}`;
                 return;
             }
             const pBtn = e.target.closest('button[data-hpreset]');
@@ -212,12 +223,129 @@
     }
 
     /* =====================================================================
-       LAB 2 (HTML5): Generador de Enlaces, Imágenes y Controles (Sec. 6)
+       LAB 2 (HTML5): Generador de Tablas (Sec. 6.5)
+       ===================================================================== */
+    function htmlLabTablas() {
+        return `
+        <div class="lab-box lab-purple" id="lab-html-table">
+            <span class="lab-tag tag-purple">Laboratorio 2 · HTML5</span>
+            <h4 class="lab-title">Generador de Tablas HTML</h4>
+            <p class="lab-desc">Define el número total de filas y columnas. Si activas la cabecera, la primera fila se genera con elementos <code>&lt;th&gt;</code>; las filas indicadas incluyen esa cabecera.</p>
+            <div class="lab-grid-3 lab-table-controls">
+                <div>
+                    <label class="lab-desc" for="lab-table-rows">Filas totales (1-20)</label>
+                    <input type="number" class="lab-input lab-w-sm" id="lab-table-rows" min="1" max="20" step="1" value="3">
+                </div>
+                <div>
+                    <label class="lab-desc" for="lab-table-columns">Columnas (1-20)</label>
+                    <input type="number" class="lab-input lab-w-sm" id="lab-table-columns" min="1" max="20" step="1" value="3">
+                </div>
+                <label class="lab-desc lab-table-header-control">
+                    <input type="checkbox" id="lab-table-header" checked>
+                    Usar la primera fila como cabecera
+                </label>
+            </div>
+            <p class="lab-desc hidden" id="lab-table-error" role="status"></p>
+            <div class="lab-grid-2">
+                <div class="lab-card">
+                    <p class="lab-label">Código HTML generado</p>
+                    <pre class="lab-console lab-table-code" id="lab-table-output" aria-live="polite"></pre>
+                </div>
+                <div class="lab-card">
+                    <p class="lab-label">Previsualización de la tabla</p>
+                    <div class="lab-table-preview" id="lab-table-preview" aria-label="Previsualización de la tabla generada"></div>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function initLabTablas() {
+        const rowsInput = document.getElementById('lab-table-rows');
+        const columnsInput = document.getElementById('lab-table-columns');
+        const headerInput = document.getElementById('lab-table-header');
+        const output = document.getElementById('lab-table-output');
+        const preview = document.getElementById('lab-table-preview');
+        const error = document.getElementById('lab-table-error');
+        if (!rowsInput || !columnsInput || !headerInput || !output || !preview || !error) return;
+
+        const generar = () => {
+            const rows = rowsInput.valueAsNumber;
+            const columns = columnsInput.valueAsNumber;
+            if (!Number.isInteger(rows) || rows < 1 || rows > 20 ||
+                !Number.isInteger(columns) || columns < 1 || columns > 20) {
+                error.textContent = 'Introduce entre 1 y 20 filas y columnas.';
+                error.classList.remove('hidden');
+                output.textContent = '';
+                preview.replaceChildren();
+                return;
+            }
+
+            error.textContent = '';
+            error.classList.add('hidden');
+            const lines = ['<table>'];
+            const firstBodyRow = headerInput.checked ? 2 : 1;
+
+            if (headerInput.checked) {
+                lines.push('    <thead>', '        <tr>');
+                for (let column = 1; column <= columns; column++) {
+                    lines.push(`            <th scope="col">Cabecera ${column}</th>`);
+                }
+                lines.push('        </tr>', '    </thead>');
+            }
+
+            if (firstBodyRow <= rows) {
+                lines.push('    <tbody>');
+                for (let row = firstBodyRow; row <= rows; row++) {
+                    lines.push('        <tr>');
+                    for (let column = 1; column <= columns; column++) {
+                        lines.push(`            <td>Fila ${row}, columna ${column}</td>`);
+                    }
+                    lines.push('        </tr>');
+                }
+                lines.push('    </tbody>');
+            }
+
+            lines.push('</table>');
+            output.textContent = lines.join('\n');
+
+            const table = document.createElement('table');
+            if (headerInput.checked) {
+                const thead = table.createTHead();
+                const headerRow = thead.insertRow();
+                for (let column = 1; column <= columns; column++) {
+                    const cell = document.createElement('th');
+                    cell.scope = 'col';
+                    cell.textContent = `Cabecera ${column}`;
+                    headerRow.appendChild(cell);
+                }
+            }
+
+            if (firstBodyRow <= rows) {
+                const tbody = table.createTBody();
+                for (let row = firstBodyRow; row <= rows; row++) {
+                    const tableRow = tbody.insertRow();
+                    for (let column = 1; column <= columns; column++) {
+                        const cell = tableRow.insertCell();
+                        cell.textContent = `Fila ${row}, columna ${column}`;
+                    }
+                }
+            }
+            preview.replaceChildren(table);
+        };
+
+        rowsInput.addEventListener('input', generar);
+        columnsInput.addEventListener('input', generar);
+        headerInput.addEventListener('change', generar);
+        generar();
+    }
+
+    /* =====================================================================
+       LAB 3 (HTML5): Generador de Enlaces, Imágenes y Controles (Sec. 6)
        ===================================================================== */
     function htmlLabEnlacesForm() {
         return `
         <div class="lab-box lab-sky" id="lab-html-gen">
-            <span class="lab-tag tag-sky">Laboratorio 2 · HTML5</span>
+            <span class="lab-tag tag-sky">Laboratorio 3 · HTML5</span>
             <h4 class="lab-title">Constructor de Enlaces (<code>&lt;a&gt;</code>) y Controles de Formulario (<code>&lt;form&gt;</code>)</h4>
             <p class="lab-desc">Configura los atributos y comprueba el código HTML5 exacto que necesita el navegador.</p>
             <div class="lab-grid-2">
@@ -301,12 +429,12 @@
     }
 
     /* =====================================================================
-       LAB 3 (CSS3): Colores (RGB <-> Hex) y Prioridad de Estilos (Sec. 7)
+       LAB 4 (CSS3): Colores (RGB <-> Hex) y Prioridad de Estilos (Sec. 7)
        ===================================================================== */
     function htmlLabCssColoresPrioridad() {
         return `
         <div class="lab-box lab-emerald" id="lab-css-prio">
-            <span class="lab-tag tag-emerald">Laboratorio 3 · CSS3</span>
+            <span class="lab-tag tag-emerald">Laboratorio 4 · CSS3</span>
             <h4 class="lab-title">Conversor de Colores (RGB &harr; Hexadecimal) y Cascada de Prioridad</h4>
             <p class="lab-desc">Convierte componentes RGB (0-255) a hexadecimal y comprueba qué declaración CSS prevalece cuando varias afectan al mismo elemento.</p>
             <div class="lab-grid-2">
@@ -421,12 +549,12 @@
     }
 
     /* =====================================================================
-       LAB 4 (CSS3): Modelo de Caja (Box Model) y Shorthand (Sec. 7)
+       LAB 6 (CSS3): Modelo de Caja (Box Model) y Shorthand (Sec. 7)
        ===================================================================== */
     function htmlLabBoxShorthand() {
         return `
         <div class="lab-box lab-amber" id="lab-css-box">
-            <span class="lab-tag tag-amber">Laboratorio 4 · CSS3</span>
+            <span class="lab-tag tag-amber">Laboratorio 6 · CSS3</span>
             <h4 class="lab-title">Calculadora del Modelo de Caja (<code>box-sizing</code>) y Propiedades Shorthand</h4>
             <p class="lab-desc">Compara cómo cambia el ancho real con <code>content-box</code> vs <code>border-box</code> y desglosa valores abreviados de <code>margin</code> / <code>padding</code> en sentido horario.</p>
             <div class="lab-grid-2">
@@ -773,16 +901,18 @@
 
     /* ---------- Inicialización ---------- */
     window.addEventListener('DOMContentLoaded', () => {
-        inyectarEnSeccion('page-section-8', htmlLabHtml5());
-        inyectarEnSeccion('page-section-8', htmlLabEnlacesForm());
-        inyectarEnSeccion('page-section-9', htmlLabCssColoresPrioridad());
-        inyectarEnSeccion('page-section-9', htmlLabBoxShorthand());
-        inyectarEnSeccion('page-section-9', htmlLabSelectoresPos());
+        inyectarEnPunto('lab-slot-html-semantics', htmlLabHtml5());
+        inyectarEnPunto('lab-slot-html-tables', htmlLabTablas());
+        inyectarEnPunto('lab-slot-html-forms', htmlLabEnlacesForm());
+        inyectarEnPunto('lab-slot-css-colors', htmlLabCssColoresPrioridad());
+        inyectarEnPunto('lab-slot-css-selectors-position', htmlLabSelectoresPos());
+        inyectarEnPunto('lab-slot-css-box-model', htmlLabBoxShorthand());
 
         const main = document.querySelector('main');
         if (main) main.insertAdjacentHTML('beforeend', htmlTest());
 
         initLabHtml5();
+        initLabTablas();
         initLabEnlacesForm();
         initLabCssColoresPrioridad();
         initLabBoxShorthand();

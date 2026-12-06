@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     prepareSectionSummaries();
     enhancePageChrome();
     enhanceCodeBlocks();
+    highlightCodeBlocks();
 
     const navList = document.querySelector('.main-nav .nav-list');
     if (navList) {
@@ -344,7 +345,7 @@ function prepareSectionSummaries() {
         const headingIds = [];
         const permalinkLinks = [];
         detail.querySelectorAll('article h1').forEach(heading => {
-            if (heading.closest('details') !== detail) return;
+            if (heading.closest('details') !== detail || heading.closest('.lesson-preview')) return;
             [heading, ...heading.querySelectorAll('[id]')].forEach(element => {
                 if (element.id && !headingIds.includes(element.id)) headingIds.push(element.id);
             });
@@ -473,6 +474,9 @@ function detectCodeExtension(pre) {
     }
 
     const source = code.textContent.trim();
+    if (/^\s*(?:salida esperada|resultado esperado|output|expected output)\b/i.test(source)) {
+        return 'txt';
+    }
     if (/^\s*#\s*include\s*</m.test(source) ||
         /^\s*(?:public\s+class|public\s+static\s+void\s+main|System\.out\.)/m.test(source)) {
         return /^\s*#\s*include\s*</m.test(source) ? 'c' : 'java';
@@ -481,13 +485,19 @@ function detectCodeExtension(pre) {
         /^\s*(?:sudo\s|apt(?:-get)?\s|systemctl\s|docker\s|chmod\s|chown\s|mkdir\s|cd\s|grep\s|curl\s|wget\s)/m.test(source)) {
         return 'sh';
     }
+    if (/^\s*DELIMITER\b/im.test(source) ||
+        /^\s*(?:CREATE|DROP)\s+(?:PROCEDURE|FUNCTION|TRIGGER|EVENT)\b/im.test(source)) {
+        return 'sql';
+    }
+    if (/^\s*(?:START TRANSACTION|COMMIT|ROLLBACK|SAVEPOINT|RELEASE SAVEPOINT|SET (?:GLOBAL|SESSION|@@)|(?:CHANGE|START|STOP) (?:MASTER|REPLICATION)|LOAD MYSQL|SAVE MYSQL)\b/im.test(source)) {
+        return 'sql';
+    }
     const heading = getCodeHeading(pre);
     if (/\b(?:sql|mysql|dml|consultas?|subconsultas?)\b/i.test(heading) &&
         /^\s*(?:--|#)|^\s*(?:\d+\.\s*)?(?:SELECT|FROM|JOIN|WHERE|INSERT|CREATE|UPDATE|DELETE)\b/im.test(source)) {
         return 'sql';
     }
-    if (/^\s*(?:SELECT|WITH|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|USE|SHOW)\b/im.test(source) &&
-        /\b(?:FROM|INTO|TABLE|DATABASE|WHERE|JOIN|SET|VALUES)\b/i.test(source)) {
+    if (/^\s*(?:SELECT|WITH|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|USE|SHOW|DESC|DESCRIBE|EXPLAIN|SET|CALL|GRANT|REVOKE|RENAME|TRUNCATE|LOCK|UNLOCK|DECLARE|BEGIN|INSTALL|UNINSTALL|ANALYZE|OPTIMIZE|REPAIR|FLUSH|RESET|PURGE|KILL|BINLOG|PREPARE|EXECUTE|DEALLOCATE)\b/im.test(source)) {
         return 'sql';
     }
     if (/^\s*#!.*\bpython\b/m.test(source) ||
@@ -610,6 +620,159 @@ function shouldHideCodeFileChrome(pre, container) {
     if (!source) return false;
     if (isShellScriptBlock(source) || isCompleteHtmlBlock(source)) return false;
     return isTerminalCommandBlock(source) || isHtmlSnippetBlock(source) || isCssExampleBlock(source);
+}
+
+function escapeCodeHtml(value) {
+    return value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function highlightSql(code, source) {
+    const keywords = new Set([
+        'SELECT', 'DISTINCT', 'ALL', 'FROM', 'WHERE', 'JOIN', 'INNER', 'LEFT', 'RIGHT',
+        'FULL', 'OUTER', 'CROSS', 'NATURAL', 'ON', 'USING', 'GROUP', 'BY', 'HAVING',
+        'ORDER', 'ASC', 'DESC', 'LIMIT', 'OFFSET', 'UNION', 'INSERT', 'INTO', 'VALUES',
+        'UPDATE', 'SET', 'DELETE', 'CREATE', 'ALTER', 'DROP', 'DATABASE', 'TABLE',
+        'USE', 'SHOW', 'DESCRIBE', 'TRUNCATE', 'AS', 'AND', 'OR', 'NOT', 'NULL',
+        'IS', 'IN', 'BETWEEN', 'LIKE', 'EXISTS', 'ANY', 'SOME', 'CASE', 'WHEN',
+        'THEN', 'ELSE', 'END', 'IF', 'PRIMARY', 'KEY', 'FOREIGN', 'REFERENCES',
+        'CONSTRAINT', 'UNIQUE', 'CHECK', 'DEFAULT', 'CASCADE', 'RESTRICT', 'ENGINE',
+        'TRUE', 'FALSE', 'CURRENT_TIMESTAMP', 'DELIMITER', 'PROCEDURE', 'FUNCTION',
+        'TRIGGER', 'EVENT', 'BEGIN', 'DECLARE', 'CURSOR', 'FOR', 'EACH', 'ROW',
+        'BEFORE', 'AFTER', 'OUT', 'INOUT', 'RETURNS', 'RETURN', 'DETERMINISTIC',
+        'READS', 'MODIFIES', 'DATA', 'HANDLER', 'CONTINUE', 'EXIT', 'SIGNAL',
+        'SQLSTATE', 'RESIGNAL', 'LEAVE', 'ITERATE', 'LOOP', 'WHILE', 'REPEAT',
+        'UNTIL', 'DO', 'OPEN', 'FETCH', 'CLOSE', 'NEW', 'OLD', 'CALL', 'TRANSACTION',
+        'START', 'COMMIT', 'ROLLBACK', 'SAVEPOINT', 'RELEASE', 'GRANT', 'REVOKE',
+        'TO', 'VIEW', 'INDEX', 'COLUMN', 'DEFINER', 'INSTALL', 'UNINSTALL', 'ANALYZE',
+        'OPTIMIZE', 'REPAIR', 'FLUSH', 'RESET', 'PURGE', 'KILL', 'BINLOG', 'PREPARE',
+        'EXECUTE', 'DEALLOCATE', 'PERSIST', 'GLOBAL', 'SESSION', 'USER', 'ROLE'
+    ]);
+    const types = new Set([
+        'INT', 'SMALLINT', 'TINYINT', 'BIGINT', 'DECIMAL', 'NUMERIC', 'FLOAT',
+        'DOUBLE', 'VARCHAR', 'CHAR', 'TEXT', 'DATE', 'DATETIME', 'TIMESTAMP',
+        'TIME', 'BOOLEAN', 'BLOB', 'UNSIGNED'
+    ]);
+    const pattern = /(\/\*[\s\S]*?\*\/|--[^\r\n]*|#[^\r\n]*|'(?:''|[^'])*'|"(?:""|[^"])*"|`(?:``|[^`])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][\w]*\b)/g;
+    let output = '';
+    let lastIndex = 0;
+
+    for (const match of source.matchAll(pattern)) {
+        output += escapeCodeHtml(source.slice(lastIndex, match.index));
+        const token = match[0];
+        const upper = token.toUpperCase();
+        let className = '';
+        if (token.startsWith('/*') || token.startsWith('--') || token.startsWith('#')) className = 'token comment';
+        else if (/^['"`]/.test(token)) className = 'token string';
+        else if (/^\d/.test(token)) className = 'token number';
+        else if (keywords.has(upper)) className = 'token keyword';
+        else if (types.has(upper)) className = 'token type';
+        else if (source.slice(match.index + token.length).trimStart().startsWith('(')) className = 'token function';
+        output += className
+            ? `<span class="${className}">${escapeCodeHtml(token)}</span>`
+            : escapeCodeHtml(token);
+        lastIndex = match.index + token.length;
+    }
+    code.innerHTML = output + escapeCodeHtml(source.slice(lastIndex));
+}
+
+function highlightHtml(code, source) {
+    const pattern = /(<!--[\s\S]*?-->|<!DOCTYPE[^>]*>|<\/?[A-Za-z][\w:-]*(?:\s|\/?>)|\/?>|\b[A-Za-z_:][\w:.-]*(?=\s*=)|"[^"]*"|'[^']*')/gi;
+    let output = '';
+    let lastIndex = 0;
+    for (const match of source.matchAll(pattern)) {
+        output += escapeCodeHtml(source.slice(lastIndex, match.index));
+        const token = match[0];
+        let className = 'token';
+        if (token.startsWith('<!--')) className += ' comment';
+        else if (/^<!doctype/i.test(token)) className += ' doctype';
+        else if (/^<\/?[A-Za-z]/.test(token)) className += ' tag';
+        else if (/^["']/.test(token)) className += ' string';
+        else if (/^[A-Za-z_:]/.test(token)) className += ' attribute';
+        else className += ' punctuation';
+        output += `<span class="${className}">${escapeCodeHtml(token)}</span>`;
+        lastIndex = match.index + token.length;
+    }
+    code.innerHTML = output + escapeCodeHtml(source.slice(lastIndex));
+}
+
+function highlightCss(code, source) {
+    const pattern = /(\/\*[\s\S]*?\*\/|#[0-9A-Fa-f]{3,8}\b|@"?[\w-]+"?|@[A-Za-z-]+|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|deg)?\b|--[\w-]+|[.#]?[A-Za-z_][\w-]*(?=\s*\{|,|:)|(?<=[:\s])(?:[A-Za-z-]+)(?=\s*:))/g;
+    let output = '';
+    let lastIndex = 0;
+    for (const match of source.matchAll(pattern)) {
+        output += escapeCodeHtml(source.slice(lastIndex, match.index));
+        const token = match[0];
+        let className = 'token';
+        if (token.startsWith('/*')) className += ' comment';
+        else if (/^['"]/.test(token)) className += ' string';
+        else if (/^#/.test(token)) className += ' number';
+        else if (/^@/.test(token)) className += ' keyword';
+        else if (/^--/.test(token)) className += ' variable';
+        else if (/^\d/.test(token)) className += ' number';
+        else if (/^[.#]/.test(token)) className += ' selector';
+        else className += ' property';
+        output += `<span class="${className}">${escapeCodeHtml(token)}</span>`;
+        lastIndex = match.index + token.length;
+    }
+    code.innerHTML = output + escapeCodeHtml(source.slice(lastIndex));
+}
+
+function highlightPython(code, source) {
+    const keywords = new Set([
+        'and', 'as', 'assert', 'async', 'await', 'break', 'class', 'continue', 'def',
+        'del', 'elif', 'else', 'except', 'False', 'finally', 'for', 'from', 'global',
+        'if', 'import', 'in', 'is', 'lambda', 'None', 'nonlocal', 'not', 'or', 'pass',
+        'raise', 'return', 'True', 'try', 'while', 'with', 'yield', 'match', 'case'
+    ]);
+    const builtins = new Set([
+        'print', 'len', 'range', 'enumerate', 'zip', 'map', 'filter', 'sorted', 'sum',
+        'min', 'max', 'int', 'float', 'str', 'bool', 'list', 'tuple', 'dict', 'set',
+        'open', 'input', 'type', 'isinstance', 'super'
+    ]);
+    const pattern = /(#[^\r\n]*|'''[\s\S]*?'''|"""[\s\S]*?"""|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:0[xX][0-9A-Fa-f]+|\d+(?:\.\d+)?)\b|\b[A-Za-z_][\w]*\b|@[A-Za-z_][\w]*)/g;
+    let output = '';
+    let lastIndex = 0;
+    for (const match of source.matchAll(pattern)) {
+        output += escapeCodeHtml(source.slice(lastIndex, match.index));
+        const token = match[0];
+        let className = '';
+        if (token.startsWith('#')) className = 'token comment';
+        else if (/^(?:'''|"""|'|")/.test(token)) className = 'token string';
+        else if (/^\d|^0[xX]/.test(token)) className = 'token number';
+        else if (keywords.has(token)) className = 'token keyword';
+        else if (builtins.has(token)) className = 'token builtin';
+        else if (token.startsWith('@')) className = 'token decorator';
+        else if (source.slice(match.index + token.length).trimStart().startsWith('(')) className = 'token function';
+        output += className
+            ? `<span class="${className}">${escapeCodeHtml(token)}</span>`
+            : escapeCodeHtml(token);
+        lastIndex = match.index + token.length;
+    }
+    code.innerHTML = output + escapeCodeHtml(source.slice(lastIndex));
+}
+
+function highlightCodeBlocks() {
+    document.querySelectorAll('main pre code').forEach((code) => {
+        if (code.dataset.syntaxHighlighted === 'true') return;
+        const source = code.textContent;
+        if (!source.trim()) return;
+        const pre = code.closest('pre');
+        const explicitLanguage = `${code.className} ${pre?.className || ''} ${pre?.dataset.language || ''}`
+            .match(/\b(?:language|lang)-([\w+#.-]+)/i);
+        const language = explicitLanguage
+            ? explicitLanguage[1].toLowerCase()
+            : detectCodeExtension(pre);
+        if (language === 'sql') highlightSql(code, source);
+        else if (language === 'html' || language === 'xml') highlightHtml(code, source);
+        else if (language === 'css') highlightCss(code, source);
+        else if (language === 'py' || language === 'python') highlightPython(code, source);
+        else return;
+        code.classList.add(`language-${language === 'py' ? 'python' : language}`);
+        code.dataset.syntaxHighlighted = 'true';
+    });
 }
 
 function enhanceCodeBlocks() {

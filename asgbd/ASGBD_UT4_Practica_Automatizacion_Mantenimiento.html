@@ -104,31 +104,31 @@
 <h2 id="a2-consideraciones-previas">2. CONSIDERACIONES PREVIAS</h2>
 <p>Antes de comenzar, debes simular el ecosistema de la base de datos
                 empresarial ejecutando la siguiente estructura:</p>
-<p>CREATE DATABASE IF NOT EXISTS almeria_emarket;<br>
+<p><code>CREATE DATABASE</code> <code>IF</code> NOT EXISTS almeria_emarket;<br>
                 USE almeria_emarket;<br>
                 <br>
                 -- Tabla 1: Tabla transaccional crítica que sufre gran
                 fragmentación<br>
-                CREATE TABLE pedidos (<br>
-                id_pedido INT AUTO_INCREMENT PRIMARY KEY,<br>
-                fecha_pedido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,<br>
+                <code>CREATE TABLE</code> pedidos (<br>
+                id_pedido INT AUTO_INCREMENT <code>PRIMARY KEY</code>,<br>
+                fecha_pedido TIMESTAMP <code>DEFAULT</code> CURRENT_TIMESTAMP,<br>
                 cliente_email VARCHAR(100),<br>
                 total DECIMAL(10,2)<br>
                 );<br>
                 <br>
                 -- Tabla 2: Tabla de configuración de sistema (objetivo de
                 seguridad)<br>
-                CREATE TABLE configuracion_tienda (<br>
-                parametro VARCHAR(50) PRIMARY KEY,<br>
+                <code>CREATE TABLE</code> configuracion_tienda (<br>
+                parametro VARCHAR(50) <code>PRIMARY KEY</code>,<br>
                 valor VARCHAR(100),<br>
-                ultima_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE
+                ultima_modificacion TIMESTAMP <code>DEFAULT</code> CURRENT_TIMESTAMP <code>ON</code> <code>UPDATE</code>
                 CURRENT_TIMESTAMP,<br>
                 modificado_por VARCHAR(100)<br>
                 );<br>
                 <br>
                 -- Insertar configuración por defecto<br>
-                INSERT INTO configuracion_tienda (parametro, valor, modificado_por)
-                VALUES<br>
+                <code>INSERT INTO</code> configuracion_tienda (parametro, valor, modificado_por)
+                <code>VALUES</code><br>
                 ('MANTENIMIENTO_MODE', 'FALSE', 'root@localhost'),<br>
                 ('DESCUENTO_GLOBAL', '10%', 'root@localhost');
             </p>
@@ -185,7 +185,7 @@
                 <li>
                         <p>Diseña un disparador tg_auditar_config que actúe de manera automática
                             guardando los detalles anteriores cada vez que se realice un cambio de
-                            valores (UPDATE).</p>
+                            valores (<code>UPDATE</code>).</p>
                 </li>
                 <li>
                         <p>Diseña un disparador tg_prohibir_delete_config que <strong>impida
@@ -213,7 +213,7 @@
                             del esquema actual (almeria_emarket) que:</p>
                     <ul>
                         <li>
-                                <p>No tengan clave primaria (PRIMARY KEY) definida.</p>
+                                <p>No tengan clave primaria (<code>PRIMARY KEY</code>) definida.</p>
                         </li>
                         <li>
                                 <p>O tengan un índice de fragmentación (espacio libre o data_free)

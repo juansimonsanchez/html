@@ -120,7 +120,7 @@
                     <p>Esta tarea de base está diseñada para asimilar los principios físicos
                 de almacenamiento en disco de los motores de MySQL, dominar las
                 herramientas estándares de línea de comandos de exportación (mysqldump,
-                SELECT INTO OUTFILE / LOAD DATA) y aprender a activar, programar y
+                <code>SELECT INTO OUTFILE</code> / <code>LOAD DATA</code>) y aprender a activar, programar y
                 monitorizar el planificador de eventos interno de la base de datos de
                 manera profesional.</p>
                 </article>
@@ -136,9 +136,9 @@
                         <p><strong>Software:</strong> MySQL Server 8.0+ instalado y activo.</p>
                 </li>
                 <li>
-                    <pre><code>Permisos del sistema: Es necesario poseer
-privilegios de sudo en el sistema operativo Linux anfitrión y acceso
-como root al servidor de base de datos MySQL.</code></pre>
+                    <p><strong>Permisos del sistema:</strong> Es necesario poseer privilegios
+                        de sudo en el sistema operativo Linux anfitrión y acceso como root al
+                        servidor de base de datos MySQL.</p>
                 </li>
                 <li>
                         <p><strong>Variable secure_file_priv:</strong> Antes de comenzar,
@@ -189,13 +189,13 @@ como root al servidor de base de datos MySQL.</code></pre>
                             arranca de forma íntegra.</p>
                 </li>
             </ul>
-                    <p><strong>Ejercicio 3: Exportación/Importación de Datos Planos (SELECT
-                    INTO OUTFILE / LOAD DATA)</strong></p>
+                    <p><strong>Ejercicio 3: Exportación/Importación de Datos Planos (<code>SELECT</code>
+                    INTO OUTFILE / <code>LOAD DATA</code>)</strong></p>
                     <ul>
                 <li>
-                    <pre><code>Exporta los datos de una tabla utilizando la instrucción SELECT INTO
-OUTFILE en formato de texto plano delimitado por comas (.csv o .txt)
-dentro del directorio permitido por el sistema.</code></pre>
+                    <p>Exporta los datos de una tabla utilizando la instrucción <code>SELECT</code> INTO
+                        OUTFILE en formato de texto plano delimitado por comas (.csv o .txt) dentro
+                        del directorio permitido por el sistema.</p>
                 </li>
                 <li>
                         <p>Abre el archivo generado en una aplicación de hoja de cálculo (Excel
@@ -205,7 +205,7 @@ dentro del directorio permitido por el sistema.</code></pre>
                 <li>
                         <p>Crea una tabla vacía con la misma estructura y procede a poblarla con
                             el archivo plano generado utilizando exclusivamente la sentencia SQL
-                            LOAD DATA.</p>
+                            <code>LOAD DATA</code>.</p>
                 </li>
             </ul>
                     <h4 id="bloque-ii-copias-de-seguridad-logicas-y-restauracion">BLOQUE II:
@@ -231,7 +231,7 @@ dentro del directorio permitido por el sistema.</code></pre>
                                     partidos omitiendo sus datos.</p>
                         </li>
                         <li>
-                                <p>Exporta <strong>únicamente los datos (DML en formato INSERT)</strong>
+                                <p>Exporta <strong>únicamente los datos (DML en formato <code>INSERT</code>)</strong>
                                     omitiendo la creación de tablas.</p>
                         </li>
                         <li>
@@ -281,11 +281,11 @@ dentro del directorio permitido por el sistema.</code></pre>
                 <li>
                         <p>Ejecuta el comando SQL para verificar el estado actual de la variable
                             de sistema event_scheduler. ¿Qué valor obtienes y qué significa
-                            técnicamente cada estado posible (ON, OFF, DISABLED)?</p>
+                            técnicamente cada estado posible (<code>ON</code>, OFF, DISABLED)?</p>
                 </li>
                 <li>
-                        <p>Si el planificador está en OFF, utiliza el comando SET GLOBAL para
-                            activarlo en caliente. Luego, verifica los procesos utilizando SHOW
+                        <p>Si el planificador está en OFF, utiliza el comando <code>SET</code> GLOBAL para
+                            activarlo en caliente. Luego, verifica los procesos utilizando <code>SHOW</code>
                             PROCESSLIST para confirmar la existencia del daemon event_scheduler.
                             Explica qué información proporciona cada columna de este comando.</p>
                 </li>
@@ -293,9 +293,12 @@ dentro del directorio permitido por el sistema.</code></pre>
                     <p><strong>Ejercicio 7: Evento de Ejecución Única (AT)</strong></p>
                     <ul>
                 <li>
-                    <pre><code>Crea una tabla de log para pruebas:
-CREATE TABLE log_eventos (id INT AUTO_INCREMENT PRIMARY KEY, mensaje
-VARCHAR(100), fecha TIMESTAMP);</code></pre>
+                    <p>Crea una tabla de log para pruebas:</p>
+                    <pre><code class="language-sql">CREATE TABLE log_eventos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    mensaje VARCHAR(100),
+    fecha TIMESTAMP
+);</code></pre>
                 </li>
                 <li>
                         <p>Crea un evento que se ejecute una única vez dentro de los próximos 5
@@ -305,12 +308,12 @@ VARCHAR(100), fecha TIMESTAMP);</code></pre>
                 </li>
                 <li>
                         <p>Verifica su ejecución consultando la tabla de logs e inspecciona con
-                            SHOW EVENTS para comprobar que, al no tener configurado PRESERVE, el
+                            <code>SHOW</code> EVENTS para comprobar que, al no tener configurado PRESERVE, el
                             evento se ha auto-eliminado tras finalizar.</p>
                 </li>
                 <li>
                         <p>Crea un segundo evento de ejecución única equivalente pero
-                            habilitando de forma explícita ON COMPLETION PRESERVE. Comprueba su
+                            habilitando de forma explícita <code>ON</code> COMPLETION PRESERVE. Comprueba su
                             estado una vez transcurrido el tiempo programado.</p>
                 </li>
             </ul>
@@ -322,12 +325,12 @@ VARCHAR(100), fecha TIMESTAMP);</code></pre>
                             con el mensaje "Evento recurrente" en la tabla log_eventos.</p>
                 </li>
                 <li>
-                        <p>Transcurridos 5 minutos de su ciclo de vida, ejecuta un SHOW EVENTS
+                        <p>Transcurridos 5 minutos de su ciclo de vida, ejecuta un <code>SHOW</code> EVENTS
                             para inspeccionar su estado y haz un volcado de la tabla para ver las
                             ejecuciones periódicas.</p>
                 </li>
                 <li>
-                        <p>Ejecuta el comando SHOW CREATE EVENT [nombre_evento] y explica
+                        <p>Ejecuta el comando <code>SHOW</code> <code>CREATE</code> EVENT [nombre_evento] y explica
                             técnicamente qué información detallada te proporciona su estructura.</p>
                 </li>
             </ul>
@@ -341,7 +344,7 @@ VARCHAR(100), fecha TIMESTAMP);</code></pre>
                             caducidad y detención del evento en el diccionario del sistema.</p>
                 </li>
             </ul>
-                    <p><strong>Ejercicio 10: Modificación de Eventos (ALTER
+                    <p><strong>Ejercicio 10: Modificación de Eventos (<code>ALTER</code>
                     EVENT)</strong></p>
                     <ul>
                 <li>
@@ -355,10 +358,10 @@ VARCHAR(100), fecha TIMESTAMP);</code></pre>
                     Logs</strong></p>
                     <ul>
                 <li>
-                    <pre><code>Realiza una consulta SELECT * directa sobre la tabla de catálogo
-INFORMATION_SCHEMA.EVENTS y compárala críticamente con los datos que
-expone SHOW EVENTS. ¿Qué columnas adicionales de alto valor
-administrativo localizas?</code></pre>
+                    <p>Realiza una consulta <code>SELECT</code> * directa sobre la tabla de catálogo
+                        INFORMATION_SCHEMA.EVENTS y compárala críticamente con los datos que
+                        expone <code>SHOW</code> EVENTS. ¿Qué columnas adicionales de alto valor administrativo
+                        localizas?</p>
                 </li>
                 <li>
                         <p>Accede al shell del host Linux y consulta los registros de ejecución
@@ -376,7 +379,7 @@ administrativo localizas?</code></pre>
                         <p><strong>A.</strong> Diseña un evento que, en un día y hora
                             específicos, realice una copia de los datos de la tabla equipos (créala
                             en liga previamente) en una tabla llamada equipos_temp. El evento debe
-                            limpiar previamente (TRUNCATE) cualquier dato obsoleto en la tabla
+                            limpiar previamente (<code>TRUNCATE</code>) cualquier dato obsoleto en la tabla
                             destino.</p>
                 </li>
                 <li>
@@ -403,7 +406,7 @@ administrativo localizas?</code></pre>
                 </li>
                 <li>
                         <p><strong>G.</strong> Borra uno de los eventos de prueba del sistema
-                            validando el control de excepciones (IF EXISTS).</p>
+                            validando el control de excepciones (<code>IF</code> EXISTS).</p>
                 </li>
                 <li>
                         <p><strong>H.</strong> Apoyándote en una IA (especifica el prompt y el
@@ -439,7 +442,7 @@ administrativo localizas?</code></pre>
                             <tr class="odd">
                                 <td><strong>Bloque I: Motores, Físicos e Importación</strong></td>
                                 <td>Distinción perfecta de archivos físicos en disco, protocolo físico
-                                    seguro en frío completado e importación CSV con LOAD DATA exitosa.</td>
+                                    seguro en frío completado e importación CSV con <code>LOAD DATA</code> exitosa.</td>
                                 <td>Realizado, pero con explicaciones de motores incompletas o fallos de
                                     permisos al mover archivos de datos.</td>
                                 <td>Sin restaurar físicamente en frío o con sentencias SQL planos

@@ -100,13 +100,11 @@
                             comentados.</p>
                 </li>
                 <li>
-                    <pre><code>[ ] Verificación de Autoría: Para que las capturas
-de pantalla sean válidas, debe ser visible en todo momento el
-prompt de tu sistema operativo con tu usuario de Linux
-(usuario@instancia-openstack:~$) o se debe incluir al inicio de cada
-bloque de consultas SQL un comentario identificativo de la forma:
-SELECT 'Autor: Nombre Completo del Alumno - Tarea 5.1' AS
-identificador;</code></pre>
+                    <p><strong>[ ] Verificación de Autoría:</strong> Para que las capturas de
+                        pantalla sean válidas, debe ser visible el prompt del sistema operativo
+                        con el usuario de Linux o debe ejecutarse esta consulta de identificación
+                        al inicio de cada bloque SQL:</p>
+                    <pre><code class="language-sql">SELECT 'Autor: Nombre Completo del Alumno - Tarea 5.1' AS identificador;</code></pre>
                 </li>
             </ul>
                 </div>
@@ -180,13 +178,13 @@ identificador;</code></pre>
                     <h4 id="ejercicio-2-auditoria-comparativa-de-planes-de-ejecucion-basicos-1-punto"><strong>Ejercicio
                     2: Auditoría Comparativa de Planes de Ejecución Básicos (1
                     Punto)</strong></h4>
-                    <p>Haga uso de la sentencia de diagnóstico EXPLAIN para obtener y
+                    <p>Haga uso de la sentencia de diagnóstico <code>EXPLAIN</code> para obtener y
                 analizar el plan de ejecución de las dos consultas siguientes:</p>
                     <p>-- Consulta A<br>
-                SELECT * FROM producto WHERE codigo_producto = 'OR-114';<br>
+                <code>SELECT</code> * <code>FROM</code> producto <code>WHERE</code> codigo_producto = 'OR-114';<br>
                 <br>
                 -- Consulta B<br>
-                SELECT * FROM producto WHERE nombre = 'Evonimus Pulchellus';
+                <code>SELECT</code> * <code>FROM</code> producto <code>WHERE</code> nombre = 'Evonimus Pulchellus';
             </p>
                     <p>Responda razonadamente a las siguientes cuestiones analizando la
                 salida del optimizador:</p>
@@ -201,7 +199,7 @@ identificador;</code></pre>
                 </li>
                 <li>
                         <p>Justifique la causa técnica de esta diferencia analizando los valores
-                            devueltos en las columnas type y key del EXPLAIN.</p>
+                            devueltos en las columnas type y key del <code>EXPLAIN</code>.</p>
                 </li>
             </ol>
                     <h4 id="ejercicio-3-perdida-de-sargabilidad-por-funciones-de-fecha-1-punto"><strong>Ejercicio
@@ -211,14 +209,14 @@ identificador;</code></pre>
                 alternativas para calcular el promedio de facturación total del año 2008
                 en la tabla pago:</p>
                     <p>-- Alternativa A (Inhabilitando el árbol B-Tree)<br>
-                SELECT AVG(total) FROM pago WHERE YEAR(fecha_pago) = 2008;<br>
+                <code>SELECT</code> AVG(total) <code>FROM</code> pago <code>WHERE</code> YEAR(fecha_pago) = 2008;<br>
                 <br>
                 -- Alternativa B (Sargable en rango puro)<br>
-                SELECT AVG(total) FROM pago WHERE fecha_pago &gt;= '2008-01-01' AND
+                <code>SELECT</code> AVG(total) <code>FROM</code> pago <code>WHERE</code> fecha_pago &gt;= '2008-01-01' <code>AND</code>
                 fecha_pago &lt;= '2008-12-31';
             </p>
                     <p>Asumiendo que existe un índice activo sobre la columna fecha_pago,
-                ejecute un análisis EXPLAIN sobre ambas alternativas y responda de forma
+                ejecute un análisis <code>EXPLAIN</code> sobre ambas alternativas y responda de forma
                 técnica:</p>
                     <ol type="1">
                 <li>
@@ -232,25 +230,25 @@ identificador;</code></pre>
                 </li>
             </ol>
                     <h4 id="ejercicio-4-optimizacion-de-consultas-multitabla-con-relacion-inner-join-1-punto"><strong>Ejercicio
-                    4: Optimización de Consultas Multitabla con Relación INNER JOIN (1
+                    4: Optimización de Consultas Multitabla con Relación <code>INNER JOIN</code> (1
                     Punto)</strong></h4>
                     <p>Se desea optimizar la velocidad de respuesta de la siguiente consulta
                 de facturación e histórico de pedidos:</p>
-                    <p>SELECT * FROM cliente INNER JOIN pedido<br>
-                ON cliente.codigo_cliente = pedido.codigo_cliente<br>
-                WHERE cliente.nombre_cliente LIKE 'A%';</p>
+                    <p><code>SELECT</code> * <code>FROM</code> cliente <code>INNER JOIN</code> pedido<br>
+                <code>ON</code> cliente.codigo_cliente = pedido.codigo_cliente<br>
+                <code>WHERE</code> cliente.nombre_cliente LIKE 'A%';</p>
                     <ol type="1">
                 <li>
-                        <p>Ejecute un EXPLAIN previo a la optimización para comprobar el número
+                        <p>Ejecute un <code>EXPLAIN</code> previo a la optimización para comprobar el número
                             de filas estimadas (rows) y el tipo de acceso (type) en ambas
                             tablas.</p>
                 </li>
                 <li>
                         <p>Diseñe e implemente el índice físico más adecuado para acelerar la
-                            restricción del bloque WHERE.</p>
+                            restricción del bloque <code>WHERE</code>.</p>
                 </li>
                 <li>
-                        <p>Vuelva a analizar la traza de la consulta con EXPLAIN y argumente el
+                        <p>Vuelva a analizar la traza de la consulta con <code>EXPLAIN</code> y argumente el
                             impacto en el rendimiento contrastando las filas analizadas antes y
                             después.</p>
                 </li>
@@ -261,14 +259,14 @@ identificador;</code></pre>
                     <p>Analice las siguientes consultas multitabla requeridas por el
                 software de administración:</p>
                     <p>-- Consulta de Patronaje Intermedio<br>
-                SELECT * FROM cliente INNER JOIN pedido<br>
-                ON cliente.codigo_cliente = pedido.codigo_cliente<br>
-                WHERE cliente.nombre_cliente LIKE '%A%';<br>
+                <code>SELECT</code> * <code>FROM</code> cliente <code>INNER JOIN</code> pedido<br>
+                <code>ON</code> cliente.codigo_cliente = pedido.codigo_cliente<br>
+                <code>WHERE</code> cliente.nombre_cliente LIKE '%A%';<br>
                 <br>
                 -- Consulta de Patronaje Final<br>
-                SELECT * FROM cliente INNER JOIN pedido<br>
-                ON cliente.codigo_cliente = pedido.codigo_cliente<br>
-                WHERE cliente.nombre_cliente LIKE '%A';
+                <code>SELECT</code> * <code>FROM</code> cliente <code>INNER JOIN</code> pedido<br>
+                <code>ON</code> cliente.codigo_cliente = pedido.codigo_cliente<br>
+                <code>WHERE</code> cliente.nombre_cliente LIKE '%A';
             </p>
                     <ol type="1">
                 <li>
@@ -292,15 +290,15 @@ identificador;</code></pre>
                 jardineria.</p>
                     <ol type="1">
                 <li>
-                        <p>Proporcione la sentencia DDL exacta de alteración estructural (ALTER
-                            TABLE).</p>
+                        <p>Proporcione la sentencia DDL exacta de alteración estructural (<code>ALTER</code>
+                            <code>TABLE</code>).</p>
                 </li>
                 <li>
                         <p>Escriba la sintaxis de consulta SQL optimizada utilizando las
                             funciones nativas MATCH() y AGAINST() para buscar el token 'acero'.</p>
                 </li>
                 <li>
-                        <p>Verifique con EXPLAIN que el método de acceso cambia a fulltext y
+                        <p>Verifique con <code>EXPLAIN</code> que el método de acceso cambia a fulltext y
                             argumente la ganancia en el uso de I/O de disco frente a una búsqueda
                             basada en operador LIKE convencional.</p>
                 </li>
@@ -314,7 +312,7 @@ identificador;</code></pre>
                     <ol type="1">
                 <li>
                         <p><strong>Modo Lenguaje Natural:</strong> Busque los productos que
-                            contengan la palabra 'planta' en modo por defecto (IN NATURAL LANGUAGE
+                            contengan la palabra 'planta' en modo por defecto (<code>IN</code> NATURAL LANGUAGE
                             MODE).</p>
                 </li>
                 <li>
@@ -343,7 +341,7 @@ identificador;</code></pre>
                     <h4 id="ejercicio-9-auditoria-analitica-de-la-regla-del-prefijo-izquierdo-1-punto"><strong>Ejercicio
                     9: Auditoría Analítica de la Regla del Prefijo Izquierdo (1
                     Punto)</strong></h4>
-                    <p>Ejecute la sentencia diagnóstica EXPLAIN para auditar la eficiencia
+                    <p>Ejecute la sentencia diagnóstica <code>EXPLAIN</code> para auditar la eficiencia
                 del índice compuesto idx_apellido_nombre creado en el ejercicio anterior
                 sobre los siguientes tres escenarios de búsqueda requeridos por el
                 servicio técnico:</p>
@@ -389,7 +387,7 @@ identificador;</code></pre>
                 <li>
                         <p><strong>Cálculo de la Cardinalidad de Base:</strong> Obtenga el
                             número exacto de valores únicos globales contenidos en esa columna
-                            utilizando la combinación de funciones de agrupación COUNT(DISTINCT
+                            utilizando la combinación de funciones de agrupación COUNT(<code>DISTINCT</code>
                             ...).</p>
                 </li>
                 <li>
@@ -450,10 +448,10 @@ identificador;</code></pre>
                             </tr>
                             <tr class="header">
                                 <td><strong>Análisis de Procedimientos e I/O</strong></td>
-                                <td>Documenta cada cambio con trazas de EXPLAIN contrastando
+                                <td>Documenta cada cambio con trazas de <code>EXPLAIN</code> contrastando
                                     minuciosamente las diferencias de coste (rows, type, key). Propone
                                     mejoras sargables justificadas.</td>
-                                <td>Muestra el uso de EXPLAIN pero el contraste de rendimiento se limita
+                                <td>Muestra el uso de <code>EXPLAIN</code> pero el contraste de rendimiento se limita
                                     a listar valores sin relacionarlos directamente con el consumo de
                                     recursos de hardware.</td>
                                 <td>Sigue los pasos de manera mecánica sin comprender por qué mejora o

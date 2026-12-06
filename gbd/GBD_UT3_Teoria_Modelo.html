@@ -142,11 +142,11 @@
                 impone dos reglas de integridad inviolables:</p>
                     <p><strong>Integridad de la Entidad</strong>: Ningún atributo que forme
                 parte de la clave primaria de una relación puede tomar un valor nulo
-                (NULL). Cada tupla debe poder identificarse de forma única.</p>
+                (<code>NULL</code>). Cada tupla debe poder identificarse de forma única.</p>
                     <p><strong>Integridad Referencial</strong>: Si una relación contiene una
                 clave ajena, cada valor de esta clave ajena debe coincidir con un valor
                 de clave primaria existente en la tabla referenciada, o bien ser
-                completamente nulo (NULL) si la relación de negocio lo permite.</p>
+                completamente nulo (<code>NULL</code>) si la relación de negocio lo permite.</p>
                 </article>
             </details>
         </section>
@@ -268,7 +268,7 @@
                     <p><strong>Participación (1,1)..(0,1)</strong>: La clave primaria de la
                 entidad con participación obligatoria se propaga a la tabla de la
                 entidad con participación opcional como clave ajena. De esta forma, se
-                minimiza la cantidad de valores nulos (NULL) en la base de datos.</p>
+                minimiza la cantidad de valores nulos (<code>NULL</code>) en la base de datos.</p>
                     <p>Ejemplo: Un usuario tiene o no un canal de YouTube.</p>
                     <p><img src="media_GBD_UT3_Teoria_Modelo/image12.png" alt="imagen" class="image-width-500"></p>
                     <p>USUARIO(<strong>id</strong>, email, password, nombre, apellido1,
@@ -295,7 +295,7 @@
                     <p><strong>Participación (0,1)..(0,1):</strong> En este caso de alta
                 opcionalidad por ambas partes, se recomienda crear una nueva tabla para
                 la relación para evitar tener un volumen masivo de registros con campos
-                a valor NULL. La clave primaria de esta tabla será una de las dos claves
+                a valor <code>NULL</code>. La clave primaria de esta tabla será una de las dos claves
                 importadas.</p>
                     <p><img src="media_GBD_UT3_Teoria_Modelo/image7.png" alt="imagen" class="image-width-300"></p>
                     <p>ALQUILER(<strong><u>id</u></strong>, fecha_inicio, fecha_fin,
@@ -306,7 +306,7 @@
                 Relaciones de Dependencia (Existencia e Identificación)</h2>
                     <p><strong>Dependencia en Existencia</strong>: Se comporta como una
                 relación normal. Sin embargo, se debe configurar una restricción física
-                de borrado en cascada (ON DELETE CASCADE) en el motor de la base de
+                de borrado en cascada (<code>ON</code> <code>DELETE</code> CASCADE) en el motor de la base de
                 datos para que al suprimir el registro padre se elimine el registro
                 dependiente de forma automática.</p>
                     <p><strong>Dependencia en Identificación:</strong> Ocurre con entidades
@@ -363,7 +363,7 @@
                     <p><img src="media_GBD_UT3_Teoria_Modelo/image18.png" alt="imagen" class="image-width-200"></p>
                     <p>En este caso sería adecuado utilizar la solución 2 o 3. También sería
                 posible utilizar la <strong>solución 1</strong>, pero al tratarse de una
-                especialización exlusiva, tendríamos muchas columnas con valores NULL
+                especialización exlusiva, tendríamos muchas columnas con valores <code>NULL</code>
                 .</p>
                     <p><strong>Solución 2:</strong> Crear una tabla sólo para las
                 subclases.</p>
@@ -418,7 +418,7 @@
                     <p><strong>Caso 3 (Tabla única con discriminante de tipo):</strong> Se
                 unifica todo en una única tabla que incluye los atributos de la
                 superclase y de todas las subclases. Se añade un campo "Tipo" que actúa
-                como discriminante. Genera campos NULL en los registros para los
+                como discriminante. Genera campos <code>NULL</code> en los registros para los
                 atributos que no pertenecen a su tipo, pero es la opción más rápida para
                 consultas. Muy recomendable para especializaciones exclusivas.</p>
                     <p><strong>Caso 4 (Tabla única con flags booleanos)</strong>: Similar al

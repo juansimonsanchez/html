@@ -122,7 +122,7 @@
                     la diferencia entre los motores clásicos de MySQL, aprender a manipular
                     los archivos en frío del sistema de ficheros de Linux y controlar las
                     herramientas estándares de línea de comandos de exportación lógica como
-                    mysqldump y directivas del motor (SELECT INTO OUTFILE / LOAD DATA).</p>
+                    mysqldump y directivas del motor (<code>SELECT INTO OUTFILE</code> / <code>LOAD DATA</code>).</p>
                     <p>En esta tarea individual, realizarás una batería de 5 ejercicios
                     prácticos diseñados para asimilar estos conceptos fundamentales.</p>
                 </article>
@@ -138,9 +138,9 @@
                             <p><strong>Software:</strong> MySQL Server 8.0+ instalado y activo.</p>
                     </li>
                     <li>
-                            <pre><code>Permisos del sistema: Es necesario poseer
-privilegios de sudo en el sistema operativo Linux anfitrión y acceso
-como root al servidor de base de datos MySQL.</code></pre>
+                            <p><strong>Permisos del sistema:</strong> Es necesario poseer
+                                privilegios de sudo en el sistema operativo Linux anfitrión y acceso
+                                como root al servidor de base de datos MySQL.</p>
                     </li>
                     <li>
                             <p><strong>Variable secure_file_priv:</strong> Antes de comenzar,
@@ -193,13 +193,13 @@ como root al servidor de base de datos MySQL.</code></pre>
                     </li>
                 </ul>
                     <h4 id="ejercicio-3-exportacionimportacion-de-datos-planos-select-into-outfile-load-data">Ejercicio
-                    3: Exportación/Importación de Datos Planos (SELECT INTO OUTFILE / LOAD
+                    3: Exportación/Importación de Datos Planos (<code>SELECT INTO OUTFILE</code> / LOAD
                     DATA)</h4>
                     <ul>
                     <li>
-                            <pre><code>Exporta los datos de una tabla utilizando la instrucción SELECT INTO
-OUTFILE en formato de texto plano delimitado por comas (.csv o .txt)
-dentro del directorio permitido por el sistema.</code></pre>
+                            <p>Exporta los datos de una tabla utilizando la instrucción <code>SELECT</code>
+                                INTO OUTFILE en formato de texto plano delimitado por comas (.csv o
+                                .txt) dentro del directorio permitido por el sistema.</p>
                     </li>
                     <li>
                             <p>Abre el archivo generado en una aplicación de hoja de cálculo (Excel
@@ -209,7 +209,7 @@ dentro del directorio permitido por el sistema.</code></pre>
                     <li>
                             <p>Crea una tabla vacía con la misma estructura y procede a poblarla con
                                 el archivo plano generado utilizando exclusivamente la sentencia SQL
-                                LOAD DATA.</p>
+                                <code>LOAD DATA</code>.</p>
                     </li>
                 </ul>
                     <h4 id="ejercicio-4-uso-avanzado-de-la-consola-con-mysqldump">Ejercicio
@@ -234,7 +234,7 @@ dentro del directorio permitido por el sistema.</code></pre>
                                         partidos omitiendo sus datos.</p>
                             </li>
                             <li>
-                                    <p>Exporta <strong>únicamente los datos (DML en formato INSERT)</strong>
+                                    <p>Exporta <strong>únicamente los datos (DML en formato <code>INSERT</code>)</strong>
                                         omitiendo la creación de tablas.</p>
                             </li>
                             <li>
@@ -316,7 +316,7 @@ dentro del directorio permitido por el sistema.</code></pre>
                                 <tr class="header">
                                     <td><strong>Ejercicio 3 (Exportación plana)</strong></td>
                                     <td>Exportación lógica directa a CSV con control de directorio seguro e
-                                        importación exacta con LOAD DATA.</td>
+                                        importación exacta con <code>LOAD DATA</code>.</td>
                                     <td>Sentencias funcionales pero sin delimitadores óptimos o error en la
                                         captura de la hoja de cálculo.</td>
                                     <td>Exporta pero no logra realizar la importación de manera íntegra en
@@ -387,21 +387,21 @@ dentro del directorio permitido por el sistema.</code></pre>
                     <h3 id="ejercicio-1-arquitectura-fisica-de-almacenamiento-y-motores-myisam-innodb-2">Ejercicio
                     1: Arquitectura física de almacenamiento y Motores (MyISAM /
                     InnoDB)</h3>
-                    <p>CREATE DATABASE IF NOT EXISTS liga;<br>
+                    <p><code>CREATE DATABASE</code> <code>IF</code> NOT EXISTS liga;<br>
                     USE liga;<br>
                     <br>
                     -- Creación explícita MyISAM<br>
-                    CREATE TABLE tabla_myisam (<br>
-                    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,<br>
-                    nombre VARCHAR(100) NOT NULL,<br>
-                    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP<br>
+                    <code>CREATE TABLE</code> tabla_myisam (<br>
+                    id INT UNSIGNED AUTO_INCREMENT <code>PRIMARY KEY</code>,<br>
+                    nombre VARCHAR(100) <code>NOT NULL</code>,<br>
+                    fecha_registro TIMESTAMP <code>DEFAULT</code> CURRENT_TIMESTAMP<br>
                     ) ENGINE=MyISAM;<br>
                     <br>
                     -- Creación InnoDB<br>
-                    CREATE TABLE tabla_innodb (<br>
-                    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,<br>
-                    nombre VARCHAR(100) NOT NULL,<br>
-                    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP<br>
+                    <code>CREATE TABLE</code> tabla_innodb (<br>
+                    id INT UNSIGNED AUTO_INCREMENT <code>PRIMARY KEY</code>,<br>
+                    nombre VARCHAR(100) <code>NOT NULL</code>,<br>
+                    fecha_registro TIMESTAMP <code>DEFAULT</code> CURRENT_TIMESTAMP<br>
                     ) ENGINE=InnoDB;
                 </p>
                     <h4 id="explicacion-fisica-sysadmin-linux-host">Explicación física
@@ -427,7 +427,7 @@ dentro del directorio permitido por el sistema.</code></pre>
                             <li>
                                     <p>tabla_innodb.ibd (Almacena conjuntamente en el mismo archivo los
                                         datos de filas e índices, aislado gracias a
-                                        innodb_file_per_table=ON).</p>
+                                        innodb_file_per_table=<code>ON</code>).</p>
                             </li>
                         </ul>
                     </li>
@@ -464,26 +464,26 @@ dentro del directorio permitido por el sistema.</code></pre>
                     sudo systemctl start mysql
                 </p>
                     <h3 id="ejercicio-3-exportacionimportacion-de-datos-planos-select-into-outfile-load-data-2">Ejercicio
-                    3: Exportación/Importación de Datos Planos (SELECT INTO OUTFILE / LOAD
+                    3: Exportación/Importación de Datos Planos (<code>SELECT INTO OUTFILE</code> / LOAD
                     DATA)</h3>
                     <p>-- 1. Consultar ruta segura permitida en el SGBD<br>
-                    SHOW VARIABLES LIKE 'secure_file_priv';<br>
+                    <code>SHOW</code> VARIABLES LIKE 'secure_file_priv';<br>
                     -- Supongamos que la ruta devuelta es: '/var/lib/mysql-files/'<br>
                     <br>
                     -- 2. Exportación directa delimitada<br>
-                    SELECT id, nombre, fecha_registro<br>
+                    <code>SELECT</code> id, nombre, fecha_registro<br>
                     INTO OUTFILE '/var/lib/mysql-files/partidos_export.csv'<br>
                     FIELDS TERMINATED BY ','<br>
                     OPTIONALLY ENCLOSED BY '"'<br>
                     LINES TERMINATED BY '\n'<br>
-                    FROM liga.tabla_innodb;<br>
+                    <code>FROM</code> liga.tabla_innodb;<br>
                     <br>
                     -- 3. Importación lógica en tabla clonada<br>
-                    DROP TABLE IF EXISTS liga.tabla_innodb_backup;<br>
-                    CREATE TABLE liga.tabla_innodb_backup LIKE liga.tabla_innodb;<br>
+                    <code>DROP TABLE</code> <code>IF</code> EXISTS liga.tabla_innodb_backup;<br>
+                    <code>CREATE TABLE</code> liga.tabla_innodb_backup LIKE liga.tabla_innodb;<br>
                     <br>
-                    LOAD DATA INFILE '/var/lib/mysql-files/partidos_export.csv'<br>
-                    INTO TABLE liga.tabla_innodb_backup<br>
+                    <code>LOAD DATA</code> INFILE '/var/lib/mysql-files/partidos_export.csv'<br>
+                    INTO <code>TABLE</code> liga.tabla_innodb_backup<br>
                     FIELDS TERMINATED BY ','<br>
                     OPTIONALLY ENCLOSED BY '"'<br>
                     LINES TERMINATED BY '\n'<br>
@@ -509,7 +509,7 @@ dentro del directorio permitido por el sistema.</code></pre>
                     mysqldump -u root -p --no-data liga tabla_innodb &gt;
                     03_backup_tabla_solo_estructura.sql<br>
                     <br>
-                    # 4. Exportar ÚNICAMENTE los datos (sentencias INSERT, omitiendo DDL de
+                    # 4. Exportar ÚNICAMENTE los datos (sentencias <code>INSERT</code>, omitiendo DDL de
                     la tabla)<br>
                     mysqldump -u root -p --no-create-info liga tabla_innodb &gt;
                     04_backup_tabla_solo_datos.sql<br>
@@ -536,7 +536,7 @@ dentro del directorio permitido por el sistema.</code></pre>
                     5: Restauración lógica mediante consola y comandos internos</h3>
                     <h4 id="opcion-a-consola-del-sistema-operativo-redireccion-externa">Opción
                     A (Consola del Sistema Operativo - Redirección externa):</h4>
-                    <p># Si el backup incluye la directiva CREATE DATABASE (generado con
+                    <p># Si el backup incluye la directiva <code>CREATE DATABASE</code> (generado con
                     --databases)<br>
                     mysql -u root -p &lt; 07_backup_liga_esquema_completo.sql<br>
                     <br>

@@ -163,7 +163,7 @@ DELIMITER ;</code></pre>
                     <p><strong>Uso Administrativo:</strong> Creación masiva de cuentas, particionamiento, mantenimiento programado y reorganización de índices.</p>
                 </li>
             </ul>
-                    <p><strong>Ejemplo 1.2.A (Sencillo): Conteo de jugadores por equipo con parámetro de salida OUT y SELECT INTO (Base de datos liga)</strong></p>
+                    <p><strong>Ejemplo 1.2.A (Sencillo): Conteo de jugadores por equipo con parámetro de salida OUT y <code>SELECT</code> INTO (Base de datos liga)</strong></p>
                     <pre><code>USE liga;
 
 DROP PROCEDURE IF EXISTS sp_contar_jugadores_equipo;
@@ -284,7 +284,7 @@ SELECT fn_sanitizar_identificador('Copia Seguridad_Producción 2026!') AS 'Ident
                     </ul>
                 </li>
             </ul>
-                    <p><strong>Ejemplo 1.4.A: Clasificación condicional con IF / ELSEIF (Base de datos liga)</strong></p>
+                    <p><strong>Ejemplo 1.4.A: Clasificación condicional con <code>IF</code> / ELSEIF (Base de datos liga)</strong></p>
                     <p>Evalúa el salario asignado a un jugador en la tabla <code>jugadores</code> y lo cataloga en una escala salarial:</p>
                     <pre><code>USE liga;
 
@@ -477,7 +477,7 @@ BEGIN
   CLOSE cur_db;
 END //
 DELIMITER ;</code></pre>
-                    <p><strong>Ejemplo 1.5.B (Complejo): Verificación física masiva de tablas (CHECK TABLE) con DDL dinámico</strong></p>
+                    <p><strong>Ejemplo 1.5.B (Complejo): Verificación física masiva de tablas (<code>CHECK</code> <code>TABLE</code>) con DDL dinámico</strong></p>
                     <pre><code>DROP PROCEDURE IF EXISTS sp_admin_auditar_tablas_esquema;
 DELIMITER //
 CREATE PROCEDURE sp_admin_auditar_tablas_esquema(IN p_esquema VARCHAR(64))
@@ -515,7 +515,7 @@ DELIMITER ;</code></pre>
                 <li><strong>Condiciones capturadas:</strong> Código numérico nativo de MySQL (ej. 1062 por clave duplicada), valor <code>SQLSTATE</code> (ej. '23000'), o clasificadores generales como <code>SQLEXCEPTION</code> o <code>SQLWARNING</code>.</li>
                 <li><strong>Garantía transaccional:</strong> La unión de handlers con transacciones asegura la atomicidad en operaciones de riesgo.</li>
             </ul>
-                    <p><strong>Ejemplo 1.6.A (Sencillo): Captura de clave primaria duplicada con CONTINUE HANDLER</strong></p>
+                    <p><strong>Ejemplo 1.6.A (Sencillo): Captura de clave primaria duplicada con CONTINUE <code>HANDLER</code></strong></p>
                     <pre><code>DROP PROCEDURE IF EXISTS sp_insertar_ip_whitelist;
 DELIMITER //
 CREATE PROCEDURE sp_insertar_ip_whitelist(IN p_ip VARCHAR(45), OUT p_estado VARCHAR(50))
@@ -586,7 +586,7 @@ DELIMITER ;</code></pre>
                     </ul>
                 </li>
             </ul>
-                    <p><strong>Ejemplo 1.7.A (Sencillo): Normalización y ajuste de campos en BEFORE INSERT</strong></p>
+                    <p><strong>Ejemplo 1.7.A (Sencillo): Normalización y ajuste de campos en BEFORE <code>INSERT</code></strong></p>
                     <pre><code>DROP TRIGGER IF EXISTS tg_usuarios_formatear_credenciales;
 DELIMITER //
 CREATE TRIGGER tg_usuarios_formatear_credenciales
@@ -601,7 +601,7 @@ BEGIN
   END IF;
 END //
 DELIMITER ;</code></pre>
-                    <p><strong>Ejemplo 1.7.B (Complejo): Auditoría forense de cambios de privilegios en AFTER UPDATE</strong></p>
+                    <p><strong>Ejemplo 1.7.B (Complejo): Auditoría forense de cambios de privilegios en AFTER <code>UPDATE</code></strong></p>
                     <pre><code>CREATE TABLE IF NOT EXISTS log_auditoria_seguridad (
   id INT AUTO_INCREMENT PRIMARY KEY,
   id_afectado INT,
@@ -835,12 +835,12 @@ DELIMITER ;</code></pre>
                             </tr>
                             <tr class="header">
                                 <td><strong>Seguridad de Acceso</strong></td>
-                                <td>Permite restringir el acceso directo a tablas físicas mediante permisos GRANT EXECUTE sobre procedimientos específicos.</td>
+                                <td>Permite restringir el acceso directo a tablas físicas mediante permisos <code>GRANT</code> EXECUTE sobre procedimientos específicos.</td>
                                 <td>El usuario opera la BD a través de "cajas negras" controladas.</td>
                             </tr>
                             <tr class="odd">
                                 <td><strong>Rendimiento de Red</strong></td>
-                                <td>Reduce el tráfico de red enviando únicamente la orden CALL en lugar de miles de sentencias SQL secuenciales.</td>
+                                <td>Reduce el tráfico de red enviando únicamente la orden <code>CALL</code> en lugar de miles de sentencias SQL secuenciales.</td>
                                 <td>Ejecuciones mucho más rápidas en redes congestionadas o entornos cloud.</td>
                             </tr>
                         </tbody>
@@ -868,18 +868,18 @@ DELIMITER ;</code></pre>
                     <p><strong>Caso Práctico 1: Obtener el tamaño en disco de cada base de datos</strong></p>
                     <p>Esta consulta calcula el espacio real en disco de cada base de datos (Datos + Índices) expresado en Megabytes:</p>
                     <pre><code>SELECT
-table_schema AS 'Base de Datos',
-ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) AS 'Tamaño total (MB)',
-ROUND(SUM(data_length) / 1024 / 1024, 2) AS 'Solo Datos (MB)',
-ROUND(SUM(index_length) / 1024 / 1024, 2) AS 'Solo Índices (MB)'
+  table_schema AS 'Base de Datos',
+  ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) AS 'Tamaño total (MB)',
+  ROUND(SUM(data_length) / 1024 / 1024, 2) AS 'Solo Datos (MB)',
+  ROUND(SUM(index_length) / 1024 / 1024, 2) AS 'Solo Índices (MB)'
 FROM information_schema.tables
 GROUP BY table_schema
 ORDER BY (SUM(data_length + index_length)) DESC;</code></pre>
                     <p><strong>Caso Práctico 2: Detectar tablas sin Clave Primaria (Primary Key)</strong></p>
                     <p>La ausencia de claves primarias degrada el rendimiento de búsqueda y rompe esquemas de replicación transaccional:</p>
                     <pre><code>SELECT
-t.table_schema AS 'Base de Datos',
-t.table_name AS 'Tabla sin PK'
+  t.table_schema AS 'Base de Datos',
+  t.table_name AS 'Tabla sin PK'
 FROM information_schema.tables t
 LEFT JOIN information_schema.table_constraints tc
 ON t.table_schema = tc.table_schema
@@ -898,11 +898,11 @@ AND t.table_type = 'BASE TABLE';</code></pre>
                     <p><strong>Caso Práctico 3: Auditoría rápida de expiración de contraseñas de usuarios</strong></p>
                     <p>Control del ciclo de vida de credenciales para normativas de seguridad y compliance:</p>
                     <pre><code>SELECT
-user AS 'Usuario',
-host AS 'Host de Origen',
-password_expired AS '¿Expirada?',
-password_last_changed AS 'Último cambio',
-password_lifetime AS 'Días de ciclo de vida'
+  user AS 'Usuario',
+  host AS 'Host de Origen',
+  password_expired AS '¿Expirada?',
+  password_last_changed AS 'Último cambio',
+  password_lifetime AS 'Días de ciclo de vida'
 FROM mysql.user
 WHERE ssl_type != '' OR password_expired = 'Y' OR user != 'mysql.infoschema';</code></pre>
                     <h2 id="a33-base-de-datos-performanceschema">3.3. Base de Datos performance_schema</h2>
@@ -914,12 +914,12 @@ WHERE ssl_type != '' OR password_expired = 'Y' OR user != 'mysql.infoschema';</c
             </ul>
                     <p><strong>Caso Práctico 4: Listar los errores más comunes provocados por los usuarios</strong></p>
                     <pre><code>SELECT
-user AS 'Usuario',
-error_number AS 'Código de Error',
-error_name AS 'Nombre de Error',
-sum_error_raised AS 'Veces provocado',
-first_seen AS 'Primera detección',
-last_seen AS 'Último registro'
+  user AS 'Usuario',
+  error_number AS 'Código de Error',
+  error_name AS 'Nombre de Error',
+  sum_error_raised AS 'Veces provocado',
+  first_seen AS 'Primera detección',
+  last_seen AS 'Último registro'
 FROM performance_schema.events_errors_summary_by_user_by_error
 WHERE sum_error_raised > 0
 ORDER BY sum_error_raised DESC;</code></pre>
@@ -927,21 +927,21 @@ ORDER BY sum_error_raised DESC;</code></pre>
                     <p>La complejidad de performance_schema dificulta su explotación diaria. El esquema sys proporciona vistas precalculadas y procedimientos para simplificar el diagnóstico rápido del rendimiento.</p>
                     <p><strong>Caso Práctico 5: Identificar las consultas SQL que provocan mayor latencia</strong></p>
                     <pre><code>SELECT
-query AS 'Sentencia SQL',
-db AS 'Base de Datos',
-exec_count AS 'Total Ejecuciones',
-total_latency AS 'Tiempo Total acumulado',
-max_latency AS 'Peor latencia registrada'
+  query AS 'Sentencia SQL',
+  db AS 'Base de Datos',
+  exec_count AS 'Total Ejecuciones',
+  total_latency AS 'Tiempo Total acumulado',
+  max_latency AS 'Peor latencia registrada'
 FROM sys.statement_analysis
 ORDER BY total_latency DESC
 LIMIT 5;</code></pre>
                     <p><strong>Caso Práctico 6: Encontrar tablas con lecturas completas (Full Table Scans)</strong></p>
                     <p>Permite identificar tablas que carecen de índices adecuados o ejecutan consultas ineficientes con barridos completos:</p>
                     <pre><code>SELECT
-schemaname AS 'Base de Datos',
-tablename AS 'Tabla',
-scans AS 'Lecturas Completas',
-rows_sel AS 'Filas devueltas'
+  schemaname AS 'Base de Datos',
+  tablename AS 'Tabla',
+  scans AS 'Lecturas Completas',
+  rows_sel AS 'Filas devueltas'
 FROM sys.schema_tables_with_full_table_scans
 ORDER BY scans DESC;</code></pre>
                 </article>

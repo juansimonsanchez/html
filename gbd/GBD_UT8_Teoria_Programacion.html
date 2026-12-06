@@ -100,7 +100,7 @@
                 <li>
                         <p><strong>GBD (Unidad 5 y 6):</strong> Emplea de manera avanzada
                             comandos DML de consultas simples, agrupaciones y composiciones de
-                            tablas (JOIN) dentro de la lógica del servidor.</p>
+                            tablas (<code>JOIN</code>) dentro de la lógica del servidor.</p>
                 </li>
                 <li>
                         <p><strong>ISO (Implantación de Sistemas Operativos):</strong> Se
@@ -113,7 +113,7 @@
                 <li>
                         <p><strong>SAD (Seguridad y Alta Disponibilidad) / GBD
                                 (Seguridad):</strong> El uso de rutinas almacenadas permite retirar
-                            permisos directos de lectura/escritura (SELECT, INSERT, UPDATE) sobre
+                            permisos directos de lectura/escritura (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>) sobre
                             las tablas de producción de la base de datos
                             <strong>Jardinería</strong>, otorgando únicamente privilegios de
                             ejecución (EXECUTE) sobre procedimientos. Esto mitiga de forma casi
@@ -135,20 +135,20 @@
                 preparadas y guardadas en el SGBD para poder ser reutilizadas
                 repetidamente de forma eficiente [7].</p>
                     <h2 id="a21-sintaxis-general-y-uso-de-delimiter">2.1 Sintaxis general y uso
-                de DELIMITER</h2>
+                de <code>DELIMITER</code></h2>
                     <p>Por defecto, el SGBD interpreta el carácter punto y coma (;) como el
                 terminador de una sentencia SQL. Al definir un bloque de código
                 procedimental que contiene múltiples sentencias finalizadas con ;,
                 necesitamos indicarle al motor de MySQL que cambie temporalmente este
                 símbolo para que compile todo el bloque como una sola instrucción. Esto
-                se logra con la directiva DELIMITER [7].</p>
+                se logra con la directiva <code>DELIMITER</code> [7].</p>
                     <pre><code>-- Cambiamos el terminador por defecto a doble barra inclinada
 DELIMITER //
 DROP PROCEDURE IF EXISTS ejemplo_basico//
 CREATE PROCEDURE ejemplo_basico()
 BEGIN
 -- El terminador temporal es //, el ; interno no interrumpe la
-compilación
+-- compilación
 SELECT 'Procedimiento almacenado de Jardinería inicializado
 correctamente' AS mensaje;
 END//
@@ -157,12 +157,12 @@ DELIMITER ;
 -- Invocación del procedimiento
 CALL ejemplo_basico();</code></pre>
                     <h2 id="a7">2.2 Gestión de
-            Parámetros: IN, OUT y INOUT</h2>
+            Parámetros: <code>IN</code>, OUT y INOUT</h2>
                     <p>MySQL permite especificar tres tipos de dirección para los parámetros
                 de entrada y salida de un procedimiento almacenado [7, 11.2]:</p>
                     <ul>
                 <li>
-                        <p><strong>IN (Entrada):</strong> Es el valor que se pasa al
+                        <p><strong><code>IN</code> (Entrada):</strong> Es el valor que se pasa al
                             procedimiento al llamarlo. Se trata de un parámetro de solo lectura
                             dentro de la rutina (es el comportamiento por defecto si se omite la
                             palabra clave) [7].</p>
@@ -180,11 +180,11 @@ CALL ejemplo_basico();</code></pre>
             </ul>
                     <p>A continuación se muestra la implementación de un procedimiento para
                 actualizar el límite de crédito de un cliente de la base de datos
-                <strong>Jardinería</strong> utilizando un parámetro IN, y otro
+                <strong>Jardinería</strong> utilizando un parámetro <code>IN</code>, y otro
                 procedimiento procedimental para calcular estadísticas de un cliente con
                 parámetros OUT.
             </p>
-                    <p>Ejemplo de parámetro IN (Actualización de Límite de Crédito):</p>
+                    <p>Ejemplo de parámetro <code>IN</code> (Actualización de Límite de Crédito):</p>
                     <pre><code>DELIMITER //
 DROP PROCEDURE IF EXISTS sp_actualizar_limite_credito//
 CREATE PROCEDURE sp_actualizar_limite_credito(
@@ -193,7 +193,7 @@ IN p_porcentaje_incremento DECIMAL(5,2)
 )
 BEGIN
 -- Modifica el límite de crédito aplicando el incremento
-porcentual
+-- porcentual
 UPDATE cliente
 SET limite_credito = limite_credito * (1 + (p_porcentaje_incremento /
 100))
@@ -216,25 +216,25 @@ SELECT COUNT(*) INTO p_total_pedidos
 FROM pedido
 WHERE codigo_cliente = p_codigo_cliente;
 -- Calculamos el acumulado total de los pagos registrados por este
-cliente
+-- cliente
 SELECT COALESCE(SUM(total), 0) INTO p_total_pagado
 FROM pago
 WHERE codigo_cliente = p_codigo_cliente;
 END//
 DELIMITER ;
 -- Invocación utilizando variables de sesión de MySQL para recoger
-las salidas
+-- las salidas
 CALL sp_obtener_estadisticas_cliente(101, @pedidos, @pagado);
 -- Visualizamos los resultados
 SELECT @pedidos AS pedidos_realizados, @pagado AS
 total_euros_pagados;</code></pre>
                     <h2 id="a8">2.3
-            Ámbito de Variables Locales y Asignaciones (DECLARE, SET)</h2>
+            Ámbito de Variables Locales y Asignaciones (<code>DECLARE</code>, <code>SET</code>)</h2>
                     <p>Las variables internas deben declararse obligatoriamente al principio
-                de un bloque BEGIN ... END utilizando la instrucción DECLARE [11.2].
+                de un bloque BEGIN ... <code>END</code> utilizando la instrucción <code>DECLARE</code> [11.2].
                 Tras su declaración, se les puede dar un valor inicial con la cláusula
-                DEFAULT o modificarse utilizando SET u obteniendo datos mediante la
-                cláusula INTO dentro de un SELECT.</p>
+                <code>DEFAULT</code> o modificarse utilizando <code>SET</code> u obteniendo datos mediante la
+                cláusula INTO dentro de un <code>SELECT</code>.</p>
                     <pre><code>DELIMITER //
 DROP PROCEDURE IF EXISTS sp_demo_variables_jardineria//
 CREATE PROCEDURE sp_demo_variables_jardineria(
@@ -280,13 +280,14 @@ CALL sp_demo_variables_jardineria('BCN-ES');</code></pre>
                             tipo de datos del resultado.</p>
                 </li>
                 <li>
-                    <pre><code>Contienen obligatoriamente al menos una sentencia RETURN que finaliza
-la ejecución de la función.</code></pre>
+                        <p>Contienen obligatoriamente al menos una sentencia
+                            <code>RETURN</code> que finaliza la ejecución de la función.</p>
                 </li>
                 <li>
-                    <pre><code>No se invocan con la sentencia CALL, sino que se pueden utilizar
-directamente dentro de sentencias DML (como parte de un SELECT, WHERE u
-ORDER BY), optimizando la legibilidad de las consultas complejas.</code></pre>
+                        <p>No se invocan con la sentencia <code>CALL</code>, sino que se pueden
+                            utilizar directamente dentro de sentencias DML (como parte de un
+                            <code>SELECT</code>, <code>WHERE</code> u <code>ORDER BY</code>),
+                            optimizando la legibilidad de las consultas complejas.</p>
                 </li>
             </ol>
                     <h2 id="a32-modificadores-de-comportamiento-de-funciones-en-mysql">3.2
@@ -307,11 +308,11 @@ ORDER BY), optimizando la legibilidad de las consultas complejas.</code></pre>
                 </li>
                 <li>
                         <p>READS SQL DATA: Indica que la rutina realizará consultas de lectura
-                            (SELECT) sobre tablas de la base de datos [1.9.3].</p>
+                            (<code>SELECT</code>) sobre tablas de la base de datos [1.9.3].</p>
                 </li>
                 <li>
                         <p>MODIFIES SQL DATA: Indica que la rutina ejecutará modificaciones
-                            (INSERT, UPDATE, DELETE).</p>
+                            (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).</p>
                 </li>
             </ul>
                     <p>Ejemplo (Calcular deuda de un cliente de Jardinería):</p>
@@ -330,7 +331,7 @@ DECLARE v_total_pedidos DECIMAL(15,2) DEFAULT 0.00;
 DECLARE v_total_pagado DECIMAL(15,2) DEFAULT 0.00;
 DECLARE v_deuda DECIMAL(15,2) DEFAULT 0.00;
 -- 1. Calcular el coste total acumulado de todos los pedidos
-detallados del cliente
+-- detallados del cliente
 SELECT COALESCE(SUM(dp.cantidad * dp.precio_unidad), 0.00) INTO
 v_total_pedidos
 FROM pedido p
@@ -369,7 +370,7 @@ WHERE ciudad = 'Madrid';</code></pre>
                 orden de procesamiento de las sentencias utilizando estructuras lógicas
                 avanzadas de decisión y repetición.</p>
                     <h2 id="a41-condicionales-if-then-else-y-case">4.1 Condicionales
-                (IF-THEN-ELSE y CASE)</h2>
+                (IF-THEN-ELSE y <code>CASE</code>)</h2>
                     <p>Permiten ejecutar diferentes fragmentos de código basándose en la
                 evaluación de una condición booleana.</p>
                     <pre><code>DELIMITER //
@@ -434,7 +435,7 @@ SET v_contador = v_contador + 1;
 END WHILE;
 END//
 -- Implementación usando REPEAT: Ejecuta el bloque y luego evalúa la
-condición de salida
+-- condición de salida
 DROP PROCEDURE IF EXISTS sp_llenar_repeat//
 CREATE PROCEDURE sp_llenar_repeat(IN p_tope INT)
 BEGIN
@@ -448,7 +449,7 @@ UNTIL v_contador &gt; p_tope
 END REPEAT;
 END//
 -- Implementación usando LOOP: Bucle infinito controlado manualmente
-mediante LEAVE e ITERATE
+-- mediante LEAVE e ITERATE
 DROP PROCEDURE IF EXISTS sp_llenar_loop//
 CREATE PROCEDURE sp_llenar_loop(IN p_tope INT)
 BEGIN
@@ -486,11 +487,11 @@ SELECT * FROM auxiliar_rangos;</code></pre>
                 primarias o caídas del sistema. Para evitar que la transacción completa
                 aborte de forma incontrolada, MySQL ofrece el uso de manejadores de
                 error declarativos [1.9].</p>
-                    <h2 id="a51-el-uso-de-declare-handler">5.1 El uso de DECLARE...
-                HANDLER</h2>
+                    <h2 id="a51-el-uso-de-declare-handler">5.1 El uso de <code>DECLARE</code>...
+                <code>HANDLER</code></h2>
                     <p>La sintaxis general para registrar un manejador de eventos
-                excepcionales es la siguiente:</p>
-                    <pre><code>DECLARE {CONTINUE | EXIT} HANDLER FOR condicion_error sentencia;</code></pre>
+                        excepcionales es
+                        <code>DECLARE {CONTINUE | EXIT} HANDLER FOR condicion_error sentencia;</code>.</p>
                     <ul>
                 <li>
                         <p><strong>CONTINUE:</strong> Ejecuta la sentencia correctora asociada y
@@ -499,7 +500,7 @@ SELECT * FROM auxiliar_rangos;</code></pre>
                 </li>
                 <li>
                         <p><strong>EXIT:</strong> Detiene la ejecución del bloque actual (BEGIN
-                            ... END) de manera inmediata tras realizar las acciones de resolución de
+                            ... <code>END</code>) de manera inmediata tras realizar las acciones de resolución de
                             errores establecidas [1.9].</p>
                 </li>
                 <li>
@@ -523,18 +524,19 @@ OUT p_resultado_operacion VARCHAR(100)
 )
 BEGIN
 -- Manejador específico para el Error 1062 de MySQL (Entrada
-duplicada en clave primaria)
+-- duplicada en clave primaria)
 DECLARE EXIT HANDLER FOR 1062
 BEGIN
-SET p_resultado_operacion = CONCAT('RECHAZADO: El ID de transacción
-"', p_id_transaccion, '" ya existe en el histórico de pagos.');
+SET p_resultado_operacion = CONCAT(
+    'RECHAZADO: El ID de transacción "', p_id_transaccion,
+    '" ya existe en el histórico de pagos.'
+);
 END;
 -- Manejador general para cualquier otro tipo de error de restricción
-o datos (Llave foránea incorrecta, etc.)
+-- o datos (Llave foránea incorrecta, etc.)
 DECLARE EXIT HANDLER FOR SQLEXCEPTION
 BEGIN
-SET p_resultado_operacion = 'RECHAZADO: Error general de integridad
-de base de datos.';
+SET p_resultado_operacion = 'RECHAZADO: Error general de integridad de base de datos.';
 END;
 -- Intentamos la inserción en la tabla de Jardinería
 INSERT INTO pago (codigo_cliente, forma_pago, id_transaccion,
@@ -549,7 +551,7 @@ CALL sp_registrar_pago_seguro(1, 'Transferencia', 'TR-REG-001',
 '2026-06-19', 450.50, @estado);
 SELECT @estado;
 -- Volvemos a llamar al procedimiento con la misma transacción para
-provocar la excepción de duplicidad controlada
+-- provocar la excepción de duplicidad controlada
 CALL sp_registrar_pago_seguro(1, 'Transferencia', 'TR-REG-001',
 '2026-06-19', 450.50, @estado);
 SELECT @estado;</code></pre>
@@ -564,13 +566,13 @@ SELECT @estado;</code></pre>
                     <h1 id="a13">6. CURSORES</h1>
                     <p>Un cursor es una estructura procedimental en memoria que permite
                 iterar y procesar, registro por registro, el conjunto de filas devuelto
-                por una consulta SELECT.</p>
+                por una consulta <code>SELECT</code>.</p>
                     <h2 id="a61-ciclo-de-vida-de-un-cursor">6.1 Ciclo de vida de un cursor</h2>
                     <p>El uso de un cursor sigue estrictamente un proceso secuencial de 4
                 pasos [1.8.7]:</p>
                     <ol type="1">
                 <li>
-                        <p><strong>DECLARE:</strong> Define el cursor vinculándolo a una
+                        <p><strong><code>DECLARE</code>:</strong> Define el cursor vinculándolo a una
                             consulta SQL selectiva. Esta instrucción debe colocarse después de
                             declarar todas las variables locales pero antes de los manejadores de
                             excepciones.</p>
@@ -608,13 +610,13 @@ DECLARE v_codigo_cliente INT;
 DECLARE v_limite_actual DECIMAL(15,2);
 DECLARE v_total_pagos DECIMAL(15,2);
 -- 2. Declaración del cursor sobre todos los clientes activos con
-crédito
+-- crédito
 DECLARE cursor_clientes CURSOR FOR
 SELECT codigo_cliente, limite_credito
 FROM cliente
 WHERE limite_credito &gt; 0.00;
 -- 3. Handler asociado para controlar cuándo el cursor se queda sin
-filas (NOT FOUND)
+-- filas (NOT FOUND)
 DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_finalizado = TRUE;
 -- 4. Abrir la consulta y cargar el puntero
 OPEN cursor_clientes;
@@ -630,7 +632,7 @@ SELECT COALESCE(SUM(total), 0.00) INTO v_total_pagos
 FROM pago
 WHERE codigo_cliente = v_codigo_cliente;
 -- Si el total de pagos reales acumulados supera el 80% de su límite,
-aumentamos el límite
+-- aumentamos el límite
 IF v_total_pagos &gt; (v_limite_actual * 0.80) THEN
 UPDATE cliente
 SET limite_credito = v_limite_actual * 1.25
@@ -642,7 +644,7 @@ CLOSE cursor_clientes;
 END//
 DELIMITER ;
 -- Ejecutamos la reevaluación de límites del sistema completo de
-Jardinería
+-- Jardinería
 CALL sp_optimizar_credito_clientes_activos();</code></pre>
                 </article>
             </details>
@@ -655,10 +657,10 @@ CALL sp_optimizar_credito_clientes_activos();</code></pre>
                     <h1 id="a14">7. DISPARADORES (TRIGGERS)</h1>
                     <p>Un disparador o <em>trigger</em> es un objeto de base de datos
                 asociado a una tabla que se activa de manera automática e implícita
-                cuando se ejecuta un evento DML de modificación de datos (INSERT, UPDATE
-                o DELETE) sobre dicha tabla [1.8.8].</p>
+                cuando se ejecuta un evento DML de modificación de datos (<code>INSERT</code>, <code>UPDATE</code>
+                o <code>DELETE</code>) sobre dicha tabla [1.8.8].</p>
                     <h2 id="a71-logica-de-ejecucion-beforeafter-e-insertupdatedelete">7.1 Lógica
-                de ejecución: BEFORE/AFTER e INSERT/UPDATE/DELETE</h2>
+                de ejecución: BEFORE/AFTER e <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code></h2>
                     <p>Un disparador puede configurarse para activarse en dos instantes
                 temporales distintos:</p>
                     <ul>
@@ -681,14 +683,14 @@ CALL sp_optimizar_credito_clientes_activos();</code></pre>
                 contextuales:</p>
                     <ul>
                 <li>
-                    <pre><code>NEW: Objeto temporal que contiene los valores de las
-columnas que se están insertando o modificando. (Disponible en INSERT y
-UPDATE) [1.8.8].</code></pre>
+                    <p><strong>NEW:</strong> Objeto temporal que contiene los valores de las
+                        columnas que se están insertando o modificando (disponible en <code>INSERT</code> y
+                        <code>UPDATE</code>) [1.8.8].</p>
                 </li>
                 <li>
                         <p><strong>OLD:</strong> Objeto temporal que contiene los valores de las
-                            columnas previos a la actualización o eliminación. (Disponible en UPDATE
-                            y DELETE) [1.8.8].</p>
+                            columnas previos a la actualización o eliminación. (Disponible en <code>UPDATE</code>
+                            y <code>DELETE</code>) [1.8.8].</p>
                 </li>
             </ul>
                     <div class="table-wrapper">
@@ -703,17 +705,17 @@ UPDATE) [1.8.8].</code></pre>
                         </thead>
                         <tbody>
                             <tr class="odd">
-                                <td><strong>INSERT</strong></td>
+                                <td><strong><code>INSERT</code></strong></td>
                                 <td>Sí (Lectura / Modificación en BEFORE)</td>
                                 <td>No</td>
                             </tr>
                             <tr class="header">
-                                <td><strong>UPDATE</strong></td>
+                                <td><strong><code>UPDATE</code></strong></td>
                                 <td>Sí (Lectura / Modificación en BEFORE)</td>
                                 <td>Sí (Solo Lectura)</td>
                             </tr>
                             <tr class="odd">
-                                <td><strong>DELETE</strong></td>
+                                <td><strong><code>DELETE</code></strong></td>
                                 <td>No</td>
                                 <td>Sí (Solo Lectura)</td>
                             </tr>
@@ -721,7 +723,7 @@ UPDATE) [1.8.8].</code></pre>
                     </table>
                 </div>
             </div>
-                    <p>Ejemplo de Trigger BEFORE INSERT (Validación de stock e integridad
+                    <p>Ejemplo de Trigger BEFORE <code>INSERT</code> (Validación de stock e integridad
                 referencial):</p>
                     <p>Un SysAdmin debe impedir que se registre un pedido de productos de
                 jardinería si no existe stock real suficiente en el inventario,
@@ -734,23 +736,22 @@ FOR EACH ROW
 BEGIN
 DECLARE v_stock_disponible INT;
 -- Obtener la cantidad de existencias físicas reales del producto
-seleccionado
+-- seleccionado
 SELECT cantidad_en_stock INTO v_stock_disponible
 FROM producto
 WHERE codigo_producto = NEW.codigo_producto;
 -- Si se solicita mayor cantidad que la disponible, generamos una
-excepción personalizada
+-- excepción personalizada
 IF NEW.cantidad &gt; v_stock_disponible THEN
 SIGNAL SQLSTATE '45000'
-SET MESSAGE_TEXT = 'OPERACIÓN RECHAZADA: Stock insuficiente para
-procesar la línea del producto.';
+SET MESSAGE_TEXT = 'OPERACIÓN RECHAZADA: Stock insuficiente para procesar la línea del producto.';
 END IF;
 END//
 DELIMITER ;</code></pre>
                     <p>Implementaremos un disparador que nos permita registrar en tiempo
                 real un log de pagos que van realizando los clientes. Primero creamos
                 una tabla dedicada a centralizar las notificaciones de pagos [1.10].</p>
-                    <pre><code>eroría-- Creamos la tabla de soporte técnico de notificaciones
+                    <pre><code class="language-sql">-- Creamos la tabla de soporte técnico de notificaciones
 CREATE TABLE IF NOT EXISTS notificaciones (
 id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -764,7 +765,7 @@ AFTER INSERT ON pago
 FOR EACH ROW
 BEGIN
 -- Almacena de manera automática el pago registrado en nuestra tabla
-de notificaciones
+-- de notificaciones
 INSERT INTO notificaciones (total, codigo_cliente)
 VALUES (NEW.total, NEW.codigo_cliente);
 END//

@@ -131,14 +131,14 @@
                             CHANGE MASTER TO MASTER_USER='repl', MASTER_PASSWORD='replpassword' FOR
                             CHANNEL 'group_replication_recovery';<br>
                             -- Activa el bootstrap para crear el grupo<br>
-                            SET GLOBAL group_replication_bootstrap_group=ON;<br>
+                            <code>SET</code> GLOBAL group_replication_bootstrap_group=<code>ON</code>;<br>
                             START GROUP_REPLICATION;<br>
-                            SET GLOBAL group_replication_bootstrap_group=OFF;</p>
+                            <code>SET</code> GLOBAL group_replication_bootstrap_group=OFF;</p>
                 </li>
                 <li>
-                    <pre><code>Entrega: Captura del comando SELECT * FROM
-performance_schema.replication_group_members; mostrando el nodo 1 como
-ONLINE.</code></pre>
+                    <p><strong>Entrega:</strong> Captura del resultado de esta consulta,
+                        mostrando el nodo 1 como ONLINE:</p>
+                    <pre><code class="language-sql">SELECT * FROM performance_schema.replication_group_members;</code></pre>
                 </li>
             </ol>
                 </article>
@@ -170,17 +170,16 @@ ONLINE.</code></pre>
                     puntos)</strong></p>
 <ol type="1">
                 <li>
-                    <pre><code>En el Primario (normalmente mysql1), crea
-datos:
-CREATE DATABASE alta_disponibilidad;
+                    <p>En el primario (normalmente mysql1), crea una base de datos y un registro
+                        inicial:</p>
+                    <pre><code class="language-sql">CREATE DATABASE alta_disponibilidad;
 USE alta_disponibilidad;
 CREATE TABLE nodos (id INT PRIMARY KEY, nombre VARCHAR(50));
 INSERT INTO nodos VALUES (1, 'Nodo Primario Inicial');</code></pre>
                 </li>
                 <li>
-                    <pre><code>Accede a mysql3 (Secundario) y verifica la recepción
-inmediata:
-SELECT * FROM alta_disponibilidad.nodos;</code></pre>
+                    <p>Accede a mysql3 (secundario) y verifica que el registro se haya replicado:</p>
+                    <pre><code class="language-sql">SELECT * FROM alta_disponibilidad.nodos;</code></pre>
                 </li>
                 <li>
                         <p><strong>Entrega:</strong> Captura de la consulta en el nodo 3 y
@@ -208,7 +207,7 @@ SELECT * FROM alta_disponibilidad.nodos;</code></pre>
                 <li>
                         <p><strong>Entrega:</strong> Captura donde se vea que mysql1 ha
                             desaparecido o está UNREACHABLE y que un nuevo nodo ha pasado de
-                            SECONDARY a PRIMARY.</p>
+                            SECONDARY a <code>PRIMARY</code>.</p>
                 </li>
             </ol>
                 </article>

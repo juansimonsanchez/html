@@ -164,7 +164,7 @@
                 </li>
                 <li>
                         <p><strong>Índices:</strong> Configurar índices en las columnas
-                            utilizadas frecuentemente bajo cláusulas WHERE, JOIN o ORDER BY. Los
+                            utilizadas frecuentemente bajo cláusulas <code>WHERE</code>, <code>JOIN</code> o <code>ORDER BY</code>. Los
                             índices mejoran drásticamente el rendimiento al acelerar la recuperación
                             de datos, evitando barridos secuenciales completos de tablas (<em>Full
                                 Table Scans</em>).</p>
@@ -286,7 +286,7 @@
                         <li>
                                 <p>Archivos .ibd: Espacio de tablas independiente por tabla
                                     (<em>file-per-table tablespace</em>). Cuando la variable
-                                    innodb_file_per_table está en ON (valor por defecto en MySQL 8), cada
+                                    innodb_file_per_table está en <code>ON</code> (valor por defecto en MySQL 8), cada
                                     tabla de una base de datos almacena sus registros e índices
                                     estructurados de forma física en su propio archivo .ibd.</p>
                         </li>
@@ -520,8 +520,8 @@ SET @@sql_mode = 'TRADITIONAL';
 
 -- Forma 6: Asignación implícita de sesión
 SET sql_mode = 'TRADITIONAL';</code></pre>
-                    <h2 id="a53-set-persist-y-set-persistonly"><strong>5.3</strong> SET PERSIST
-                    y SET PERSIST_ONLY</h2>
+                    <h2 id="a53-set-persist-y-set-persistonly"><strong>5.3</strong> <code>SET PERSIST</code>
+                    y <code>SET</code> PERSIST_ONLY</h2>
                     <p>Tradicionalmente, para fijar un cambio de forma definitiva, el
                     SysAdmin debía conectarse al servidor por SSH, editar manualmente el
                     fichero de configuración de MySQL con permisos de superusuario (sudo
@@ -535,11 +535,11 @@ SET PERSIST max_connections = 250;
 -- Sintaxis alternativa equivalente
 SET @@PERSIST.max_connections = 250;</code></pre>
                     <p><strong>¿Cómo funciona internamente?</strong></p>
-                    <p>Al ejecutar la instrucción SET PERSIST, MySQL realiza dos acciones
+                    <p>Al ejecutar la instrucción <code>SET PERSIST</code>, MySQL realiza dos acciones
                     automáticas en un solo paso:</p>
                     <ol type="1">
                     <li>
-                            <p>Aplica el cambio en tiempo de ejecución en la memoria RAM (SET
+                            <p>Aplica el cambio en tiempo de ejecución en la memoria RAM (<code>SET</code>
                                 GLOBAL).</p>
                     </li>
                     <li>
@@ -566,12 +566,12 @@ SET @@PERSIST.max_connections = 250;</code></pre>
                     archivo JSON /var/lib/mysql/mysqld-auto.cnf para <strong>sobrescribir
                         todos los parámetros estáticos</strong>.</p>
                     <h5 id="el-comando-restrictivo-set-persistonly">El comando restrictivo
-                    SET PERSIST_ONLY:</h5>
+                    <code>SET</code> PERSIST_ONLY:</h5>
                     <p>Existen parámetros que son inalterables en RAM con el motor activo y
                     requieren obligatoriamente un reinicio físico del servidor de bases de
                     datos para su carga (por ejemplo, el puerto de escucha port o la
                     asignación de memoria estática innodb_buffer_pool_size). Intentar usar
-                    SET GLOBAL sobre ellos lanzará un error crítico de ejecución.</p>
+                    <code>SET</code> GLOBAL sobre ellos lanzará un error crítico de ejecución.</p>
                     <p>Para estos casos, utilizamos:</p>
                     <pre><code>-- Escribe la variable en el archivo de autoconfiguración persistente de disco pero NO intenta aplicarla en caliente en RAM
 SET PERSIST_ONLY innodb_buffer_pool_size = 1073741824;
@@ -624,8 +624,8 @@ RESET PERSIST;</code></pre>
                             <p><strong>Transacciones y Operaciones (Mutación de Datos):</strong>
                             Registro físico de las sentencias ejecutadas por los usuarios que
                             afecten de forma directa a la estructura física de la base de datos
-                            (sentencias DDL como CREATE o ALTER) o a la información contenida en
-                            ella (sentencias DML como INSERT, UPDATE o DELETE).</p>
+                            (sentencias DDL como <code>CREATE</code> o <code>ALTER</code>) o a la información contenida en
+                            ella (sentencias DML como <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code>).</p>
                     </li>
                 </ol>
                     <h2 id="a62-registro-de-errores-error-log-y-filtros-json"><strong>6.2</strong>
@@ -668,7 +668,7 @@ general_log_file = /var/log/mysql/query.log</code></pre>
                             <p><strong>Privacidad e Información Sensible (Seguridad):</strong> El
                                 General Log escribe las sentencias en formato plano ASCII. Si un script
                                 o sistema web ejecuta comandos de creación de usuarios o inserción de
-                                datos (INSERT INTO usuarios (usuario, password) VALUES ('sysadmin',
+                                datos (<code>INSERT INTO</code> usuarios (usuario, password) <code>VALUES</code> ('sysadmin',
                                 'SuperSecPass123')), las claves de usuario se escribirán en texto plano
                                 dentro de /var/log/mysql/query.log. Si un intruso consiguiera acceso de
                             lectura al servidor de ficheros del sistema operativo, toda la seguridad
@@ -797,7 +797,7 @@ LIMIT 20;</code></pre>
                     <p>Comprobación de Actividad SQL y Contador de consultas realizadas:</p>
                     <p>La tabla status_by_user muestra las variables de estado acumuladas
                     por hilos de conexión individuales. Para obtener una visión cuantitativa
-                    de cuántas lecturas de datos (SELECT) ha realizado el usuario root para
+                    de cuántas lecturas de datos (<code>SELECT</code>) ha realizado el usuario root para
                     evaluar la carga de trabajo en el servidor:</p>
                     <pre><code>SELECT USER, VARIABLE_NAME, VARIABLE_VALUE
 FROM performance_schema.status_by_user

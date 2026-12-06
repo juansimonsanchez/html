@@ -127,7 +127,7 @@
                 disco (<em>Full Table Scans</em>).</p>
                     <h2 id="a21-la-regla-del-equilibrio-de-escritura-lectura">2.1 La Regla del
                 Equilibrio de Escritura-Lectura</h2>
-                    <p>Aunque los índices aceleran exponencialmente las lecturas (SELECT),
+                    <p>Aunque los índices aceleran exponencialmente las lecturas (<code>SELECT</code>),
                 introducen un coste que el administrador debe balancear
                 cuidadosamente:</p>
                     <ul>
@@ -137,8 +137,8 @@
                             .ibd).</p>
                 </li>
                 <li>
-                        <p><strong>Sobrecarga en Operaciones DML (INSERT, UPDATE,
-                                DELETE):</strong> Cada vez que un registro muta, se inserta o se borra
+                        <p><strong>Sobrecarga en Operaciones DML (<code>INSERT</code>, <code>UPDATE</code>,
+                                <code>DELETE</code>):</strong> Cada vez que un registro muta, se inserta o se borra
                             de una tabla, el motor de bases de datos debe reorganizar y reescribir
                             de forma síncrona las estructuras de índices asociadas en disco,
                             penalizando el rendimiento de escritura.</p>
@@ -158,7 +158,7 @@
                 <li>
                         <p><strong>Índices de Clave Primaria (<em>Primary Key</em>):</strong>
                             Identifican un registro de manera unívoca. No permiten valores
-                            duplicados ni nulos (NULL). En InnoDB, la Clave Primaria determina
+                            duplicados ni nulos (<code>NULL</code>). En InnoDB, la Clave Primaria determina
                             físicamente el orden en el que se almacenan las filas en disco (Índice
                             Clustered o Agrupado).</p>
                 </li>
@@ -166,13 +166,13 @@
                         <p><strong>Índices de Clave Ajena (<em>Foreign Key</em>):</strong>
                             Indizan de forma automática las columnas que actúan como enlaces
                             relacionales con otras tablas para optimizar el rendimiento de las
-                            operaciones JOIN y verificar la integridad referencial de forma
+                            operaciones <code>JOIN</code> y verificar la integridad referencial de forma
                             ágil.</p>
                 </li>
                 <li>
                         <p><strong>Índices Únicos (<em>Unique Index</em>):</strong> Garantizan
                             que no existan registros repetidos en la columna indexada. A diferencia
-                            de las claves primarias, admiten valores nulos (NULL).</p>
+                            de las claves primarias, admiten valores nulos (<code>NULL</code>).</p>
                 </li>
                 <li>
                         <p><strong>Índices con Valores Repetidos (Índices Secundarios o No
@@ -240,40 +240,40 @@
                     <h2 id="a31-creacion-de-indices">3.1 Creación de Índices</h2>
                     <p>MySQL permite declarar índices mediante tres mecanismos
                 diferenciados.</p>
-                    <p><strong>Método 1: Sentencia Directa CREATE INDEX</strong></p>
+                    <p><strong>Método 1: Sentencia Directa <code>CREATE INDEX</code></strong></p>
                     <p>Es la sentencia estándar e imperativa para crear índices secundarios
                 en caliente sobre tablas ya existentes.</p>
                     <p>-- Crear un índice no único estándar<br>
-                CREATE INDEX idx_pais ON cliente(pais);<br>
+                <code>CREATE INDEX</code> idx_pais <code>ON</code> cliente(pais);<br>
                 <br>
                 -- Crear un índice único restrictivo<br>
-                CREATE UNIQUE INDEX idx_email ON empleado(email);
+                <code>CREATE</code> UNIQUE <code>INDEX</code> idx_email <code>ON</code> empleado(email);
             </p>
-                    <p><strong>Método 2: Sentencia de Alteración Estructural ALTER
-                    TABLE</strong></p>
+                    <p><strong>Método 2: Sentencia de Alteración Estructural <code>ALTER</code>
+                    <code>TABLE</code></strong></p>
                     <p>Permite añadir índices utilizando la sintaxis de alteración física de
                 la tabla. Con este método es posible omitir el nombre del índice de
                 forma explícita; el motor le asignará de forma automática el nombre de
                 la columna indexada.</p>
                     <p>-- Creación con nombre explícito<br>
-                ALTER TABLE cliente ADD INDEX idx_nombre (nombre);<br>
+                <code>ALTER TABLE</code> cliente ADD <code>INDEX</code> idx_nombre (nombre);<br>
                 <br>
                 -- Creación sin especificar nombre (se llamará de forma implícita
                 "nombre")<br>
-                ALTER TABLE cliente ADD INDEX (nombre);
+                <code>ALTER TABLE</code> cliente ADD <code>INDEX</code> (nombre);
             </p>
-                    <p><strong>Método 3: Declaración inline en CREATE TABLE</strong></p>
+                    <p><strong>Método 3: Declaración inline en <code>CREATE TABLE</code></strong></p>
                     <p>Definición de índices físicos de manera concurrente en la estructura
                 de creación inicial de la tabla.</p>
-                    <p>CREATE TABLE cliente (<br>
+                    <p><code>CREATE TABLE</code> cliente (<br>
                 id INT UNSIGNED AUTO_INCREMENT,<br>
-                nombre VARCHAR(50) NOT NULL,<br>
-                email VARCHAR(150) NOT NULL,<br>
-                telefono VARCHAR(9) NOT NULL,<br>
-                PRIMARY KEY (id),<br>
+                nombre VARCHAR(50) <code>NOT NULL</code>,<br>
+                email VARCHAR(150) <code>NOT NULL</code>,<br>
+                telefono VARCHAR(9) <code>NOT NULL</code>,<br>
+                <code>PRIMARY KEY</code> (id),<br>
                 UNIQUE KEY uq_email (email),<br>
-                INDEX idx_nombre (nombre)<br>
-                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;</p>
+                <code>INDEX</code> idx_nombre (nombre)<br>
+                ) ENGINE=InnoDB <code>DEFAULT</code> CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;</p>
                     <h2 id="a32-indices-compuestos-y-la-regla-del-prefijo-izquierdo">3.2 Índices
                 Compuestos y la Regla del Prefijo Izquierdo</h2>
                     <p>Un <strong>Índice Compuesto</strong> es aquel creado sobre más de una
@@ -281,7 +281,7 @@
                 estricta la <strong>Regla del Prefijo Izquierdo</strong>
                 (<em>Left-Prefix Rule</em>).</p>
                     <p><strong>Ejemplo de Declaración:</strong></p>
-                    <p>CREATE INDEX idx_apellido_nombre ON cliente (apellido_contacto,
+                    <p><code>CREATE INDEX</code> idx_apellido_nombre <code>ON</code> cliente (apellido_contacto,
                 nombre_contacto);</p>
                     <p>Este índice compuesto físico se almacena ordenado jerárquicamente:
                 primero por apellido_contacto y, ante colisión de apellidos, se ordena
@@ -293,7 +293,7 @@
 'Gómez' AND nombre_contacto = 'Ana').</code></pre>
                 </li>
                 <li>
-                        <p>Únicamente por la columna del prefijo izquierdo (WHERE
+                        <p>Únicamente por la columna del prefijo izquierdo (<code>WHERE</code>
                             apellido_contacto = 'Gómez').</p>
                 </li>
             </ol>
@@ -312,7 +312,7 @@
                 VARCHAR(50)<br>
                 -- Creamos un índice que almacenará solo los primeros 25
                 caracteres<br>
-                CREATE INDEX idx_nombre_cliente ON cliente (nombre_cliente(25));</p>
+                <code>CREATE INDEX</code> idx_nombre_cliente <code>ON</code> cliente (nombre_cliente(25));</p>
                     <p><strong>Cálculo Metodológico de la Longitud Óptima del
                     Prefijo:</strong></p>
                     <p>Para determinar el número óptimo de caracteres necesarios para el
@@ -320,16 +320,16 @@
                 forma analítica la ganancia de valores distintos agregando bytes.</p>
                     <p>-- 1. Evaluamos la cardinalidad total de valores únicos en la columna
                 entera<br>
-                SELECT COUNT(DISTINCT nombre_cliente) FROM cliente;<br>
+                <code>SELECT</code> COUNT(<code>DISTINCT</code> nombre_cliente) <code>FROM</code> cliente;<br>
                 <br>
                 -- 2. Evaluamos la cardinalidad de valores únicos utilizando un prefijo
                 de N caracteres<br>
-                SELECT<br>
-                COUNT(DISTINCT LEFT(nombre_cliente, 5)) AS pref_5,<br>
-                COUNT(DISTINCT LEFT(nombre_cliente, 10)) AS pref_10,<br>
-                COUNT(DISTINCT LEFT(nombre_cliente, 12)) AS pref_12,<br>
-                COUNT(DISTINCT LEFT(nombre_cliente, 15)) AS pref_15<br>
-                FROM cliente;
+                <code>SELECT</code><br>
+                COUNT(<code>DISTINCT</code> LEFT(nombre_cliente, 5)) <code>AS</code> pref_5,<br>
+                COUNT(<code>DISTINCT</code> LEFT(nombre_cliente, 10)) <code>AS</code> pref_10,<br>
+                COUNT(<code>DISTINCT</code> LEFT(nombre_cliente, 12)) <code>AS</code> pref_12,<br>
+                COUNT(<code>DISTINCT</code> LEFT(nombre_cliente, 15)) <code>AS</code> pref_15<br>
+                <code>FROM</code> cliente;
             </p>
                     <p>El DBA seleccionará el menor prefijo $N$ que proporcione una
                 cardinalidad de valores únicos muy cercana al 100% de la columna sin
@@ -343,24 +343,24 @@
                 FULLTEXT en los motores InnoDB y MyISAM, implementando índices
                 invertidos estructurados léxicamente.</p>
                     <p><strong>Ejemplo de Declaración:</strong></p>
-                    <p>CREATE FULLTEXT INDEX idx_nombre_descripcion ON producto(nombre,
+                    <p><code>CREATE</code> FULLTEXT <code>INDEX</code> idx_nombre_descripcion <code>ON</code> producto(nombre,
                 descripcion);</p>
                     <p><strong>Sintaxis de Consulta:</strong></p>
                     <p>La explotación de estos índices se realiza utilizando las funciones
                 específicas MATCH() y AGAINST().</p>
-                    <p>SELECT nombre, descripcion<br>
-                FROM producto<br>
-                WHERE MATCH(nombre, descripcion) AGAINST ('acero' IN NATURAL LANGUAGE
+                    <p><code>SELECT</code> nombre, descripcion<br>
+                <code>FROM</code> producto<br>
+                <code>WHERE</code> MATCH(nombre, descripcion) AGAINST ('acero' <code>IN</code> NATURAL LANGUAGE
                 MODE);</p>
                     <p><strong>Modos de Búsqueda Full-Text:</strong></p>
                     <ol type="1">
                 <li>
-                        <p><strong>IN NATURAL LANGUAGE MODE (Por defecto):</strong> Trata los
+                        <p><strong><code>IN</code> NATURAL LANGUAGE MODE (Por defecto):</strong> Trata los
                             datos de entrada como una frase en lenguaje natural. No admite
                             operadores lógicos ni caracteres de control especiales.</p>
                 </li>
                 <li>
-                        <p><strong>IN BOOLEAN MODE:</strong> Permite el uso de operadores
+                        <p><strong><code>IN</code> BOOLEAN MODE:</strong> Permite el uso de operadores
                             booleanos avanzados para definir condiciones complejas:</p>
                     <ul>
                         <li>
@@ -385,8 +385,8 @@
                     <p><strong>Ejemplo en Modo Booleano:</strong></p>
                     <p>-- Buscar filas con la palabra "planta" de forma obligatoria, pero
                 que NO contengan la palabra "árbol"<br>
-                SELECT * FROM producto<br>
-                WHERE MATCH(nombre, descripcion) AGAINST ('+planta -arbol' IN BOOLEAN
+                <code>SELECT</code> * <code>FROM</code> producto<br>
+                <code>WHERE</code> MATCH(nombre, descripcion) AGAINST ('+planta -arbol' <code>IN</code> BOOLEAN
                 MODE);</p>
                     <h2 id="a35-indices-funcionales">3.5 Índices Funcionales</h2>
                     <p>A partir de la versión <strong>8.0.13 de MySQL</strong>, es posible
@@ -396,7 +396,7 @@
                     <p><strong>Ejemplo de Declaración:</strong></p>
                     <p>-- Crear un índice sobre la expresión del año de la columna
                 fecha_pago<br>
-                CREATE INDEX idx_year_functional_index ON pago ((YEAR(fecha_pago)));</p>
+                <code>CREATE INDEX</code> idx_year_functional_index <code>ON</code> pago ((YEAR(fecha_pago)));</p>
                 </article>
             </details>
         </section>
@@ -412,10 +412,10 @@
             </h2>
                     <p>Un SysAdmin debe auditar con frecuencia el estado físico de sus
                 tablas e índices para evaluar si es preciso reconstruirlos.</p>
-                    <p><strong>Comando SHOW INDEX:</strong></p>
-                    <p>SHOW INDEX FROM cliente FROM jardineria;</p>
+                    <p><strong>Comando <code>SHOW</code> <code>INDEX</code>:</strong></p>
+                    <p><code>SHOW</code> <code>INDEX</code> <code>FROM</code> cliente <code>FROM</code> jardineria;</p>
                     <h4 id="atributos-clave-devueltos-en-show-index">Atributos Clave
-                devueltos en SHOW INDEX:</h4>
+                devueltos en <code>SHOW</code> <code>INDEX</code>:</h4>
                     <ul>
                 <li>
                         <p><strong>Table:</strong> El nombre físico de la tabla asociada.</p>
@@ -437,7 +437,7 @@
                 </li>
                 <li>
                         <p><strong>Collation:</strong> Ordenamiento del índice (en árboles B
-                            suele ser A para orden ascendente, o NULL si no hay ordenamiento).</p>
+                            suele ser A para orden ascendente, o <code>NULL</code> si no hay ordenamiento).</p>
                 </li>
                 <li>
                         <p><strong>Cardinality:</strong> Una estimación de la cantidad de
@@ -450,7 +450,7 @@
                 </li>
             </ul>
                     <p>También es viable realizar diagnósticos rápidos utilizando DESCRIBE o
-                SHOW COLUMNS:</p>
+                <code>SHOW</code> COLUMNS:</p>
                     <p>DESCRIBE cliente;</p>
                     <p>La columna Key mostrará etiquetas descriptivas como PRI (Primary
                 Key), UNI (Unique Index), o MUL (índice no único con valores repetidos o
@@ -460,37 +460,37 @@
                     <p>Con la actividad de inserción y borrado, los índices sufren
                 degradación de rendimiento por fragmentación física. El motor dispone de
                 dos comandos de mantenimiento crítico:</p>
-                    <p><strong>Comando ANALYZE TABLE:</strong></p>
+                    <p><strong>Comando ANALYZE <code>TABLE</code>:</strong></p>
                     <p>Analiza y almacena en el diccionario de datos del SGBD la
                 distribución exacta de claves de la tabla. El optimizador utiliza estas
                 estadísticas para calcular los costes de los planes de consulta y
-                decidir el orden óptimo de los JOIN. Se aconseja ejecutarlo tras cargas
+                decidir el orden óptimo de los <code>JOIN</code>. Se aconseja ejecutarlo tras cargas
                 masivas de datos.</p>
-                    <p>ANALYZE TABLE cliente, pago;</p>
-                    <p><strong>Comando OPTIMIZE TABLE:</strong></p>
+                    <p>ANALYZE <code>TABLE</code> cliente, pago;</p>
+                    <p><strong>Comando OPTIMIZE <code>TABLE</code>:</strong></p>
                     <p>Realiza una desfragmentación de las tablas de datos e índices,
                 liberando el espacio vacío que ha quedado reservado por operaciones de
                 borrado previas, y reordenando físicamente las claves en disco.</p>
-                    <p>OPTIMIZE TABLE cliente;</p>
+                    <p>OPTIMIZE <code>TABLE</code> cliente;</p>
                 </article>
             </details>
         </section>
 
         <section>
             <details class="accordion" id="page-section-7">
-                <summary class="summary-title">5. PLANES DE EJECUCIÓN CON EXPLAIN <a class="headerlink" href="#a5-planes-de-ejecucion-con-explain" title="Enlace permanente">¶</a></summary>
+                <summary class="summary-title">5. PLANES DE EJECUCIÓN CON <code>EXPLAIN</code> <a class="headerlink" href="#a5-planes-de-ejecucion-con-explain" title="Enlace permanente">¶</a></summary>
                 <article class="box-card">
                     <h1 id="a5-planes-de-ejecucion-con-explain">5. PLANES DE EJECUCIÓN CON
-                EXPLAIN
+                <code>EXPLAIN</code>
             </h1>
-                    <p>EXPLAIN es la instrucción diagnóstica que nos permite analizar de qué
+                    <p><code>EXPLAIN</code> es la instrucción diagnóstica que nos permite analizar de qué
                 manera el motor de almacenamiento de bases de datos va a resolver una
                 consulta SQL antes de ejecutarla, desglosando los costes previstos.</p>
-                    <p>EXPLAIN SELECT nombre_contacto, telefono FROM cliente WHERE pais =
+                    <p><code>EXPLAIN</code> <code>SELECT</code> nombre_contacto, telefono <code>FROM</code> cliente <code>WHERE</code> pais =
                 'France';</p>
                     <h2 id="a51-estructura-e-interpretacion-de-columnas-clave">5.1 Estructura e
                 Interpretación de Columnas Clave</h2>
-                    <p>Al ejecutar EXPLAIN, el SGBD devuelve una fila por cada tabla
+                    <p>Al ejecutar <code>EXPLAIN</code>, el SGBD devuelve una fila por cada tabla
                 implicada en la consulta con la siguiente estructura de columnas:</p>
                     <pre><code>Columna
 Significado Técnico e Impacto en el
@@ -573,7 +573,7 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                 </li>
                 <li>
                         <p><strong>eq_ref:</strong> Se utiliza un índice único o clave primaria
-                            para resolver un JOIN con la tabla anterior. Se accede de forma unívoca
+                            para resolver un <code>JOIN</code> con la tabla anterior. Se accede de forma unívoca
                             a un registro por cada fila procesada de la primera tabla.</p>
                 </li>
                 <li>
@@ -583,7 +583,7 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                 <li>
                         <p><strong>range:</strong> Se realiza un escaneo de un rango ordenado de
                             claves de un índice, resolviendo condiciones que usan operadores como
-                            &gt;, &lt;, BETWEEN, IN(), o LIKE 'prefix%'.</p>
+                            &gt;, &lt;, BETWEEN, <code>IN</code>(), o LIKE 'prefix%'.</p>
                 </li>
                 <li>
                         <p><strong>index:</strong> Se escanea el árbol de índices de forma
@@ -610,10 +610,10 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                     <h2 id="a61-caso-1-optimizacion-de-busquedas-simples">6.1 Caso 1:
                 Optimización de Búsquedas Simples</h2>
                     <p><strong>Consulta Original:</strong></p>
-                    <p>SELECT nombre_contacto, telefono FROM cliente WHERE pais =
+                    <p><code>SELECT</code> nombre_contacto, telefono <code>FROM</code> cliente <code>WHERE</code> pais =
                 'France';</p>
-                    <p><strong>Análisis Inicial con EXPLAIN:</strong></p>
-                    <p>EXPLAIN SELECT nombre_contacto, telefono FROM cliente WHERE pais =
+                    <p><strong>Análisis Inicial con <code>EXPLAIN</code>:</strong></p>
+                    <p><code>EXPLAIN</code> <code>SELECT</code> nombre_contacto, telefono <code>FROM</code> cliente <code>WHERE</code> pais =
                 'France';</p>
                     <p><strong>Resultado del Plan:</strong></p>
                     <ul>
@@ -621,10 +621,10 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                         <p>type = ALL</p>
                 </li>
                 <li>
-                        <p>possible_keys = NULL</p>
+                        <p>possible_keys = <code>NULL</code></p>
                 </li>
                 <li>
-                        <p>key = NULL</p>
+                        <p>key = <code>NULL</code></p>
                 </li>
                 <li>
                         <p>rows = 36 (Número total de filas de la tabla cliente)</p>
@@ -640,9 +640,9 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                     <p><strong>Corrección y Optimización:</strong></p>
                     <p>-- Creamos un índice secundario B-Tree sobre la columna de
                 filtrado<br>
-                CREATE INDEX idx_pais ON cliente(pais);</p>
-                    <p><strong>Análisis Posterior con EXPLAIN:</strong></p>
-                    <p>EXPLAIN SELECT nombre_contacto, telefono FROM cliente WHERE pais =
+                <code>CREATE INDEX</code> idx_pais <code>ON</code> cliente(pais);</p>
+                    <p><strong>Análisis Posterior con <code>EXPLAIN</code>:</strong></p>
+                    <p><code>EXPLAIN</code> <code>SELECT</code> nombre_contacto, telefono <code>FROM</code> cliente <code>WHERE</code> pais =
                 'France';</p>
                     <h5 id="resultado-del-plan-optimizado">Resultado del Plan
                 Optimizado:
@@ -661,7 +661,7 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                         <p>rows = 2</p>
                 </li>
                 <li>
-                        <p>Extra = NULL</p>
+                        <p>Extra = <code>NULL</code></p>
                 </li>
             </ul>
                     <p><strong>Diagnóstico:</strong> Tras la creación de la estructura del
@@ -675,20 +675,20 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                     <p>Un fallo de diseño muy recurrente en administración de bases de datos
                 es escribir consultas que utilicen funciones matemáticas, de
                 manipulación de cadenas de texto o de fecha directamente sobre la
-                columna de filtrado bajo un bloque WHERE. Esto inhabilita la capacidad
+                columna de filtrado bajo un bloque <code>WHERE</code>. Esto inhabilita la capacidad
                 del motor de aprovechar un índice tradicional (la consulta pierde su
                 <strong>Sargabilidad</strong> - <em>Search Argument Able</em>).
             </p>
                     <p><strong>Escenario de Comparación:</strong></p>
                     <p><strong>Opción A: Consulta usando la función YEAR sobre la columna
                     fecha_pago</strong></p>
-                    <p>SELECT AVG(total) FROM pago WHERE YEAR(fecha_pago) = 2008;</p>
+                    <p><code>SELECT</code> AVG(total) <code>FROM</code> pago <code>WHERE</code> YEAR(fecha_pago) = 2008;</p>
                     <p><strong>Opción B: Consulta usando condiciones de rango sobre la
                     columna fecha_pago</strong></p>
-                    <p>SELECT AVG(total) FROM pago<br>
-                WHERE fecha_pago &gt;= '2008-01-01' AND fecha_pago &lt;=
+                    <p><code>SELECT</code> AVG(total) <code>FROM</code> pago<br>
+                <code>WHERE</code> fecha_pago &gt;= '2008-01-01' <code>AND</code> fecha_pago &lt;=
                 '2008-12-31';</p>
-                    <p><strong>Evaluación de Rendimiento con EXPLAIN (asumiendo que existe
+                    <p><strong>Evaluación de Rendimiento con <code>EXPLAIN</code> (asumiendo que existe
                     un índice sobre fecha_pago):</strong></p>
                     <ul>
                 <li>
@@ -712,7 +712,7 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                     <p>💡 <strong>Nota de Ingeniería de Rendimiento (DBA):</strong> En MySQL
                     8.0, si el uso de la función YEAR() es un requisito obligatorio del
                     desarrollo, el SysAdmin puede forzar al optimizador a utilizar el índice
-                    mediante un <strong>Índice Funcional</strong> (CREATE INDEX idx ON pago
+                    mediante un <strong>Índice Funcional</strong> (<code>CREATE INDEX</code> idx <code>ON</code> pago
                     ((YEAR(fecha_pago)))). No obstante, en términos generales de
                     portabilidad y buenas prácticas, siempre es preferible reescribir las
                     consultas en formato de rangos numéricos puros para mantener la
@@ -721,10 +721,10 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                 Caso 3: Búsquedas de Patrones Intermedios (LIKE %text%) vs.
                 FULLTEXT</h2>
                     <p><strong>Consulta Ineficiente con Patrón Intermedio:</strong></p>
-                    <p>SELECT * FROM producto WHERE nombre LIKE '%acero%' OR descripcion
+                    <p><code>SELECT</code> * <code>FROM</code> producto <code>WHERE</code> nombre LIKE '%acero%' <code>OR</code> descripcion
                 LIKE '%acero%';</p>
-                    <p><strong>Análisis con EXPLAIN:</strong></p>
-                    <p>EXPLAIN SELECT * FROM producto WHERE nombre LIKE '%acero%' OR
+                    <p><strong>Análisis con <code>EXPLAIN</code>:</strong></p>
+                    <p><code>EXPLAIN</code> <code>SELECT</code> * <code>FROM</code> producto <code>WHERE</code> nombre LIKE '%acero%' <code>OR</code>
                 descripcion LIKE '%acero%';</p>
                     <p><strong>Resultado del Plan:</strong></p>
                     <ul>
@@ -745,16 +745,16 @@ Using temporary indica la creación de tablas temporales internas).</code></pre>
                     <p><strong>Solución de Optimización mediante Índices de Texto
                     Completo:</strong></p>
                     <p>-- 1. Creamos el índice físico invertido de texto completo<br>
-                CREATE FULLTEXT INDEX idx_nombre_descripcion ON producto (nombre,
+                <code>CREATE</code> FULLTEXT <code>INDEX</code> idx_nombre_descripcion <code>ON</code> producto (nombre,
                 descripcion);<br>
                 <br>
                 -- 2. Reescribimos la consulta utilizando la sintaxis MATCH /
                 AGAINST<br>
-                SELECT * FROM producto<br>
-                WHERE MATCH(nombre, descripcion) AGAINST ('acero');
+                <code>SELECT</code> * <code>FROM</code> producto<br>
+                <code>WHERE</code> MATCH(nombre, descripcion) AGAINST ('acero');
             </p>
-                    <p><strong>Análisis con EXPLAIN del Plan Optimizado:</strong></p>
-                    <p>EXPLAIN SELECT * FROM producto WHERE MATCH(nombre, descripcion)
+                    <p><strong>Análisis con <code>EXPLAIN</code> del Plan Optimizado:</strong></p>
+                    <p><code>EXPLAIN</code> <code>SELECT</code> * <code>FROM</code> producto <code>WHERE</code> MATCH(nombre, descripcion)
                 AGAINST ('acero');</p>
                     <p><strong>Resultado del Plan:</strong></p>
                     <ul>

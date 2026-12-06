@@ -112,7 +112,7 @@
                 <li>
                         <p><strong>Enunciado:</strong> Diseña un procedimiento almacenado
                             sp_sumar_valores al cual le pases dos valores numéricos enteros como
-                            parámetros de entrada (IN) y devuelva la suma de ambos en una variable
+                            parámetros de entrada (<code>IN</code>) y devuelva la suma de ambos en una variable
                             de salida (OUT).</p>
                 </li>
             </ul>
@@ -231,24 +231,23 @@
                 Control de Salarios Negativos</h3>
                     <ul>
                 <li>
-                    <pre><code>Enunciado: Crea un disparador
-tg_salario_positivo_before_update que controle la actualización de
-salarios sobre la tabla jugadores. En caso de que se intente asignar un
-salario menor o igual a 0, el disparador debe cancelar el cambio
-manteniendo el salario anterior del jugador de manera silenciosa, o
-lanzar un error personalizado.</code></pre>
+                    <p><strong>Enunciado:</strong> Crea un disparador
+                        <code>tg_salario_positivo_before_update</code> que controle la
+                        actualización de salarios sobre la tabla <code>jugadores</code>. Si se
+                        intenta asignar un salario menor o igual a 0, debe cancelar el cambio
+                        manteniendo el salario anterior o lanzar un error personalizado.</p>
                 </li>
             </ul>
                     <h3 id="ejercicio-11-actualizacion-dinamica-de-clasificacion">Ejercicio
                 11: Actualización Dinámica de Clasificación</h3>
                     <ul>
                 <li>
-                    <pre><code>Enunciado: Crea un disparador
-tg_actualizar_puntos_equipos de tipo AFTER INSERT sobre la tabla
-partidos. Cada vez que se inserte un partido, el disparador debe
-identificar cuál ha sido el equipo vencedor y sumarle de forma
-automática 1 punto en su casillero de clasificación en la tabla equipos.
-Realiza pruebas de inserción para verificar su funcionamiento.</code></pre>
+                    <p><strong>Enunciado:</strong> Crea un disparador
+                        <code>tg_actualizar_puntos_equipos</code> de tipo
+                        <code>AFTER INSERT</code> sobre la tabla <code>partidos</code>. Cada vez
+                        que se inserte un partido, debe identificar el equipo vencedor y sumarle
+                        automáticamente 1 punto en la tabla <code>equipos</code>. Realiza pruebas
+                        de inserción para verificar su funcionamiento.</p>
                 </li>
             </ul>
                     <h3 id="ejercicio-12-auditoria-integral-de-la-tabla-equipos">Ejercicio
@@ -259,14 +258,17 @@ Realiza pruebas de inserción para verificar su funcionamiento.</code></pre>
                             monitorizar los cambios en la tabla equipos.</p>
                     <ol type="1">
                         <li>
-                                <pre><code>Crea una tabla de logs llamada auditoria_equipos con los campos:
-id_log (PK, Auto), usuario, operacion (INSERT / UPDATE / DELETE),
-fecha_hora e id_equipo_afectado.</code></pre>
+                                <p>Crea una tabla de logs llamada <code>auditoria_equipos</code>
+                                    con los campos <code>id_log</code> (clave primaria,
+                                    autoincremental), <code>usuario</code>, <code>operacion</code>
+                                    (<code>INSERT</code> / <code>UPDATE</code> / <code>DELETE</code>), <code>fecha_hora</code> e
+                                    <code>id_equipo_afectado</code>.</p>
                         </li>
                         <li>
-                                <pre><code>Crea tres disparadores (AFTER INSERT, AFTER UPDATE y AFTER DELETE)
-que alimenten de forma automática esta tabla registrando quién realizó
-la operación, la fecha exacta y la tabla afectada.</code></pre>
+                                <p>Crea tres disparadores (<code>AFTER INSERT</code>,
+                                    <code>AFTER UPDATE</code> y <code>AFTER DELETE</code>) que
+                                    alimenten automáticamente esta tabla registrando quién realizó
+                                    la operación, la fecha exacta y la tabla afectada.</p>
                         </li>
                     </ol>
                 </li>
@@ -329,7 +331,7 @@ la operación, la fecha exacta y la tabla afectada.</code></pre>
                     <ul>
                         <li>
                                 <p><strong>Ejercicio 1 (0.4 pts):</strong> Definición de parámetros
-                                    IN/OUT y asignación correcta de la suma.</p>
+                                    <code>IN</code>/OUT y asignación correcta de la suma.</p>
                         </li>
                         <li>
                                 <p><strong>Ejercicio 2 (0.4 pts):</strong> Estructura correcta de
@@ -377,11 +379,11 @@ la operación, la fecha exacta y la tabla afectada.</code></pre>
                     <ul>
                         <li>
                                 <p><strong>Ejercicio 10 (0.75 pts):</strong> Control temporal (BEFORE
-                                    UPDATE) y manejo seguro del estado de las variables NEW y OLD.</p>
+                                    <code>UPDATE</code>) y manejo seguro del estado de las variables NEW y OLD.</p>
                         </li>
                         <li>
                                 <p><strong>Ejercicio 11 (0.75 pts):</strong> Lógica condicional compleja
-                                    tras una inserción (AFTER INSERT) para identificar al ganador del
+                                    tras una inserción (AFTER <code>INSERT</code>) para identificar al ganador del
                                     encuentro.</p>
                         </li>
                         <li>

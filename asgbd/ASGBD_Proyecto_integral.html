@@ -181,7 +181,7 @@
                         <p><strong>Persistencia Dinámica:</strong> Entra al terminal de la base
                             de datos y demuestra cómo leer y modificar una variable global (ej:
                             autocommit) en caliente usando persistencia de configuración del motor
-                            (SET PERSIST), documentando el impacto en el archivo de
+                            (<code>SET PERSIST</code>), documentando el impacto en el archivo de
                             autoconfiguración persistente de MySQL (mysqld-auto.cnf).</p>
                 </li>
             </ol>
@@ -190,7 +190,7 @@
 <ol type="1">
                 <li>
                         <p>¿Cuál es el impacto en términos de rendimiento de E/S y
-                            almacenamiento físico si decidimos mantener activo el general_log = ON
+                            almacenamiento físico si decidimos mantener activo el general_log = <code>ON</code>
                             permanentemente en un entorno de Big Data en producción?</p>
                 </li>
                 <li>
@@ -215,7 +215,7 @@
                         <tbody>
                             <tr class="odd">
                                 <td><strong>Despliegue y Persistencia</strong></td>
-                                <td>El archivo docker-compose.yml monta volúmenes correctos y SET
+                                <td>El archivo docker-compose.yml monta volúmenes correctos y <code>SET</code>
                                     PERSIST escribe con éxito en mysqld-auto.cnf.</td>
                                 <td>El contenedor funciona pero el volumen no persiste los datos o se
                                     omitió el mapeo de la configuración bind.</td>
@@ -310,13 +310,13 @@
                     <ul>
                         <li>
                                 <p><strong>Rol aerodata_analyst:</strong> Acceso exclusivo de lectura
-                                    (SELECT) sobre el esquema analítico global.</p>
+                                    (<code>SELECT</code>) sobre el esquema analítico global.</p>
                         </li>
                         <li>
 
-                                <pre><code>Rol aerodata_operator: Permiso para consultar,
-insertar y actualizar reservas y tickets, pero con bloqueo estricto de
-borrado (DELETE denegado).</code></pre>
+                                <p><strong>Rol aerodata_operator:</strong> Permiso para
+                                    consultar, insertar y actualizar reservas y tickets, pero con
+                                    bloqueo estricto de borrado (<code>DELETE</code> denegado).</p>
                         </li>
                         <li>
                                 <p><strong>Rol aerodata_admin:</strong> Administrador secundario del
@@ -328,7 +328,7 @@ borrado (DELETE denegado).</code></pre>
                 <li>
                         <p><strong>Mapeo de Usuarios:</strong> Crea un usuario para cada
                             departamento asignado, configúrale sus credenciales, asígnale el rol
-                            correspondiente y activa la funcionalidad SET DEFAULT ROLE para que las
+                            correspondiente y activa la funcionalidad <code>SET</code> <code>DEFAULT</code> ROLE para que las
                             credenciales hereden el alcance de permisos inmediatamente al iniciar
                             sesión.</p>
                 </li>
@@ -446,14 +446,14 @@ borrado (DELETE denegado).</code></pre>
 <p>Dado que utilizaremos la base de datos real airportdb, debes asegurar
                 la consistencia transaccional de los datos históricos. Asegúrate de
                 declarar correctamente los bloques transaccionales e incluir los
-                manejadores de salida (DECLARE CONTINUE HANDLER) al procesar los
+                manejadores de salida (<code>DECLARE</code> CONTINUE <code>HANDLER</code>) al procesar los
                 cursores lógicos.</p>
 <h3 id="a3-explicacion-detallada-paso-a-paso-3"><strong>3. EXPLICACIÓN
                     DETALLADA (PASO A PASO)</strong></h3>
 <ol type="1">
                 <li>
                         <p><strong>Trigger de Integridad Espacial
-                                (tr_validar_ruta_vuelo):</strong> Desarrolla un disparador BEFORE INSERT
+                                (tr_validar_ruta_vuelo):</strong> Desarrolla un disparador BEFORE <code>INSERT</code>
                             en la tabla de vuelos (flight) que verifique dos condiciones:</p>
                     <ul>
                         <li>
@@ -496,7 +496,7 @@ borrado (DELETE denegado).</code></pre>
                         </li>
                         <li>
                                 <p>Garantizar el aislamiento utilizando bloques transaccionales seguros
-                                    (START TRANSACTION, COMMIT y ROLLBACK en caso de excepciones
+                                    (<code>START TRANSACTION</code>, <code>COMMIT</code> y <code>ROLLBACK</code> en caso de excepciones
                                     imprevistas).</p>
                         </li>
                     </ul>
@@ -713,7 +713,7 @@ borrado (DELETE denegado).</code></pre>
                 <article class="box-card">
                     <h2 id="fase-5-tuning-diagnostico-avanzado-con-explain-y-estrategias-de-indexacion-asociada-a-la-ud5">
                 <strong>FASE
-                    5: TUNING, DIAGNÓSTICO AVANZADO CON EXPLAIN Y ESTRATEGIAS DE INDEXACIÓN
+                    5: TUNING, DIAGNÓSTICO AVANZADO CON <code>EXPLAIN</code> Y ESTRATEGIAS DE INDEXACIÓN
                     (ASOCIADA A LA UD5)</strong></h2>
 <h3 id="ficha-tecnica-de-la-actividad-5"><strong>FICHA TÉCNICA DE LA
                     ACTIVIDAD 5</strong></h3>
@@ -775,17 +775,18 @@ borrado (DELETE denegado).</code></pre>
                             disco.</p>
                 </li>
                 <li>
-                    <pre><code>Diagnóstico Técnico mediante EXPLAIN: Analiza la
-siguiente consulta que asocia vuelos y pasajeros para calcular ingresos
-por aeropuerto con precios superiores a la media global:
-SELECT a.airport_code, COUNT(f.flight_id) FROM airport a
-JOIN flight f ON a.airport_code = f.from_airport
-JOIN booking b ON f.flight_id = b.flight_id
-GROUP BY a.airport_code HAVING SUM(b.price) &gt; (SELECT AVG(price) FROM
-booking);</code></pre>
+                    <p><strong>Diagnóstico técnico mediante <code>EXPLAIN</code>:</strong> Analiza esta
+                        consulta, que asocia vuelos y reservas para calcular los ingresos por
+                        aeropuerto superiores a la media global:</p>
+                    <pre><code class="language-sql">SELECT a.airport_code, COUNT(f.flight_id)
+FROM airport AS a
+JOIN flight AS f ON a.airport_code = f.from_airport
+JOIN booking AS b ON f.flight_id = b.flight_id
+GROUP BY a.airport_code
+HAVING SUM(b.price) &gt; (SELECT AVG(price) FROM booking);</code></pre>
                     <ul>
                         <li>
-                                <p>Ejecuta la consulta usando el prefijo EXPLAIN ANALYZE o EXPLAIN
+                                <p>Ejecuta la consulta usando el prefijo <code>EXPLAIN</code> ANALYZE o <code>EXPLAIN</code>
                                     FORMAT=JSON. Documenta el tipo de acceso (ALL, index, range), costo
                                     total estimado del producto cartesiano de accesos de la consulta y la
                                     presencia de ordenamientos temporales pesados (Using filesort).</p>
@@ -850,9 +851,9 @@ booking);</code></pre>
                         <tbody>
                             <tr class="odd">
                                 <td><strong>Diagnóstico de Costes</strong></td>
-                                <td>Realiza análisis detallado del EXPLAIN, identificando costes de
+                                <td>Realiza análisis detallado del <code>EXPLAIN</code>, identificando costes de
                                     bucles anidados e I/O de disco.</td>
-                                <td>Presenta el plan del EXPLAIN pero carece de interpretación técnica
+                                <td>Presenta el plan del <code>EXPLAIN</code> pero carece de interpretación técnica
                                     de los tipos de accesos e índices.</td>
                                 <td>No utiliza comandos de análisis o confunde la velocidad de ejecución
                                     con optimización lógica.</td>

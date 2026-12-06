@@ -88,11 +88,11 @@
                                         <p><strong>CE3.c:</strong> Se han definido las claves primarias, claves ajenas y
                                             sus comportamientos referenciales asociados.</p>
                                         <p><strong>CE3.d:</strong> Se han implementado restricciones semánticas
-                                            adicionales de columna y tabla (CHECK, UNIQUE, NOT NULL).</p>
+                                            adicionales de columna y tabla (<code>CHECK</code>, UNIQUE, <code>NOT NULL</code>).</p>
                                         <p><strong>CE3.e:</strong> Se han creado índices y vistas lógicas para optimizar
                                             el acceso y estructurar permisos.</p>
                                         <p><strong>CE3.f:</strong> Se han modificado y eliminado estructuras de la base
-                                            de datos (ALTER, DROP).</p>
+                                            de datos (<code>ALTER</code>, <code>DROP</code>).</p>
                                     </td>
                                 </tr>
                                 <tr class="odd">
@@ -108,11 +108,10 @@
 
         <section>
             <details class="accordion" id="page-section-3">
-                <summary class="summary-title">1. INTRODUCCIÓN Y CONTEXTUALIZACIÓN <a class="headerlink"
+                <summary class="summary-title">1. INTRODUCCIÓN<a class="headerlink"
                         href="#a1-introduccion-y-contextualizacion" title="Enlace permanente">¶</a></summary>
                 <article class="box-card">
-                    <h1 id="a1-introduccion-y-contextualizacion">1. INTRODUCCIÓN Y
-                        CONTEXTUALIZACIÓN</h1>
+                    <h1 id="a1-introduccion-y-contextualizacion">1. INTRODUCCIÓN</h1>
                     <p>El objetivo primordial de esta unidad es capacitar al futuro
                         administrador de sistemas en la implementación, modificación y
                         optimización de las estructuras lógicas de datos sobre el motor de base
@@ -136,10 +135,10 @@
 
         <section>
             <details class="accordion" id="page-section-4">
-                <summary class="summary-title">2. EL LENGUAJE DDL DE SQL <a class="headerlink"
+                <summary class="summary-title">2. DDL DE SQL <a class="headerlink"
                         href="#a2-el-lenguaje-ddl-de-sql" title="Enlace permanente">¶</a></summary>
                 <article class="box-card">
-                    <h1 id="a2-el-lenguaje-ddl-de-sql">2. EL LENGUAJE DDL DE SQL</h1>
+                    <h1 id="a2-el-lenguaje-ddl-de-sql">2. DDL DE SQL</h1>
                     <p>El DDL (data definition language) es la especificación de SQL
                         encargada de definir las estructuras que almacenan los datos del
                         sistema. Las sentencias de esta especificación se ejecutan de forma
@@ -150,18 +149,18 @@
                     <p>Estructura jerárquica de comandos SQL de definición</p>
                     <ul>
                         <li>
-                            <p>CREATE: Instancia nuevas estructuras (DATABASE, TABLE, INDEX, VIEW,
+                            <p><code>CREATE</code>: Instancia nuevas estructuras (<code>DATABASE</code>, <code>TABLE</code>, <code>INDEX</code>, <code>VIEW</code>,
                                 USER)</p>
                         </li>
                         <li>
-                            <p>ALTER: Modifica metadatos y estructuras físicas existentes</p>
+                            <p><code>ALTER</code>: Modifica metadatos y estructuras físicas existentes</p>
                         </li>
                         <li>
-                            <p>DROP: Elimina permanentemente estructuras físicas y sus
+                            <p><code>DROP</code>: Elimina permanentemente estructuras físicas y sus
                                 contenidos</p>
                         </li>
                         <li>
-                            <p>SHOW: Consulta el estado del diccionario de datos y variables de
+                            <p><code>SHOW</code>: Consulta el estado del diccionario de datos y variables de
                                 sesión/global</p>
                         </li>
                     </ul>
@@ -182,11 +181,10 @@
 
         <section>
             <details class="accordion" id="page-section-5">
-                <summary class="summary-title">3. MANIPULACIÓN DE BASES DE DATOS EN MYSQL <a class="headerlink"
+                <summary class="summary-title">3. BASES DE DATOS <a class="headerlink"
                         href="#a3-manipulacion-de-bases-de-datos-en-mysql" title="Enlace permanente">¶</a></summary>
                 <article class="box-card">
-                    <h1 id="a3-manipulacion-de-bases-de-datos-en-mysql">3. MANIPULACIÓN DE
-                        BASES DE DATOS EN MYSQL</h1>
+                    <h1 id="a3-manipulacion-de-bases-de-datos-en-mysql">3. BASES DE DATOS</h1>
                     <h2 id="a31-creacion-de-bases-de-datos-parametros-del-sistema">3.1 Creación
                         de Bases de Datos: Parámetros del Sistema</h2>
                     <p><strong>Sintaxis:</strong>
@@ -205,15 +203,15 @@
                     <p><strong>Ejemplos:</strong></p>
                     <p>Si no especificamos el set de caracteres en la creación de la base de datos, se usará
                         <code>latin1</code> por defecto (o el configurado por defecto en el servidor):</p>
-                    <pre><code>CREATE DATABASE nombre_base_datos;</code></pre>
+                    <p><code>CREATE DATABASE nombre_base_datos;</code></p>
                     <p>Las bases de datos que vamos a crear durante el curso usarán el set de caracteres
                         <code>utf8</code> o <code>utf8mb4</code>:</p>
-                    <pre><code>CREATE DATABASE nombre_base_datos CHARACTER SET utf8;</code></pre>
+                    <p><code>CREATE DATABASE nombre_base_datos CHARACTER SET utf8;</code></p>
                     <p>El cotejamiento es el criterio que vamos a utilizar para ordenar las cadenas de caracteres de la
                         base de datos. Si no especificamos ninguno se usará el que tenga asignado por defecto el set de
                         caracteres escogido (por ejemplo, para <code>utf8</code> se usa <code>utf8_general_ci</code>).
                         Para especificarlo de forma explícita:</p>
-                    <pre><code>CREATE DATABASE nombre_base_datos CHARACTER SET utf8 COLLATE utf8_general_ci;</code></pre>
+                    <p><code>CREATE DATABASE nombre_base_datos CHARACTER SET utf8 COLLATE utf8_general_ci;</code></p>
                     <pre><code>-- Creación básica (Aplica el juego de caracteres del servidor por defecto)
 CREATE DATABASE IF NOT EXISTS sysadmin_prod;
 
@@ -253,10 +251,10 @@ CREATE DATABASE IF NOT EXISTS sysadmin_prod
                         utilizar el juego de caracteres utf8mb4, el cual sí soporta hasta 4
                         bytes.</p>
                     <h3 id="a313-definicion-de-character-set-y-colaciones-collate">3.1.3
-                        Definición de CHARACTER SET y Colaciones (COLLATE)</h3>
+                        Definición de CHARACTER <code>SET</code> y Colaciones (COLLATE)</h3>
                     <ul>
                         <li>
-                            <p><strong>CHARACTER SET:</strong> Indica qué codificación binaria se
+                            <p><strong>CHARACTER <code>SET</code>:</strong> Indica qué codificación binaria se
                                 usa para mapear caracteres a bytes en disco.</p>
                         </li>
                         <li>
@@ -313,7 +311,7 @@ SELECT cadena FROM tabla_cotejo ORDER BY cadena COLLATE latin1_swedish_ci;
 -- Salida esperada: AAA -&gt; BBB -&gt; aaa -&gt; bbb
 SELECT cadena FROM tabla_cotejo ORDER BY cadena COLLATE latin1_bin;</code></pre>
                     <h2 id="a32-modificacion-de-bases-de-datos-alter-database">3.2 Modificación
-                        de Bases de Datos (ALTER DATABASE)</h2>
+                        de Bases de Datos (<code>ALTER</code> <code>DATABASE</code>)</h2>
                     <p>Permite alterar los parámetros estructurales por defecto del esquema
                         sin necesidad de recrear los objetos internos.</p>
                     <p><strong>Sintaxis:</strong>
@@ -323,8 +321,8 @@ SELECT cadena FROM tabla_cotejo ORDER BY cadena COLLATE latin1_bin;</code></pre>
 
 -- Cambio de codificación en caliente para dar soporte a Unicode completo
 ALTER DATABASE sysadmin_prod CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</code></pre>
-                    <h2 id="a33-eliminacion-segura-drop-database">3.3 Eliminación Segura (DROP
-                        DATABASE)
+                    <h2 id="a33-eliminacion-segura-drop-database">3.3 Eliminación Segura (<code>DROP</code>
+                        <code>DATABASE</code>)
                     </h2>
                     <p>Elimina físicamente el directorio que contiene los ficheros de la
                         base de datos y todas sus tablas. Debe usarse con extrema precaución en
@@ -360,12 +358,12 @@ DROP DATABASE IF EXISTS sysadmin_prod;</code></pre>
 
         <section>
             <details class="accordion" id="page-section-6">
-                <summary class="summary-title">4. MANIPULACIÓN DE TABLAS <a class="headerlink"
+                <summary class="summary-title">4. TABLAS <a class="headerlink"
                         href="#a4-manipulacion-de-tablas" title="Enlace permanente">¶</a></summary>
                 <article class="box-card">
-                    <h1 id="a4-manipulacion-de-tablas">4. MANIPULACIÓN DE TABLAS</h1>
+                    <h1 id="a4-manipulacion-de-tablas">4. TABLAS</h1>
                     <h2 id="a41-sentencia-de-creacion-create-table">4.1 Sentencia de Creación
-                        (CREATE TABLE)</h2>
+                        (<code>CREATE TABLE</code>)</h2>
                     <p>A continuación se muestra una versión simplificada de la sintaxis necesaria para la creación de
                         una tabla en MySQL:</p>
                     <code class="code-pre">CREATE [TEMPORARY] TABLE [IF NOT EXISTS] tbl_name
@@ -401,7 +399,7 @@ table_option:
   | ENGINE [=] engine_name</code>
                     <p>A continuación se detalla un ejemplo práctico para instanciar
                         tablas físicas aplicando restricciones del modelo relacional:</p>
-                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> La sintaxis formal, opciones avanzadas y limitaciones de la sentencia de creación se detallan en <a href="https://dev.mysql.com/doc/refman/8.0/en/create-table.html"><u>MySQL Manual - CREATE TABLE Statement</u></a>.</div>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> La sintaxis formal, opciones avanzadas y limitaciones de la sentencia de creación se detallan en <a href="https://dev.mysql.com/doc/refman/8.0/en/create-table.html"><u>MySQL Manual - <code>CREATE TABLE</code> Statement</u></a>.</div>
                     <pre><code>-- Creación de la base de datos para el despliegue del esquema
 CREATE DATABASE IF NOT EXISTS logistica_empresa CHARSET utf8mb4;
 USE logistica_empresa;
@@ -433,11 +431,11 @@ CREATE TABLE pieza (
                         Restricciones de Integridad y Atributos de Columna</h3>
                     <ul>
                         <li>
-                            <p>NOT NULL / NULL: Indica obligatoriedad de valor.</p>
+                            <p><code>NOT NULL</code> / <code>NULL</code>: Indica obligatoriedad de valor.</p>
                         </li>
                         <li>
-                            <p>DEFAULT &lt;valor&gt;: Asigna un valor por defecto si se omite en la
-                                sentencia INSERT.</p>
+                            <p><code>DEFAULT</code> &lt;valor&gt;: Asigna un valor por defecto si se omite en la
+                                sentencia <code>INSERT</code>.</p>
                         </li>
                         <li>
                             <p>AUTO_INCREMENT: Autonumérico incremental de enteros. Requiere que la
@@ -447,20 +445,20 @@ CREATE TABLE pieza (
                             <p>UNIQUE: Impide la duplicidad de valores en la columna.</p>
                         </li>
                         <li>
-                            <p>PRIMARY KEY: Restringe el campo como identificador único de la tupla
+                            <p><code>PRIMARY KEY</code>: Restringe el campo como identificador único de la tupla
                                 (implica indexación física por árbol B+ B-tree y restricción NOT
-                                NULL).</p>
+                                <code>NULL</code>).</p>
                         </li>
                         <li>
-                            <p>CHECK: Nos permite realizar restricciones sobre una columna. En las versiones previas a
+                            <p><code>CHECK</code>: Nos permite realizar restricciones sobre una columna. En las versiones previas a
                                 MySQL 8.0 estas restricciones no se aplicaban (sólo se parseaba la sintaxis pero eran
                                 ignoradas por el SGBD); a partir de MySQL 8.0 ya sí se aplican.</p>
                         </li>
                     </ul>
                     <h3 id="a412-integridad-referencial-opciones-en-claves-ajenas-foreign-key">4.1.2
-                        Integridad Referencial: Opciones en Claves Ajenas (FOREIGN KEY)
+                        Integridad Referencial: Opciones en Claves Ajenas (<code>FOREIGN KEY</code>)
                     </h3>
-                    <p>Las cláusulas ON DELETE y ON UPDATE controlan el comportamiento del
+                    <p>Las cláusulas <code>ON</code> <code>DELETE</code> y <code>ON</code> <code>UPDATE</code> controlan el comportamiento del
                         sistema ante la manipulación de datos maestros en cascada:</p>
                     <ul>
                         <li>
@@ -474,19 +472,19 @@ CREATE TABLE pieza (
                                 piezas pertenecientes a dicha categoría.</p>
                         </li>
                         <li>
-                            <p>SET NULL: Si se modifica o elimina el registro padre, actualiza las
-                                claves foráneas de la tabla hija a valor NULL (requiere que la columna
-                                no tenga restricción NOT NULL).</p>
+                            <p><code>SET</code> <code>NULL</code>: Si se modifica o elimina el registro padre, actualiza las
+                                claves foráneas de la tabla hija a valor <code>NULL</code> (requiere que la columna
+                                no tenga restricción <code>NOT NULL</code>).</p>
                         </li>
                         <li>
                             <p>NO ACTION: Equivale semánticamente a RESTRICT en motores MySQL.</p>
                         </li>
                         <li>
-                            <p>SET DEFAULT: No es posible utilizar esta opción cuando trabajamos con el motor de
+                            <p><code>SET</code> <code>DEFAULT</code>: No es posible utilizar esta opción cuando trabajamos con el motor de
                                 almacenamiento InnoDB.</p>
                         </li>
                     </ul>
-                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Para comprender a fondo el funcionamiento, restricciones e impacto de rendimiento de las restricciones de clave ajena, visita <a href="https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html"><u>MySQL Manual - FOREIGN KEY Constraints</u></a>.</div>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Para comprender a fondo el funcionamiento, restricciones e impacto de rendimiento de las restricciones de clave ajena, visita <a href="https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html"><u>MySQL Manual - <code>FOREIGN KEY</code> Constraints</u></a>.</div>
                     <pre><code>-- Ejemplo de configuración relacional con Cascade para gestión automatizada
 CREATE TABLE pieza_cascade (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -507,7 +505,7 @@ CREATE TABLE pieza_cascade (
                                 que vamos a usar en el campo definido como <code>AUTO_INCREMENT</code>.</p>
                         </li>
                         <li>
-                            <p>CHARACTER SET: Especifica el set de caracteres que vamos a utilizar en la tabla.</p>
+                            <p>CHARACTER <code>SET</code>: Especifica el set de caracteres que vamos a utilizar en la tabla.</p>
                         </li>
                         <li>
                             <p>COLLATE: Especifica el tipo de cotejamiento que vamos a utilizar en la tabla.</p>
@@ -524,7 +522,7 @@ CREATE TABLE usuarios_logs (
     accion VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB AUTO_INCREMENT=1000 DEFAULT CHARSET=utf8mb4;</code></pre>
                     <h2 id="a7">4.2 Modificación
-                        Estructural (ALTER TABLE)</h2>
+                        Estructural (<code>ALTER TABLE</code>)</h2>
                     <p>En muchas ocasiones es necesario modificar los atributos de una tabla, añadir nuevos campos o
                         eliminar otros. Si la tabla ya contiene datos, es esencial hacer uso de la sentencia
                         <code>ALTER TABLE</code> para aplicar cambios estructurales sin pérdida de registros existentes.
@@ -632,7 +630,7 @@ table_option:
 
 partition_options:
     (see CREATE TABLE options)</code>
-                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la sintaxis completa y las operaciones en caliente (<em>Online DDL</em>) que se pueden realizar en el motor InnoDB mediante <a href="https://dev.mysql.com/doc/refman/8.0/en/alter-table.html"><u>MySQL Manual - ALTER TABLE Statement</u></a>.</div>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la sintaxis completa y las operaciones en caliente (<em>Online DDL</em>) que se pueden realizar en el motor InnoDB mediante <a href="https://dev.mysql.com/doc/refman/8.0/en/alter-table.html"><u>MySQL Manual - <code>ALTER TABLE</code> Statement</u></a>.</div>
                     <h3 id="a421-redefinicion-de-atributos-modify">4.2.1 Redefinición de
                         Atributos (MODIFY)</h3>
                     <p>Modifica el tipo de dato o las restricciones asociadas a una columna
@@ -646,7 +644,7 @@ ALTER TABLE categoria MODIFY nombre VARCHAR(150) NOT NULL;</code></pre>
                     <pre><code>-- Modifica el nombre de la columna "nombre" a "nombre_categoria"
 ALTER TABLE categoria CHANGE nombre nombre_categoria VARCHAR(100) NOT NULL;</code></pre>
                     <h3 id="a423-gestion-de-valores-por-defecto-alter-setdrop-default">4.2.3
-                        Gestión de Valores por Defecto (ALTER ... SET/DROP DEFAULT)
+                        Gestión de Valores por Defecto (<code>ALTER</code> ... <code>SET</code>/<code>DROP</code> <code>DEFAULT</code>)
                     </h3>
                     <p>Permite la modificación del metadato por defecto sin modificar el
                         tipo de columna.</p>
@@ -657,7 +655,7 @@ ALTER TABLE usuarios_logs ALTER rol SET DEFAULT "Operador";
 -- Eliminar valor por defecto
 ALTER TABLE usuarios_logs ALTER rol DROP DEFAULT;</code></pre>
                     <h3 id="a8">4.2.4
-                        Adición y Eliminación de Atributos (ADD / DROP COLUMN)</h3>
+                        Adición y Eliminación de Atributos (ADD / <code>DROP</code> COLUMN)</h3>
                     <p>Define las reglas físicas de ubicación de nuevas columnas dentro de
                         la estructura de la tupla física en disco.</p>
                     <pre><code>-- Añade una columna al final de la tabla
@@ -670,7 +668,7 @@ ALTER TABLE usuarios_logs ADD COLUMN id_interno INT FIRST;
 -- Eliminar columna física y sus datos asociados permanentemente
 ALTER TABLE usuarios_logs DROP COLUMN id_interno;</code></pre>
                     <h2 id="a43-eliminacion-de-tablas-drop-table">4.3 Eliminación de Tablas
-                        (DROP TABLE)</h2>
+                        (<code>DROP TABLE</code>)</h2>
                     <p>Elimina la estructura de metadatos, los índices físicos y los datos
                         contenidos de la tabla del disco.</p>
                     <p><strong>Sintaxis:</strong>
@@ -705,10 +703,10 @@ DROP TABLE IF EXISTS pieza_cascade, usuarios_logs;</code></pre>
 
         <section>
             <details class="accordion" id="page-section-7">
-                <summary class="summary-title">5. TIPOS DE DATOS EN MYSQL <a class="headerlink"
+                <summary class="summary-title">5. TIPOS DE DATOS<a class="headerlink"
                         href="#a5-tipos-de-datos-en-mysql" title="Enlace permanente">¶</a></summary>
                 <article class="box-card">
-                    <h1 id="a5-tipos-de-datos-en-mysql">5. TIPOS DE DATOS EN MYSQL</h1>
+                    <h1 id="a5-tipos-de-datos-en-mysql">5. TIPOS DE DATOS</h1>
                     <p>Elegir de forma óptima el tipo de dato previene el desperdicio de
                         almacenamiento en disco y la saturación del pool de memoria (Buffer Pool
                         de InnoDB).</p>
@@ -788,7 +786,7 @@ INSERT INTO demo_zerofill VALUES (5);
                         </li>
                         <li>
                             <p>SERIAL: Alias que equivale de forma explícita a: BIGINT UNSIGNED NOT
-                                NULL AUTO_INCREMENT UNIQUE.</p>
+                                <code>NULL</code> AUTO_INCREMENT UNIQUE.</p>
                         </li>
                     </ul>
                     <h2 id="a52-datos-en-punto-flotante-valores-aproximados-y-precision-computacional">5.2
@@ -919,7 +917,7 @@ CREATE TABLE transaccion (
                         sistema de almacenamiento de archivos del servidor y registrar
                         únicamente la ruta de acceso en una columna VARCHAR.</p>
                     <h2 id="a57-tipos-estructurados-especiales-enum-set">5.7 Tipos Estructurados
-                        Especiales (ENUM, SET)</h2>
+                        Especiales (ENUM, <code>SET</code>)</h2>
                     <ul>
                         <li>
                             <p>ENUM('val1', 'val2', ...): Permite almacenar únicamente un único
@@ -928,7 +926,7 @@ CREATE TABLE transaccion (
                                 valores posibles.</p>
                         </li>
                         <li>
-                            <p>SET('val1', 'val2', ...): Permite almacenar de cero a múltiples
+                            <p><code>SET</code>('val1', 'val2', ...): Permite almacenar de cero a múltiples
                                 valores simultáneos de la lista de strings permitidos. Máximo de 64
                                 valores permitidos en la lista.</p>
                         </li>

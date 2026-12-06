@@ -552,7 +552,7 @@ for clave, valor in diccionario.items():
                                 </div>
                                 <div class="flex-nowrap-row">
                                     <button type="button" onclick="simDictDirectGet()" class="btn btn-dark flex-1">alumno[clave]</button>
-                                    <button type="button" onclick="simDictSafeGet()" class="btn btn-teal flex-1">.get(clave, def)</button>
+                                    <button type="button" onclick="simDictSafeGet()" class="btn btn-teal flex-1">.get(clave, <code>def</code>)</button>
                                 </div>
                             </div>
                         </div>
@@ -585,7 +585,7 @@ for clave, valor in diccionario.items():
                         <span class="sec-num">5</span>
                         <div>
                             <h2 class="sec-heading">Cadenas de Caracteres (<code class="code-blue font-mono">str</code>) y sus Operaciones</h2>
-                            <p class="sec-desc">Secuencias inmutables, conversión str(), búsqueda, reemplazo y split()</p>
+                            <p class="sec-desc">Secuencias inmutables, conversión <code>str()</code>, búsqueda, reemplazo y split()</p>
                         </div>
                     </div>
                     <svg class="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -647,7 +647,7 @@ print(cadena.split())       # ['Hola', 'mundo'] (devuelve una lista)</code></pre
 
                         <div class="grid-4">
                             <div class="sim-panel">
-                                <span class="hint-text font-mono">len(texto)</span>
+                                <span class="hint-text font-mono"><code>len(texto)</code></span>
                                 <span id="str-len" class="font-bold font-mono"></span>
                             </div>
                             <div class="sim-panel">
@@ -701,7 +701,7 @@ print(cadena.split())       # ['Hola', 'mundo'] (devuelve una lista)</code></pre
                         <span class="sec-num">6</span>
                         <div>
                             <h2 class="sec-heading">Manejo de Errores y Excepciones</h2>
-                            <p class="sec-desc">Errores sintácticos vs. tiempo de ejecución y bloque try - except - else - finally</p>
+                            <p class="sec-desc">Errores sintácticos vs. tiempo de ejecución y bloque <code>try</code> - <code>except</code> - <code>else</code> - <code>finally</code></p>
                         </div>
                     </div>
                     <svg class="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -713,7 +713,7 @@ print(cadena.split())       # ['Hola', 'mundo'] (devuelve una lista)</code></pre
                             <h3 class="sub-box-title">1. Errores Sintácticos (<code class="inline-code txt-err">SyntaxError</code>)</h3>
                             <p class="hint-text">El código está mal escrito formalmente y el intérprete no puede ni siquiera iniciar el programa.</p>
                             <div class="console-box">
-                                <span class="console-rose">while True print('Hola') # Faltan los ':'</span>
+                                <span class="console-rose"><code>while</code> <code>True</code> <code>print('Hola')</code> # Faltan los ':'</span>
                             </div>
                         </div>
                         <div class="sub-box">
@@ -723,7 +723,7 @@ print(cadena.split())       # ['Hola', 'mundo'] (devuelve una lista)</code></pre
                                 <li><strong>ZeroDivisionError:</strong> 4 / 0</li>
                                 <li><strong>NameError:</strong> variable no definida</li>
                                 <li><strong>TypeError:</strong> "2" + 2</li>
-                                <li><strong>ValueError:</strong> int("abc")</li>
+                                <li><strong>ValueError:</strong> <code>int("abc")</code></li>
                             </ul>
                         </div>
                     </div>
@@ -778,23 +778,23 @@ finally:
 
                         <div class="grid-5">
                             <div id="blk-try" class="exc-block">
-                                <span class="font-bold">1. try:</span><br>
-                                <span class="hint-text">10 / int(cad)</span>
+                                <span class="font-bold">1. <code>try</code>:</span><br>
+                                <span class="hint-text">10 / <code>int(cad)</code></span>
                             </div>
                             <div id="blk-val" class="exc-block">
-                                <span class="font-bold">2a. except ValueError:</span><br>
+                                <span class="font-bold">2a. <code>except</code> ValueError:</span><br>
                                 <span class="hint-text">Texto no numérico</span>
                             </div>
                             <div id="blk-zero" class="exc-block">
-                                <span class="font-bold">2b. except ZeroDivision:</span><br>
+                                <span class="font-bold">2b. <code>except</code> ZeroDivision:</span><br>
                                 <span class="hint-text">División entre 0</span>
                             </div>
                             <div id="blk-else" class="exc-block">
-                                <span class="font-bold">3. else:</span><br>
+                                <span class="font-bold">3. <code>else</code>:</span><br>
                                 <span class="hint-text">Solo si no hay error</span>
                             </div>
                             <div id="blk-finally" class="exc-block">
-                                <span class="font-bold">4. finally:</span><br>
+                                <span class="font-bold">4. <code>finally</code>:</span><br>
                                 <span class="hint-text">Se ejecuta SIEMPRE</span>
                             </div>
                         </div>
@@ -817,7 +817,7 @@ finally:
                         <span class="sec-num">7</span>
                         <div>
                             <h2 class="sec-heading">Gestión de Archivos / Ficheros Nativos</h2>
-                            <p class="sec-desc">Modos de apertura open(), cursor tell()/seek(), escritura y sentencia with open</p>
+                            <p class="sec-desc">Modos de apertura <code>open()</code>, cursor tell()/seek(), escritura y sentencia with open</p>
                         </div>
                     </div>
                     <svg class="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -1112,10 +1112,10 @@ with open("ejemplo3.csv", "w", newline="", encoding="utf-8") as fichero:
                             <span class="code-blue font-bold">list</span> &harr; <span class="mode-w">Array []</span>
                         </div>
                         <div class="sub-box text-center font-mono">
-                            <span class="code-blue font-bold">True / False</span> &harr; <span class="mode-w">true / false</span>
+                            <span class="code-blue font-bold"><code>True</code> / <code>False</code></span> &harr; <span class="mode-w">true / false</span>
                         </div>
                         <div class="sub-box text-center font-mono">
-                            <span class="code-blue font-bold">None</span> &harr; <span class="mode-w">null</span>
+                            <span class="code-blue font-bold"><code>None</code></span> &harr; <span class="mode-w">null</span>
                         </div>
                     </div>
 
@@ -1166,8 +1166,8 @@ with open("ejemplo2.json", "w", encoding="utf-8") as fichero:
                                 <h4 class="sim-title">Serialización Python (<code class="inline-code">dict</code>) &rarr; JSON (<code class="inline-code">json.dumps</code>)</h4>
                             </div>
                             <div class="flex-row">
-                                <button type="button" onclick="toggleJsonBool()" class="btn btn-sm btn-soft-purple">Alternar True/False</button>
-                                <button type="button" onclick="toggleJsonNone()" class="btn btn-sm btn-soft-blue">Alternar None / 145</button>
+                                <button type="button" onclick="toggleJsonBool()" class="btn btn-sm btn-soft-purple">Alternar <code>True</code>/<code>False</code></button>
+                                <button type="button" onclick="toggleJsonNone()" class="btn btn-sm btn-soft-blue">Alternar <code>None</code> / 145</button>
                             </div>
                         </div>
 

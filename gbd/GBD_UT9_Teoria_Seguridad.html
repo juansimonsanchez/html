@@ -64,7 +64,7 @@
                                 </tr>
                                 <tr class="header">
                                     <td><strong>Criterios de Evaluación</strong></td>
-                                    <td><p><strong>CE5.d:</strong> Se ha verificado el funcionamiento del control de transacciones (propiedades ACID: COMMIT, ROLLBACK).</p>
+                                    <td><p><strong>CE5.d:</strong> Se ha verificado el funcionamiento del control de transacciones (propiedades ACID: <code>COMMIT</code>, <code>ROLLBACK</code>).</p>
                                     <p><strong>CE5.e:</strong> Se han analizado los problemas de acceso simultáneo a los datos, el concepto de bloqueo y las políticas de ejecución de transacciones.</p>
                                     <p><strong>CE5.f:</strong> Se han adoptado medidas de configuración para mantener la integridad y consistencia de la información en entornos concurrentes.</p></td>
                                 </tr>
@@ -293,8 +293,8 @@ FLUSH LOGS;</code></pre>
                         <strong>mysqlbinlog</strong> para auditar o aplicar los cambios
                         almacenados.
                     </p>
-                    <p>La sintaxis básica de ejecución desde el shell de Linux es:</p>
-                    <pre><code>mysqlbinlog [opciones] nombre_log_binario</code></pre>
+                    <p>La sintaxis básica de ejecución desde el shell de Linux es
+                        <code>mysqlbinlog [opciones] nombre_log_binario</code>.</p>
                     <p>Opciones Principales de mysqlbinlog</p>
                     <ul>
                         <li>
@@ -366,29 +366,29 @@ mysqlcheck -u root -p --auto-repair --check practica_dml</code></pre>
                         de Optimización e Integridad</h2>
                     <p>Estas instrucciones se ejecutan directamente en un cliente
                         interactivo o script SQL:</p>
-                    <h5 id="check-table">CHECK TABLE
+                    <h5 id="check-table"><code>CHECK</code> <code>TABLE</code>
                     </h5>
                     <p>Chequea la estructura de la tabla y valida sus índices asociados.
                         Devolverá una tabla con el estado.</p>
                     <pre><code>USE practica_dml;
 CHECK TABLE empleado, producto;</code></pre>
-                    <h5 id="analyze-table">ANALYZE TABLE</h5>
+                    <h5 id="analyze-table">ANALYZE <code>TABLE</code></h5>
                     <p>Analiza y recalcula las estadísticas de distribución de claves de los
                         índices. Esto permite que el Optimizador de Consultas de MySQL elija
                         planes de ejecución óptimos (uso de índices secundarios adecuados).
                         Bloquea la tabla para lectura durante el procesamiento.</p>
                     <pre><code>-- Analizar el estado de los índices en la tabla de empleados
 ANALYZE TABLE empleado;</code></pre>
-                    <h5 id="optimize-table">OPTIMIZE TABLE</h5>
+                    <h5 id="optimize-table">OPTIMIZE <code>TABLE</code></h5>
                     <p>Se utiliza para recuperar el espacio físico que ocupaban los
-                        registros previamente eliminados (mediante DELETE) en tablas con
+                        registros previamente eliminados (mediante <code>DELETE</code>) en tablas con
                         columnas de longitud variable (como VARCHAR o TEXT en la tabla
                         fabricante de nuestro esquema practica_dml). Desfragmenta el archivo y
                         reduce su tamaño en disco.</p>
                     <pre><code>-- Desfragmentar la tabla fabricante tras realizar eliminaciones
 masivas
 OPTIMIZE TABLE fabricante;</code></pre>
-                    <h5 id="repair-table">REPAIR TABLE</h5>
+                    <h5 id="repair-table">REPAIR <code>TABLE</code></h5>
                     <p>Sintaxis SQL para intentar la reparación inmediata de tablas
                         corruptas de tipo MyISAM (no compatible con InnoDB).</p>
                     <pre><code>REPAIR TABLE fabricante QUICK;</code></pre>
@@ -426,7 +426,7 @@ OPTIMIZE TABLE fabricante;</code></pre>
                         </li>
                         <li>
                             <p><strong>Lógicas / Textuales:</strong> Consiste en generar archivos
-                                con instrucciones de creación DDL y comandos de inserción DML (INSERT
+                                con instrucciones de creación DDL y comandos de inserción DML (<code>INSERT</code>
                                 INTO). Son más lentas de procesar, pero altamente portables a otros SGBD
                                 o versiones de MySQL distintas.</p>
                         </li>
@@ -488,7 +488,7 @@ chmod 660 /var/lib/mysql/practica_dml/producto.ibd</code></pre>
                     <pre><code>ALTER TABLE practica_dml.producto IMPORT TABLESPACE;</code></pre>
                     <h2 id="a53-copias-logicas-o-textuales-dumping">5.3 Copias Lógicas o
                         Textuales (Dumping)</h2>
-                    <p><strong>1. Sentencia SELECT ... INTO OUTFILE y LOAD DATA
+                    <p><strong>1. Sentencia <code>SELECT</code> ... INTO OUTFILE y <code>LOAD DATA</code>
                             INFILE</strong></p>
                     <p>Este método permite exportar rápidamente el contenido en bruto de una
                         tabla a un fichero de texto plano formateado (por ejemplo, .csv), útil
@@ -512,7 +512,7 @@ FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 FROM practica_dml.empleado;</code></pre>
-                    <p><strong>Restauración de los datos mediante LOAD DATA
+                    <p><strong>Restauración de los datos mediante <code>LOAD DATA</code>
                             INFILE</strong></p>
                     <p>Para importar los datos en una tabla de backup previamente
                         estructurada:</p>
@@ -540,7 +540,7 @@ estructurada
 mysqldump -u root -p --databases practica_dml &gt;
 /backups/respaldo_practica.sql</code></pre>
                     <em>(Nota: Al usar --databases, se insertan automáticamente las
-                        directivas CREATE DATABASE y USE en el fichero SQL de salida).</em>
+                        directivas <code>CREATE DATABASE</code> y USE en el fichero SQL de salida).</em>
                     <p><strong>C. Sintaxis para exportar todas las bases de datos de la
                             instancia de MySQL:</strong></p>
                     <pre><code>mysqldump -u root -p --all-databases &gt;
@@ -566,14 +566,15 @@ mysqldump -u root -p --databases practica_dml &gt;
                                 registros lógicos.</p>
                         </li>
                         <li>
-                            <pre><code>--no-create-info (-t): Exporta únicamente los comandos INSERT INTO
-con los datos, omitiendo las instrucciones DDL de creación de
-tablas.</code></pre>
+                            <p><code>--no-create-info (-t)</code>: Exporta únicamente los
+                                comandos <code>INSERT INTO</code> con los datos, omitiendo las instrucciones
+                                DDL de creación de tablas.</p>
                         </li>
                         <li>
-                            <pre><code>--add-drop-table: Agrega la sentencia DROP TABLE IF EXISTS antes de
-cada definición de tabla. Evita errores de duplicados al restaurar bases
-de datos ya existentes.</code></pre>
+                            <p><code>--add-drop-table</code>: Agrega la sentencia
+                                <code>DROP TABLE IF EXISTS</code> antes de cada definición de
+                                tabla y evita errores de duplicados al restaurar bases de datos ya
+                                existentes.</p>
                         </li>
                     </ul>
                     <div class="doc-callout">🔗 Documentación Oficial: Más Información en <a href="https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html"><u>MySQL Manual - mysqldump Utility</u></a></div>
@@ -611,7 +612,7 @@ practica_dml &gt; /backups/practica_dml_domingo.sql</code></pre>
                     <strong>Fase 2: Actividad Normal e Incidencia el Lunes a las 10:00
                         h</strong>
                     <p>Un desarrollador comete un fallo crítico de sintaxis en producción y
-                        ejecuta un DELETE accidental sin cláusula WHERE sobre la tabla de
+                        ejecuta un <code>DELETE</code> accidental sin cláusula <code>WHERE</code> sobre la tabla de
                         clientes en practica_dml, vaciando la tabla. El desastre se registra a
                         las 10:00:15 en el log binario activo binlog.000002.</p>
                     <p><strong>Fase 3: Proceso de Recuperación Point-in-Time (Lunes 10:15
@@ -666,10 +667,10 @@ grep -i -C 5 "delete"</code></pre>
                                 continuo (Self-Contained File).</p>
                         </li>
                         <li>
-                            <pre><code>Activar las casillas Dump Stored Procedures and
-Functions, Dump Events y Dump
-Triggers según sea necesario para conservar la lógica de
-negocio de la unidad 11.</code></pre>
+                            <p>Activa las casillas <code>Dump Stored Procedures and
+                                Functions</code>, <code>Dump Events</code> y <code>Dump
+                                Triggers</code>, según sea necesario, para conservar la lógica
+                                de negocio de la unidad 11.</p>
                         </li>
                         <li>
                             <p>Pulsar <strong>Start Export</strong>.</p>
@@ -756,7 +757,7 @@ negocio de la unidad 11.</code></pre>
                         <li>
                             <p><strong>Establecimiento de Roles de Acceso (Mínimo
                                     Privilegio):</strong> Despliegue de esquemas de seguridad basados en
-                                roles utilizando comandos DCL (GRANT/REVOKE). El personal no cualificado
+                                roles utilizando comandos DCL (<code>GRANT</code>/<code>REVOKE</code>). El personal no cualificado
                                 o externo no debe poseer privilegios globales de edición sobre esquemas
                                 sensibles.</p>
                         </li>

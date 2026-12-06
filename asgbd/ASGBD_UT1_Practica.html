@@ -170,14 +170,11 @@
                         </p>
                 </li>
                 <li>
-                    <pre><code>Control Estricto de Copias: Para validar el
-desarrollo, todas las capturas de la terminal del host deben mostrar
-claramente el nombre de usuario de la máquina del alumno (ej:
-alumno_asir@pc-laboratorio:~$). Para las capturas de consultas SQL
-dentro de la terminal de MySQL, el alumno deberá ejecutar como paso
-previo la siguiente consulta de validación:
-SELECT 'Desarrollado por: &lt;Nombre_Alumno&gt; - IP: &lt;IP_Aula&gt;'
-AS autor, NOW();</code></pre>
+                    <p><strong>Control estricto de copias:</strong> Para validar el desarrollo,
+                        las capturas de la terminal del host deben mostrar el nombre de usuario de
+                        la máquina del alumno. En las capturas de consultas SQL, ejecuta previamente
+                        esta consulta de validación:</p>
+                    <pre><code class="language-sql">SELECT 'Desarrollado por: &lt;Nombre_Alumno&gt; - IP: &lt;IP_Aula&gt;' AS autor, NOW();</code></pre>
                 </li>
             </ul>
 <h2 id="a3-actividades-a-realizar">3. ACTIVIDADES A REALIZAR</h2>
@@ -243,10 +240,10 @@ AS autor, NOW();</code></pre>
                         </p>
                 </li>
                 <li>
-                    <pre><code>Configura de forma explícita las claves foráneas para que los flujos
-de borrado y modificación se propaguen automáticamente en cascada (ON
-DELETE CASCADE y ON UPDATE CASCADE) en las relaciones críticas entre
-usuarios, carritos, secciones y productos.</code></pre>
+                    <p>Configura de forma explícita las claves foráneas para que los flujos de
+                        borrado y modificación se propaguen automáticamente en cascada
+                        (<code>ON DELETE CASCADE</code> y <code>ON UPDATE CASCADE</code>) en las
+                        relaciones críticas entre usuarios, carritos, secciones y productos.</p>
                 </li>
             </ol>
                 </article>
@@ -293,7 +290,7 @@ usuarios, carritos, secciones y productos.</code></pre>
                             directivas fijas:</p>
                     <ul>
                         <li>
-                            <pre><code>Desactivar confirmación automática (autocommit = OFF).</code></pre>
+                            <p>Desactivar la confirmación automática (<code>autocommit = OFF</code>).</p>
                         </li>
                         <li>
                                 <p>Fijar expiración de contraseñas a los 180 días
@@ -323,8 +320,8 @@ usuarios, carritos, secciones y productos.</code></pre>
 <h5 id="tareas-tecnicas-a-realizar-3">Tareas técnicas a realizar:</h5>
 <ol type="1">
                 <li>
-                    <pre><code>Añade sentencias INSERT en tu script SQL para cargar la información
-de prueba:</code></pre>
+                    <p>Añade sentencias <code>INSERT</code> en tu script SQL para cargar la información de
+                        prueba:</p>
                     <ul>
                         <li>
                                 <p>3 usuarios registrados (uno de ellos debe tener el login mi_usuario y
@@ -349,21 +346,21 @@ de prueba:</code></pre>
                 </li>
                 <li>
                         <p>Modifica el servidor en caliente de forma <strong>persistente y
-                                global</strong> utilizando sentencias directas SQL (SET PERSIST) para
+                                global</strong> utilizando sentencias directas SQL (<code>SET PERSIST</code>) para
                             los siguientes requisitos de observabilidad:</p>
                     <ul>
                         <li>
-                            <pre><code>Activar el General Query Log enviando la salida a
-/var/log/mysql/query.log.</code></pre>
+                            <p>Activa el General Query Log y envía la salida a
+                                <code>/var/log/mysql/query.log</code>.</p>
                         </li>
                         <li>
-                            <pre><code>Activar el Slow Query Log con un umbral de tiempo
-máximo de long_query_time = 1.500000, enviando la salida a
-/var/log/mysql/slow.log.</code></pre>
+                            <p>Activa el Slow Query Log con un umbral máximo de
+                                <code>long_query_time = 1.500000</code> y envía la salida a
+                                <code>/var/log/mysql/slow.log</code>.</p>
                         </li>
                         <li>
-                            <pre><code>Activar el registro de consultas ineficientes que no utilizan índices
-(log_queries_not_using_indexes).</code></pre>
+                            <p>Activa el registro de consultas ineficientes que no utilizan
+                                índices (<code>log_queries_not_using_indexes</code>).</p>
                         </li>
                         <li>
                                 <p>Comprueba en tu terminal del host que se ha generado de forma
@@ -430,10 +427,10 @@ máximo de long_query_time = 1.500000, enviando la salida a
                             comprobando que se ha registrado tu código de error provocado.</p>
                 </li>
                 <li>
-                    <pre><code>Escribe y ejecuta una consulta SQL sobre la tabla
-performance_schema.status_by_user que permita auditar la cantidad total
-de sentencias DML de tipo SELECT realizadas por el usuario administrador
-de la base de datos.</code></pre>
+                    <p>Escribe y ejecuta una consulta SQL sobre
+                        <code>performance_schema.status_by_user</code> que permita auditar la
+                        cantidad total de sentencias <code>SELECT</code> realizadas por el usuario administrador
+                        de la base de datos.</p>
                 </li>
             </ol>
                 </article>
@@ -477,7 +474,7 @@ de la base de datos.</code></pre>
                             <td><strong>Fase 2 y 3: Docker, Carga y Logs (2º)</strong></td>
                             <td>Docker Compose funcional con volumen persistente y montajes bind.
                                 Archivo custom_mysqld.cnf correcto. Carga de datos DML consistente con
-                                password cifrado. Configura de forma persistente (SET PERSIST) los
+                                password cifrado. Configura de forma persistente (<code>SET PERSIST</code>) los
                                 logs.</td>
                             <td>Contenedor funcional pero montajes bind erróneos. Faltan variables
                                 por parametrizar en el custom.cnf o la carga de datos es

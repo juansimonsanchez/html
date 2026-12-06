@@ -14,7 +14,7 @@
         <div class="header-container">
         <div class="header-bar">
             <div class="site-title site-title-row"><img src="logo.png" alt="Logo IES Celia Viñas" class="site-logo"><span>ASGBD
-                    &ndash; UT5 Práctica Tunning Servidores EXPLAIN Avanzado</span></div>
+                    &ndash; UT5 Práctica Tunning Servidores <code>EXPLAIN</code> Avanzado</span></div>
         <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
           <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
             <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
@@ -58,7 +58,7 @@
                                 <tr class="odd">
                                     <td><strong>Nombre de la Práctica</strong></td>
                                     <td>Práctica 5: Tunning de Configuración y Diagnóstico de Consultas
-                                    Complejas con EXPLAIN</td>
+                                    Complejas con <code>EXPLAIN</code></td>
                                 </tr>
                                 <tr class="header">
                                     <td><strong>Resultado de Aprendizaje Asociado</strong></td>
@@ -154,7 +154,7 @@
                 <li>
                         <p><strong>Auditar, refactorizar y reestructurar consultas multitabla
                                 complejas</strong> con alto coste de CPU/RAM utilizando la traza
-                            avanzada del planificador EXPLAIN.</p>
+                            avanzada del planificador <code>EXPLAIN</code>.</p>
                 </li>
             </ol>
 <h2 id="a2-consideraciones-previas">2. CONSIDERACIONES PREVIAS</h2>
@@ -264,30 +264,30 @@ están cargados en caliente.</code></pre>
 <p>Se ha reportado una caída de rendimiento masiva en la plataforma web
                 al consultar el siguiente reporte histórico de facturación de agentes de
                 ventas:</p>
-<p>SELECT<br>
-                e.nombre AS agente,<br>
+<p><code>SELECT</code><br>
+                e.nombre <code>AS</code> agente,<br>
                 e.puesto,<br>
-                c.nombre_cliente AS cliente,<br>
+                c.nombre_cliente <code>AS</code> cliente,<br>
                 p.codigo_pedido,<br>
                 p.fecha_pedido,<br>
-                SUM(dp.cantidad * dp.precio_unidad) AS subtotal_pedido<br>
-                FROM empleado e<br>
-                LEFT JOIN cliente c ON e.codigo_empleado =
+                SUM(dp.cantidad * dp.precio_unidad) <code>AS</code> subtotal_pedido<br>
+                <code>FROM</code> empleado e<br>
+                <code>LEFT JOIN</code> cliente c <code>ON</code> e.codigo_empleado =
                 c.codigo_empleado_rep_ventas<br>
-                LEFT JOIN pedido p ON c.codigo_cliente = p.codigo_cliente<br>
-                LEFT JOIN detalle_pedido dp ON p.codigo_pedido = dp.codigo_pedido<br>
-                WHERE c.pais = 'USA' AND dp.cantidad &gt; 20<br>
-                GROUP BY e.codigo_empleado, c.codigo_cliente, p.codigo_pedido<br>
-                ORDER BY subtotal_pedido DESC;</p>
+                <code>LEFT JOIN</code> pedido p <code>ON</code> c.codigo_cliente = p.codigo_cliente<br>
+                <code>LEFT JOIN</code> detalle_pedido dp <code>ON</code> p.codigo_pedido = dp.codigo_pedido<br>
+                <code>WHERE</code> c.pais = 'USA' <code>AND</code> dp.cantidad &gt; 20<br>
+                <code>GROUP BY</code> e.codigo_empleado, c.codigo_cliente, p.codigo_pedido<br>
+                <code>ORDER BY</code> subtotal_pedido DESC;</p>
 <ol type="1">
                 <li>
-                        <p><strong>Auditoría con EXPLAIN (Antes de Optimizar):</strong> Ejecute
+                        <p><strong>Auditoría con <code>EXPLAIN</code> (Antes de Optimizar):</strong> Ejecute
                             el diagnóstico del plan de ejecución sobre la consulta multitabla
                             anterior. Documente de forma técnica y exhaustiva los valores de:</p>
                     <ul>
                         <li>
                                 <p>La columna type en cada uno de los pasos de las tablas unidas
-                                    (JOIN).</p>
+                                    (<code>JOIN</code>).</p>
                         </li>
                         <li>
                                 <p>El número estimado de filas procesadas (rows) y su producto
@@ -320,7 +320,7 @@ motor a procesar de forma secuencial completa las tablas.</code></pre>
                     </ul>
                 </li>
                 <li>
-                        <p><strong>Auditoría con EXPLAIN (Después de Optimizar):</strong> Vuelva
+                        <p><strong>Auditoría con <code>EXPLAIN</code> (Después de Optimizar):</strong> Vuelva
                             a ejecutar el diagnóstico de la traza sobre la consulta original.
                             Compare en un cuadro estructurado:</p>
                     <ul>
@@ -407,16 +407,16 @@ motor a procesar de forma secuencial completa las tablas.</code></pre>
                                 <td><strong>30%</strong></td>
                             </tr>
                             <tr class="header">
-                                <td><strong>Fase 3: Diagnóstico Comparativo (EXPLAIN)</strong></td>
+                                <td><strong>Fase 3: Diagnóstico Comparativo (<code>EXPLAIN</code>)</strong></td>
                                 <td>Contrasta minuciosamente en un cuadro de síntesis el coste antes y
                                     después en disco e I/O de CPU. Interpreta técnicamente cada columna del
                                     plan.</td>
-                                <td>Muestra el EXPLAIN final pero no realiza el análisis comparativo
+                                <td>Muestra el <code>EXPLAIN</code> final pero no realiza el análisis comparativo
                                     numérico de la reducción del producto cartesiano de accesos.</td>
                                 <td>El análisis de costes se limita a decir si la consulta va rápida o
                                     lenta, sin examinar los metadatos de MySQL.</td>
                                 <td>No incluye capturas ni explicaciones que justifiquen el uso de
-                                    EXPLAIN.</td>
+                                    <code>EXPLAIN</code>.</td>
                                 <td><strong>20%</strong></td>
                             </tr>
                             <tr class="odd">

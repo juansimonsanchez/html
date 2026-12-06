@@ -153,7 +153,7 @@ valores[5] = 6 # ERROR: La posición 5 no existe en una lista de longitud 5</cod
           <p>Las listas son secuencias y permiten realizar operaciones directas
             con operadores integrados:</p>
           <ul>
-            <li>Recorrido simple (for):</li>
+            <li>Recorrido simple (<code>for</code>):</li>
           </ul>
           <pre><code>lista = [1, 2, 3, 4, 5, 6]
 for num in lista:
@@ -170,10 +170,10 @@ for num, letra in zip(lista, lista2):
           <pre><code>2 in lista # Devuelve True
 8 not in lista # Devuelve True</code></pre>
           <p>Concatenación (+): Permite unir dos listas en una nueva.</p>
-          <pre><code>lista + [7, 8, 9] # Resultado: [1, 2, 3, 4, 5, 6, 7, 8, 9]</code></pre>
+          <p><code>lista + [7, 8, 9] # Resultado: [1, 2, 3, 4, 5, 6, 7, 8, 9]</code></p>
           <p>Repetición (*): Repite los elementos de la lista un número de
             veces.</p>
-          <pre><code>lista * 2 # Resultado: [1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6]</code></pre>
+          <p><code>lista * 2 # Resultado: [1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6]</code></p>
           <p>Slicing / Rebanadas ([inicio:fin:paso]): Obtiene una
             subsecuencia de la lista.</p>
           <pre><code>lista = [1, 2, 3, 4, 5, 6]
@@ -259,7 +259,7 @@ print(valores) # [1, 2, 5]</code></pre>
           <pre><code>lista = [1, 2, 4, 5]
 lista.reverse()
 print(lista) # [5, 4, 2, 1]</code></pre>
-          <p>sort([reverse=True]): Ordena los elementos de la lista de forma
+          <p>sort([reverse=<code>True</code>]): Ordena los elementos de la lista de forma
             definitiva.</p>
           <pre><code>lista = [5, 4, 2, 1]
 lista.sort() # Ordena de menor a mayor
@@ -327,11 +327,11 @@ tupla2 = ("a", 1, True) # Tupla con tres elementos heterogéneos</code></pre>
           <h2 id="a16">3.3.2. Operaciones Permitidas e Inmutabilidad</h2>
           <p>Se pueden realizar operaciones de lectura idénticas a las listas:</p>
           <ul>
-            <li>Recorrido con bucles for.</li>
+            <li>Recorrido con bucles <code>for</code>.</li>
             <li>Operadores de pertenencia: in y not in.</li>
             <li>Concatenación (+) y Repetición (*) generando una nueva tupla resultante.</li>
             <li>Indexación y Slicing.</li>
-            <li>Funciones globales: len(), max(), min(), sum(), sorted().</li>
+            <li>Funciones globales: <code>len()</code>, max(), min(), <code>sum()</code>, <code>sorted()</code>.</li>
           </ul>
           <p>Demostración de Inmutabilidad:</p>
           <pre><code>tupla = (1, 2, 3)
@@ -418,7 +418,7 @@ dict1.update(dict2) # dict1 ahora contiene las claves de ambos</code></pre>
           <p>Retorno Seguro y Extracción:</p>
           <ul>
             <li>get(clave[, valor_por_defecto]): Devuelve el valor de una clave.
-              Si la clave no existe, no lanza un error, sino que devuelve None o el
+              Si la clave no existe, no lanza un error, sino que devuelve <code>None</code> o el
               valor por defecto indicado.</li>
           </ul>
           <pre><code>dict1 = {'one': 1, 'two': 2}
@@ -522,19 +522,20 @@ print(cadena.split()) # ['Hola', 'mundo']</code></pre>
           <ul>
             <li>Errores Sintácticos (SyntaxError): Se producen cuando el código está mal escrito formalmente y el intérprete no puede iniciar el programa.</li>
           </ul>
-          <pre><code>while True print('Hello world') # ERROR: SyntaxError: invalid syntax (faltan los ':')</code></pre>
+          <pre><code># Ejemplo inválido: falta ':' después de la condición.
+# while True print('Hello world')</code></pre>
           <p>Excepciones / Errores de ejecución: Errores que ocurren mientras el programa ya se está ejecutando. Si no se manejan, detienen el programa de inmediato.</p>
-          <pre><code>4 / 0 # ZeroDivisionError: division by zero
-a + 4 # NameError: name 'a' is not defined
-"2" + 2 # TypeError: Can't convert 'int' object to str implicitly</code></pre>
+          <pre><code># 4 / 0  # ZeroDivisionError: division by zero
+# a + 4  # NameError: name 'a' is not defined
+# "2" + 2  # TypeError: Can't convert 'int' object to str implicitly</code></pre>
 
-          <h2 id="a26">6.2. El Bloque try - except - else - finally</h2>
+          <h2 id="a26">6.2. El Bloque <code>try</code> - <code>except</code> - <code>else</code> - <code>finally</code></h2>
           <p>Para capturar y manejar estas situaciones de forma controlada se utiliza la estructura estructurada de bloques:</p>
           <ol type="1">
-            <li>try: Aloja el bloque de código que se quiere intentar ejecutar y que podría fallar.</li>
-            <li>except: Captura la excepción específica. Si ocurre el error dentro del try, se interrumpe y salta a este bloque.</li>
-            <li>else: Bloque opcional. Se ejecuta únicamente si el bloque try se completó con éxito.</li>
-            <li>finally: Bloque opcional. Se ejecuta siempre, independientemente de si ocurrió un error o no.</li>
+            <li><code>try</code>: Aloja el bloque de código que se quiere intentar ejecutar y que podría fallar.</li>
+            <li><code>except</code>: Captura la excepción específica. Si ocurre el error dentro del <code>try</code>, se interrumpe y salta a este bloque.</li>
+            <li><code>else</code>: Bloque opcional. Se ejecuta únicamente si el bloque <code>try</code> se completó con éxito.</li>
+            <li><code>finally</code>: Bloque opcional. Se ejecuta siempre, independientemente de si ocurrió un error o no.</li>
           </ol>
           <pre><code>while True:
     try:
@@ -562,9 +563,9 @@ except:
         <article class="box-card">
           <h1 id="a27">3.7. Gestión de Archivos
             / Ficheros Nativos</h1>
-          <h2 id="a371-la-funcion-open-y-modos-de-acceso">7.1. La Función open() y
+          <h2 id="a371-la-funcion-open-y-modos-de-acceso">7.1. La Función <code>open()</code> y
             Modos de Acceso</h2>
-          <p>La función open() se utiliza para abrir un archivo, requiriendo
+          <p>La función <code>open()</code> se utiliza para abrir un archivo, requiriendo
             normalmente la ruta del archivo y el modo de acceso. Todo archivo
             abierto manualmente debe cerrarse explícitamente con .close().</p>
           <pre><code>f = open("ejemplo.txt", "w") # Abre un fichero en modo escritura
@@ -667,7 +668,7 @@ f.close() # Cierra el archivo</code></pre>
 print(locale.getpreferredencoding()) # Retorna la codificación por defecto del sistema</code></pre>
           <p>Propiedades de inspección básicas:</p>
           <ul>
-            <li>.closed: Retorna True si el archivo ha sido cerrado con éxito.</li>
+            <li>.closed: Retorna <code>True</code> si el archivo ha sido cerrado con éxito.</li>
             <li>.mode: Retorna la cadena del modo de apertura (ej: "r").</li>
             <li>.name: Retorna la ruta/nombre del archivo.</li>
             <li>.encoding: Retorna la codificación utilizada.</li>
@@ -693,7 +694,7 @@ f.close()</code></pre>
           <ul>
             <li>write(cadena): Escribe una cadena de texto plana. No introduce saltos de línea automáticos; requiere añadir \n.</li>
             <li>writelines(lista_de_cadenas): Toma una lista de textos e inyecta todos los elementos seguidos en el archivo.</li>
-            <li>Redirección de print(): Es posible usar print(..., file=objeto_fichero).</li>
+            <li>Redirección de <code>print()</code>: Es posible usar <code>print(..., file=objeto_fichero)</code>.</li>
           </ul>
           <pre><code>f = open("ejemplo3.txt", "w")
 f.write("Prueba 1\n")
@@ -703,7 +704,7 @@ f.close()</code></pre>
 
           <h2 id="a29">7.5. Buenas Prácticas: La Sentencia with open</h2>
           <p>La forma estándar y recomendada para manipular archivos en Python es
-            utilizar el gestor de contexto mediante la cláusula with open(...) as
+            utilizar el gestor de contexto mediante la cláusula with <code>open(...)</code> as
             alias:.</p>
           <pre><code>try:
     with open("archivo_datos.txt", "r", encoding="utf-8") as f:
@@ -806,8 +807,8 @@ with open("ejemplo2.json", "w", encoding="utf-8") as fichero:
     json.dump(datos_gato, fichero)</code></pre>
           <p>Nota de Traducción de Tipos: Al realizarse la exportación, Python
             traduce automáticamente sus palabras clave a los equivalentes
-            universales de JSON (por ejemplo, el booleano True pasa a ser true, y el
-            objeto de ausencia de valor None se traduce a null).</p>
+            universales de JSON (por ejemplo, el booleano <code>True</code> pasa a ser true, y el
+            objeto de ausencia de valor <code>None</code> se traduce a null).</p>
         </article>
       </details>
     </section>
