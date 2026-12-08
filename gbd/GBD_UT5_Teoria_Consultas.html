@@ -232,10 +232,9 @@
                     <h2 id="a21-estructura-general">2.1 Estructura General</h2>
                     <p>La sintaxis mínima para invocar una proyección de datos se compone
                         del comando <code>SELECT</code> acoplado al origen físico provisto por <code>FROM</code>.</p>
-                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la sintaxis gramatical
-                        formal y todos los modificadores disponibles para este comando de proyección en <a
-                            href="https://dev.mysql.com/doc/refman/8.0/en/select.html"><u>MySQL Manual -
-                                <code>SELECT</code>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la sintaxis y los
+                        modificadores de esta sentencia en <a
+                            href="https://dev.mysql.com/doc/refman/8.0/en/select.html"><u>MySQL Manual - SELECT
                                 Statement</u></a>.</div>
                     <h2 id="a22-la-clausula-select">2.2 La Cláusula SELECT</h2>
                     <h3 id="a221-proyeccion-total-select">2.2.1 Proyección Total (SELECT *)</h3>
@@ -380,10 +379,10 @@ WHERE email LIKE '_@%';</code></pre>
 SELECT nombre_cliente
 FROM cliente
 WHERE codigo_empleado_rep_ventas IS NULL;</code></pre>
-                    <div class="doc-callout">🔗 Documentación Oficial: Para comprender a fondo el funcionamiento de la
-                        lógica de tres valores (<code>True</code>, <code>False</code>, Unknown) y el manejo de marcas de
-                        ausencia, lee MySQL
-                        Manual - Working with <code>NULL</code> Values.</div>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la lógica de tres
+                        valores y el tratamiento de los valores <code>NULL</code> en <a
+                            href="https://dev.mysql.com/doc/refman/8.0/en/working-with-null.html"><u>MySQL Manual -
+                                Working with NULL Values</u></a>.</div>
                     <h3 id="a235-filtrado-especiales-booleanos-horas-y-marcas-de-tiempo">2.3.5
                         Filtrado especiales (Booleanos, Horas y Marcas de Tiempo)</h3>
                     <p>Para un administrador de sistemas, es fundamental controlar el
@@ -443,11 +442,10 @@ SELECT nombre, precio_venta
 FROM producto
 ORDER BY precio_venta DESC
 LIMIT 10, 5;</code></pre>
-                    <div class="doc-callout">🔗 Documentación Oficial: Revisa detalles técnicos y de optimización de la
-                        cláusula de limitación física de filas en <a
-                            href="https://dev.mysql.com/doc/refman/8.0/en/limit-optimization.html">MySQL Manual -
-                            <code>LIMIT</code>
-                            Query Optimization</a>.</div>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta el uso de
+                        <code>LIMIT</code> y sus consideraciones de optimización en <a
+                            href="https://dev.mysql.com/doc/refman/8.0/en/limit-optimization.html"><u>MySQL Manual -
+                                LIMIT Query Optimization</u></a>.</div>
                 </article>
             </details>
         </section>
@@ -507,10 +505,9 @@ SELECT
     fabricante.nombre AS fabricante
 FROM producto, fabricante
 WHERE producto.codigo_fabricante = fabricante.codigo;</code></pre>
-                    <div class="doc-callout">🔗 Documentación Oficial: Puedes aprender más sobre los algoritmos internos
-                        de MySQL para resolver uniones, como el Nested-Loop Join, en <a
-                            href="https://dev.mysql.com/doc/refman/8.0/en/join.html">MySQL Manual - <code>JOIN</code>
-                            Syntax</a>.
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la sintaxis de las
+                        uniones y sus tipos en <a
+                            href="https://dev.mysql.com/doc/refman/8.0/en/join.html"><u>MySQL Manual - JOIN Syntax</u></a>.
                     </div>
                     <h3 id="a322-uniones-equivalentes-y-no-equivalentes">3.2.2 Uniones
                         Equivalentes y No Equivalentes</h3>
@@ -773,10 +770,10 @@ SELECT codigo_fabricante, nombre, COUNT(*)
 FROM producto
 GROUP BY codigo_fabricante;</code></pre>
                     <strong>Explicación Técnica del Error:</strong>
-                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Amplía información sobre el
-                        control de agregaciones de tipo unívoco y las políticas de restricción de SQL en <a
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta el tratamiento de
+                        agrupaciones y el modo <code>ONLY_FULL_GROUP_BY</code> en <a
                             href="https://dev.mysql.com/doc/refman/8.0/en/group-by-handling.html"><u>MySQL Manual -
-                                <code>GROUP BY</code> Handling and ONLY_FULL_GROUP_BY</u></a>.</div>
+                                GROUP BY Handling and ONLY_FULL_GROUP_BY</u></a>.</div>
                 </article>
             </details>
         </section>
@@ -815,8 +812,8 @@ GROUP BY codigo_fabricante;</code></pre>
                                 completo de filas y columnas (Derived Table).</p>
                         </li>
                     </ol>
-                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta las reglas de análisis
-                        semántico del anidamiento de sentencias DML en <a
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la sintaxis y el uso de
+                        subconsultas en <a
                             href="https://dev.mysql.com/doc/refman/8.0/en/subqueries.html"><u>MySQL Manual - Subquery
                                 Syntax</u></a>.</div>
                     <h2 id="a52-subconsultas-de-valor-escalar">5.2 Subconsultas de Valor
@@ -984,9 +981,10 @@ WHERE P_Ext.precio_venta &gt; (
     FROM producto P_Int
     WHERE P_Int.gama = P_Ext.gama
 );</code></pre>
-                    <strong>Documentación Oficial:</strong>
-                    <a href="https://dev.mysql.com/doc/refman/8.0/en/subquery-optimization.html"><u>MySQL
-                            Manual - Optimizing Subqueries</u></a>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta las estrategias de
+                        optimización de subconsultas en <a
+                            href="https://dev.mysql.com/doc/refman/8.0/en/subquery-optimization.html"><u>MySQL Manual -
+                                Optimizing Subqueries</u></a>.</div>
                     <h2 id="a56-comprobacion-de-existencia-exists-y-not-exists">5.6 Comprobación
                         de Existencia (EXISTS y NOT EXISTS)</h2>
                     <p>El operador EXISTS devuelve TRUE si la subconsulta interna encuentra
@@ -1097,70 +1095,175 @@ WHERE precio_venta = (
                     <p>Este catálogo técnico detalla el comportamiento de las funciones
                         nativas indispensables para la transformación de datos directamente en
                         el motor de bases de datos.</p>
-                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Tienes a tu disposición la guía
-                        de referencia alfabética y funcional de operadores y funciones nativas de MySQL en <a
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la referencia de
+                        funciones y operadores de MySQL en <a
                             href="https://dev.mysql.com/doc/refman/8.0/en/functions.html"><u>MySQL Manual - Functions
                                 and Operators</u></a>.</div>
                     <h2 id="a71-funciones-de-cadenas-de-texto">7.1 Funciones de Cadenas de
                         Texto</h2>
                     <ul>
-                        <li></li>
+                        <li><code>CONCAT()</code> une dos o más cadenas; <code>UPPER()</code> y <code>LOWER()</code>
+                            cambian el texto a mayúsculas o minúsculas.</li>
+                        <li><code>SUBSTRING()</code> extrae una parte de una cadena. La posición inicial comienza en 1.</li>
+                        <li><code>CHAR_LENGTH()</code> cuenta caracteres, mientras que <code>LENGTH()</code> cuenta
+                            bytes según el juego de caracteres.</li>
+                        <li><code>REPLACE()</code> sustituye coincidencias; <code>TRIM()</code> elimina espacios de los
+                            extremos.</li>
+                        <li><code>LEFT()</code> y <code>RIGHT()</code> extraen caracteres desde el inicio o el final;
+                            <code>LOCATE()</code> devuelve la posición de una subcadena o 0 si no aparece.</li>
                     </ul>
-                    <pre><code class="language-sql">SELECT CONCAT(nombre, ' ', apellido1) AS nombre_completo
+                    <pre><code class="language-sql">-- CONCAT une el nombre y el primer apellido con un espacio.
+SELECT CONCAT(nombre, ' ', apellido1) AS nombre_completo
 FROM empleado;
 
+-- UPPER convierte el correo a mayúsculas.
 SELECT UPPER(email) FROM empleado;
-SELECT SUBSTRING(nombre, 1, 3) AS iniciales FROM empleado;
-SELECT nombre, CHAR_LENGTH(nombre) AS longitud FROM producto;
 
+-- LOWER convierte el correo a minúsculas para mostrarlo normalizado.
+SELECT LOWER(email) FROM empleado;
+
+-- SUBSTRING extrae los tres primeros caracteres del nombre; la posición inicial es 1.
+SELECT SUBSTRING(nombre, 1, 3) AS inicio_nombre FROM empleado;
+
+-- CHAR_LENGTH cuenta caracteres y LENGTH cuenta bytes.
+SELECT nombre, CHAR_LENGTH(nombre) AS longitud FROM producto;
+SELECT nombre, LENGTH(nombre) AS bytes_ocupados FROM producto;
+
+-- REPLACE sustituye el dominio de correo indicado.
 SELECT REPLACE(email, 'empresa.com', 'corporativo.es')
 FROM empleado;
 
-SELECT TRIM(' Texto con espacios ') AS limpio;</code></pre>
-                    <strong>Documentación Oficial:</strong>
-                    <a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html"><u>MySQL
-                            Manual - String Functions</u></a>
+-- TRIM elimina los espacios del principio y del final.
+SELECT TRIM(' Texto con espacios ') AS limpio;
+
+-- LEFT extrae los tres primeros caracteres del nombre.
+SELECT nombre, LEFT(nombre, 3) AS prefijo FROM producto;
+
+-- RIGHT extrae los últimos once caracteres del correo.
+SELECT email, RIGHT(email, 11) AS dominio FROM empleado;
+
+-- LOCATE devuelve la posición de la arroba dentro del correo.
+SELECT email, LOCATE('@', email) AS posicion_arroba FROM empleado;</code></pre>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la referencia de
+                        funciones de cadenas en <a
+                            href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html"><u>MySQL Manual - String
+                                Functions</u></a>.</div>
                     <h2 id="a72-funciones-matematicas">7.2 Funciones Matemáticas</h2>
                     <ul>
-                        <li></li>
+                        <li><code>ROUND()</code> redondea a los decimales indicados; <code>TRUNCATE()</code> corta los
+                            decimales sin redondear.</li>
+                        <li><code>FLOOR()</code> devuelve el entero inferior y <code>CEIL()</code> el entero superior.</li>
+                        <li><code>ABS()</code> obtiene el valor absoluto; <code>MOD()</code> calcula el resto de una
+                            división.</li>
+                        <li><code>POW()</code> eleva un número a una potencia y <code>SQRT()</code> calcula la raíz
+                            cuadrada.</li>
                     </ul>
-                    <pre><code class="language-sql">SELECT ROUND(precio_venta, 1) FROM producto;
-SELECT FLOOR(15.99) AS bajo, CEIL(15.01) AS alto;
+                    <pre><code class="language-sql">-- ROUND redondea el precio a un decimal.
+SELECT codigo_producto, ROUND(precio_venta, 1) AS precio_redondeado
+FROM producto;
+
+-- TRUNCATE elimina los decimales sin redondear el precio.
+SELECT codigo_producto, TRUNCATE(precio_venta, 0) AS precio_entero
+FROM producto;
+
+-- FLOOR devuelve el entero inferior y CEIL el entero superior.
+SELECT FLOOR(15.99) AS entero_inferior, CEIL(15.01) AS entero_superior;
+
+-- ABS convierte una diferencia negativa en su valor absoluto.
 SELECT ABS(-25.35) AS valor_absoluto;
+
+-- MOD obtiene el resto de dividir 10 entre 3.
 SELECT MOD(10, 3) AS resto;
-SELECT POW(2, 3) AS resultado_potencia;</code></pre>
-                    <strong>Documentación Oficial:</strong>
-                    <a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html"><u>MySQL
-                            Manual - Numeric Functions</u></a>
+
+-- POW eleva 2 a la potencia 3.
+SELECT POW(2, 3) AS resultado_potencia;
+
+-- SQRT calcula la raíz cuadrada de 144.
+SELECT SQRT(144) AS raiz_cuadrada;</code></pre>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la referencia de
+                        funciones matemáticas en <a
+                            href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html"><u>MySQL Manual -
+                                Mathematical Functions</u></a>.</div>
                     <h2 id="a73-funciones-de-fecha-y-hora">7.3 Funciones de Fecha y Hora</h2>
                     <ul>
-                        <li></li>
+                        <li><code>NOW()</code> devuelve la fecha y hora actuales; <code>CURDATE()</code> devuelve solo
+                            la fecha.</li>
+                        <li><code>DATE_ADD()</code> y <code>DATE_SUB()</code> suman o restan un intervalo de tiempo.</li>
+                        <li><code>DATEDIFF()</code> calcula días entre fechas y <code>TIMESTAMPDIFF()</code> calcula la
+                            diferencia en la unidad elegida.</li>
+                        <li><code>DATE_FORMAT()</code> presenta una fecha con el formato indicado; <code>YEAR()</code>,
+                            <code>MONTH()</code> y <code>DAY()</code> extraen sus componentes.</li>
+                        <li><code>DAYNAME()</code> devuelve el nombre del día de la semana y <code>LAST_DAY()</code>
+                            devuelve el último día del mes de una fecha.</li>
                     </ul>
-                    <pre><code class="language-sql">SELECT NOW() AS registro_temporal_servidor;
+                    <pre><code class="language-sql">-- NOW devuelve la fecha y hora actuales del servidor.
+SELECT NOW() AS fecha_hora_actual;
+
+-- CURDATE devuelve la fecha actual sin la hora.
 SELECT CURDATE() AS fecha_hoy;
+
+-- CURDATE devuelve la fecha actual y DATE_ADD le suma 30 días.
 SELECT DATE_ADD(CURDATE(), INTERVAL 30 DAY) AS fecha_vencimiento;
-SELECT DATEDIFF(fecha_entrega, fecha_esperada) FROM pedido;
-SELECT DATE_FORMAT(fecha_esperada, '%d/%m/%Y') AS formato_espanol
+
+-- CURDATE devuelve la fecha actual y DATE_SUB le resta siete días.
+SELECT DATE_SUB(CURDATE(), INTERVAL 7 DAY) AS fecha_semana_anterior;
+
+-- DATEDIFF calcula los días entre la fecha esperada y la fecha de entrega.
+SELECT codigo_pedido, DATEDIFF(fecha_entrega, fecha_esperada) AS desviacion_dias
 FROM pedido;
-SELECT YEAR(fecha_esperada) AS anio_pedido FROM pedido;</code></pre>
-                    <strong>Documentación Oficial:</strong>
-                    <a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html"><u>MySQL
-                            Manual - Date and Time Functions</u></a>
+
+-- TIMESTAMPDIFF calcula los días transcurridos entre la fecha del pedido y la esperada.
+SELECT codigo_pedido,
+    TIMESTAMPDIFF(DAY, fecha_pedido, fecha_esperada) AS plazo_dias
+FROM pedido;
+
+-- DATE_FORMAT presenta la fecha esperada en formato día/mes/año.
+SELECT DATE_FORMAT(fecha_esperada, '%d/%m/%Y') AS fecha_formateada
+FROM pedido;
+
+-- YEAR extrae el año de la fecha esperada.
+SELECT codigo_pedido, YEAR(fecha_esperada) AS anio_pedido FROM pedido;
+
+-- MONTH extrae el número del mes de la fecha del pedido.
+SELECT codigo_pedido, MONTH(fecha_pedido) AS mes_pedido FROM pedido;
+
+-- DAY extrae el día del mes de la fecha del pedido.
+SELECT codigo_pedido, DAY(fecha_pedido) AS dia_pedido FROM pedido;
+
+-- CURDATE devuelve la fecha actual y DAYNAME obtiene su nombre de día de la semana.
+SELECT DAYNAME(CURDATE()) AS dia_de_la_semana;
+
+-- LAST_DAY devuelve el último día del mes de la fecha del pedido.
+SELECT codigo_pedido, LAST_DAY(fecha_pedido) AS fin_de_mes FROM pedido;</code></pre>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la referencia de
+                        funciones de fecha y hora en <a
+                            href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html"><u>MySQL Manual -
+                                Date and Time Functions</u></a>.</div>
                     <h2 id="a74-funciones-de-control-de-flujo-y-logica">7.4 Funciones de Control
                         de Flujo y Lógica</h2>
                     <ul>
-                        <li></li>
+                        <li><code>COALESCE()</code> devuelve el primer argumento no <code>NULL</code>;
+                            <code>IFNULL()</code> sustituye un <code>NULL</code> por un valor alternativo.</li>
+                        <li><code>IF()</code> devuelve un valor si la condición es verdadera y otro si es falsa.</li>
+                        <li><code>CASE</code> permite evaluar varias condiciones en orden y definir un resultado
+                            alternativo con <code>ELSE</code>.</li>
+                        <li><code>NULLIF()</code> devuelve <code>NULL</code> cuando sus dos argumentos son iguales;
+                            en caso contrario, devuelve el primero.</li>
                     </ul>
-                    <pre><code class="language-sql">SELECT COALESCE(comision, 0.00) AS comision_final
+                    <pre><code class="language-sql">-- COALESCE devuelve la primera comisión no nula o 0 si no existe.
+SELECT COALESCE(comision, 0.00) AS comision_final
 FROM empleado;
 
+-- IFNULL sustituye una comisión nula por 0.
 SELECT IFNULL(comision, 0) FROM empleado;
 
+-- IF clasifica el precio según se cumpla o no la condición.
 SELECT
     nombre,
-    IF(precio_venta &gt; 100, 'Caro', 'Asequible') AS categoria
+    IF(precio_venta &gt; 100, 'Caro', 'Asequible') AS categoria_precio
 FROM producto;
 
+-- CASE asigna una categoría según el rango de precio.
 SELECT
     nombre,
     CASE
@@ -1169,9 +1272,14 @@ SELECT
         ELSE 'Alto'
     END AS rango_precio
 FROM producto;</code></pre>
-                    <strong>Documentación Oficial:</strong>
-                    <a href="https://dev.mysql.com/doc/refman/8.0/en/flow-control-functions.html"><u>MySQL
-                            Manual - Flow Control Functions</u></a>
+
+                    <pre><code class="language-sql">-- NULLIF devuelve NULL si la comisión es 0, evitando dividir entre cero.
+SELECT nombre, salario / NULLIF(comision, 0) AS relacion_salario_comision
+FROM empleado;</code></pre>
+                    <div class="doc-callout">🔗 <strong>Documentación Oficial:</strong> Consulta la referencia de
+                        funciones de control de flujo en <a
+                            href="https://dev.mysql.com/doc/refman/8.0/en/flow-control-functions.html"><u>MySQL Manual -
+                                Flow Control Functions</u></a>.</div>
                 </article>
             </details>
         </section>
