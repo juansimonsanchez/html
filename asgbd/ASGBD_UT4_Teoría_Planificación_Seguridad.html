@@ -114,11 +114,10 @@
 
         <section>
             <details class="accordion" id="page-section-3">
-                <summary class="summary-title">1. INTRODUCCIÓN Y CONTEXTUALIZACIÓN <a class="headerlink"
+                <summary class="summary-title">1. INTRODUCCIÓN<a class="headerlink"
                         href="#a1-introduccion-y-contextualizacion" title="Enlace permanente">¶</a></summary>
                 <article class="box-card">
-                    <h1 id="a1-introduccion-y-contextualizacion">1. INTRODUCCIÓN Y
-                        CONTEXTUALIZACIÓN</h1>
+                    <h1 id="a1-introduccion-y-contextualizacion">1. INTRODUCCIÓN</h1>
                     <p>El papel de un Administrador de Sistemas de Bases de Datos (DBA) y de
                         un Administrador de Sistemas (SysAdmin) implica garantizar la
                         continuidad del negocio mediante políticas de alta disponibilidad, la
@@ -144,12 +143,12 @@
 
         <section>
             <details class="accordion" id="page-section-4">
-                <summary class="summary-title">2. PLANIFICACIÓN DE TAREAS AUTOMÁTICAS MEDIANTE EVENTOS <a
+                <summary class="summary-title">2. USO DE EVENTOS <a
                         class="headerlink" href="#a2-planificacion-de-tareas-automaticas-mediante-eventos"
                         title="Enlace permanente">¶</a></summary>
                 <article class="box-card">
                     <h1 id="a2-planificacion-de-tareas-automaticas-mediante-eventos">2.
-                        PLANIFICACIÓN DE TAREAS AUTOMÁTICAS MEDIANTE EVENTOS</h1>
+                        USO DE EVENTOS</h1>
                     <h2 id="a21-introduccion-al-planificador-de-eventos-event-scheduler">2.1.
                         Introducción al Planificador de Eventos (Event Scheduler)</h2>
                     <p>Un evento en MySQL es un objeto de base de datos que encapsula
@@ -176,14 +175,14 @@
                                 la cola de tareas automáticas.</p>
                         </li>
                         <li>
-                            <p>DISABLED: El hilo está deshabilitado físicamente y no se
+                            <p><strong>DISABLED:</strong> El hilo está deshabilitado físicamente y no se
                                 puede activar dinámicamente en caliente.</p>
                         </li>
                     </ul>
                     <p><strong>Verificación:</strong></p>
-                    <pre><code>    SHOW VARIABLES LIKE 'event_scheduler';
-    -- O alternativamente mediante consulta directa:
-    SELECT @@global.event_scheduler;</code></pre>
+                    <pre><code>SHOW VARIABLES LIKE 'event_scheduler';
+-- Alternativamente mediante consulta directa
+SELECT @@global.event_scheduler;<br></code></pre>
                     <strong>Activación Dinámica (en caliente):</strong>
                     <pre><code>SET GLOBAL event_scheduler = ON;</code></pre>
                     <strong>Configuración Permanente:</strong>
@@ -193,7 +192,7 @@
                     <pre><code>[mysqld]
     event_scheduler=ON</code></pre>
                     <h2 id="a23-sintaxis-de-creacion-de-eventos-create-event">2.3. Sintaxis de
-                        Creación de Eventos (<code>CREATE</code> EVENT)</h2>
+                        Creación de Eventos (CREATE EVENT)</h2>
                     <pre><code>CREATE
     [DEFINER = { user | CURRENT_USER }]
     EVENT
@@ -213,22 +212,22 @@ schedule: {
                     <p>Cláusulas Clave:</p>
                     <ul>
                         <li>
-                            <p><strong>DEFINER:</strong> Define el nivel de privilegios y el
+                            <p><code>DEFINER:</code> Define el nivel de privilegios y el
                                 contexto de seguridad con el que se ejecutará el cuerpo del evento.</p>
                         </li>
                         <li>
-                            <p><strong><code>ON</code> SCHEDULE:</strong> Define cuándo actúa. AT se emplea para
+                            <p><code>ON SCHEDULE</code>: Define cuándo actúa. AT se emplea para
                                 ejecuciones únicas, mientras que EVERY planifica intervalos
                                 cíclicos.</p>
                         </li>
                         <li>
-                            <p><strong><code>ON</code> COMPLETION PRESERVE:</strong> Al activarlo, el evento no
+                            <p><code>ON COMPLETION PRESERVE</code>: Al activarlo, el evento no
                                 se elimina del diccionario de datos una vez haya concluido su vigencia
                                 temporal o su ejecución única (por defecto es NOT PRESERVE y el SGBD lo
                                 destruye de forma automática).</p>
                         </li>
                         <li>
-                            <p><strong>DISABLE <code>ON</code> SLAVE:</strong> Evita que el evento se replique y
+                            <p><code>DISABLE ON SLAVE:</code> Evita que el evento se replique y
                                 ejecute de manera concurrente en servidores esclavos de lectura,
                                 limitando su ejecución exclusivamente al servidor maestro.</p>
                         </li>
@@ -273,7 +272,7 @@ DELIMITER ;</code></pre>
                     <h2 id="a25-gestion-de-eventos-modificacion-activacion-desactivacion-y-eliminacion">2.5.
                         Gestión de Eventos: Modificación, Activación, Desactivación y
                         Eliminación</h2>
-                    <p><strong>Modificación de Eventos (<code>ALTER</code> EVENT)</strong></p>
+                    <p><strong>Modificación de Eventos (ALTER EVENT)</strong></p>
                     <p>Permite cambiar las propiedades de planificación, estado o
                         comportamiento de un evento existente de forma dinâmica sin afectar al
                         diccionario de datos:</p>
@@ -284,13 +283,13 @@ ALTER EVENT ev_mantenimiento_mensual_ventas DISABLE;
 ALTER EVENT ev_mantenimiento_mensual_ventas
     ON SCHEDULE EVERY 1 MONTH STARTS NOW()
     ENABLE;</code></pre>
-                    <p><strong>Borrado de Eventos (<code>DROP</code> EVENT)</strong></p>
-                    <p>Elimina definitivamente un evento del servidor de bases de datos:</p>
-                    <pre><code>DROP EVENT IF EXISTS ev_depurar_huerfanos_unico;</code></pre>
+                    <p><strong>Borrado de Eventos (DROP EVENT)</strong></p>
+                    <p>Elimina definitivamente un evento del servidor de bases de datos: 
+                    <code>DROP EVENT IF EXISTS nombre_evento;</code></p>
                     <h2 id="a26-visualizacion-y-monitorizacion-de-eventos-en-el-sistema">2.6.
                         Visualización y Monitorización de Eventos en el Sistema</h2>
-                    <p><strong>Listado de Eventos Activos en el Esquema actual</strong></p>
-                    <pre><code>SHOW EVENTS;</code></pre>
+                    <p>Listado de Eventos Activos en el Esquema actual: <code>SHOW EVENTS;</code> </p>
+                    
                     <p><strong>Consulta del Diccionario de Datos del Sistema:</strong></p>
                     <p>La vista de catálogo INFORMATION_SCHEMA.EVENTS almacena metadatos
                         críticos para auditar el rendimiento y planificación de tareas (como
@@ -309,10 +308,10 @@ ALTER EVENT ev_mantenimiento_mensual_ventas
 
         <section>
             <details class="accordion" id="page-section-5">
-                <summary class="summary-title">3. GESTIÓN DE LA SEGURIDAD DE LOS DATOS <a class="headerlink"
+                <summary class="summary-title">3. SEGURIDAD DE LOS DATOS <a class="headerlink"
                         href="#a3-gestion-de-la-seguridad-de-los-datos" title="Enlace permanente">¶</a></summary>
                 <article class="box-card">
-                    <h1 id="a3-gestion-de-la-seguridad-de-los-datos">3. GESTIÓN DE LA SEGURIDAD
+                    <h1 id="a3-gestion-de-la-seguridad-de-los-datos">3. SEGURIDAD
                         DE LOS DATOS</h1>
                     <h2 id="a31-clasificacion-y-tipos-de-copias-de-seguridad-backup">3.1.
                         Clasificación y Tipos de Copias de Seguridad (Backup)</h2>
@@ -435,7 +434,7 @@ ALTER EVENT ev_mantenimiento_mensual_ventas
                         Seguridad Lógicas o Textuales</h2>
                     <h3 id="a341-sentencias-sql-de-importacionexportacion">3.4.1. Sentencias SQL
                         de Importación/Exportación</h3>
-                    <p><strong>Exportación de Datos (<code>SELECT</code> ... INTO OUTFILE)</strong></p>
+                    <p><strong>Exportación de Datos (SELECT ... INTO OUTFILE)</strong></p>
                     <p>Vuelca los datos de una consulta en formato de texto plano
                         estructurado. Requiere el uso del directorio seguro de MySQL (auditable
                         mediante la variable global secure_file_priv):</p>
@@ -444,7 +443,7 @@ ALTER EVENT ev_mantenimiento_mensual_ventas
     FIELDS TERMINATED BY ','
     LINES TERMINATED BY '\n'
     FROM tienda.fabricante;</code></pre>
-                    <strong>Importación de Datos (<code>LOAD DATA</code>)</strong>
+                    <strong>Importación de Datos (LOAD DATA)</strong>
                     <p>Carga un archivo de texto estructurado de forma inmediata en una
                         tabla previamente definida:</p>
                     <pre><code>LOAD DATA INFILE '/var/lib/mysql-files/fabricante_backup.txt'
@@ -459,7 +458,7 @@ ALTER EVENT ev_mantenimiento_mensual_ventas
                             específica:</strong></p>
                     <pre><code>mysqldump -u root -p tienda producto &gt; backup_producto_tienda.sql</code></pre>
                     <strong>B. Exportar una o varias bases de datos completas (incluye
-                        sentencias <code>CREATE DATABASE</code>):</strong>
+                        sentencias CREATE DATABASE):</strong>
                     <pre><code>mysqldump -u root -p --databases tienda biblioteca &gt; backup_sistemas.sql</code></pre>
                     <strong>C. Exportar toda la instancia de MySQL (todas las bases de
                         datos de usuario y sistema):</strong>
@@ -471,7 +470,7 @@ ALTER EVENT ev_mantenimiento_mensual_ventas
                                 esquema DDL), omitiendo la inserción de datos.</p>
                         </li>
                         <li>
-                            <p>--no-create-info: Copia exclusivamente los datos en sentencias <code>INSERT</code>
+                            <p>--no-create-info: Copia exclusivamente los datos en sentencias INSERT
                                 (DML), útil para poblar tablas existentes sin alterarlas.</p>
                         </li>
                         <li>
@@ -486,7 +485,7 @@ ALTER EVENT ev_mantenimiento_mensual_ventas
                         lógico de manera externa, se emplea el cliente estándar de terminal de
                         MySQL y el operador de redirección:</p>
                     <p><strong>Opción A: Desde el terminal del sistema operativo
-                            (Redirección externa &lt;)</strong></p>
+                            (Redirección externa )</strong></p>
                     <pre><code>-- Si el backup tiene sentencias 'CREATE DATABASE' integradas:
 mysql -u root -p &lt; backup_sistemas.sql
 
@@ -502,7 +501,7 @@ mysql&gt; SOURCE /var/lib/mysql-files/backup_producto_tienda.sql;</code></pre>
                         <li>
                             <p><strong>MySQL Workbench:</strong> Ofrece los módulos Data Export y Data
                                 Import, que encapsulan el funcionamiento de la utilidad de consola
-                                <code>mysqldump</code> bajo una interfaz gráfica para exportar e importar
+                                mysqldump bajo una interfaz gráfica para exportar e importar
                                 esquemas o carpetas autocontenidas de proyectos.
                             </p>
                         </li>
