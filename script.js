@@ -1165,6 +1165,135 @@ function anadirMensajeAsistente(texto, clases) {
     return div;
 }
 
+function anadirMarkdownInline(contenedor, texto) {
+    const patron = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|__([^_]+)__|~~([^~]+)~~|\*([^*]+)\*|_([^_]+)_/g;
+    let inicio = 0;
+    let coincidencia;
+
+    while ((coincidencia = patron.exec(texto)) !== null) {
+        contenedor.appendChild(document.createTextNode(texto.slice(inicio, coincidencia.index)));
+        const [, textoEnlace, destinoEnlace, codigo, negritaA, negritaB, tachado, cursivaA, cursivaB] = coincidencia;
+        let elemento;
+
+        if (textoEnlace !== undefined) {
+            try {
+                const url = new URL(destinoEnlace, window.location.href);
+                if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) throw new Error('Protocolo no permitido');
+                elemento = document.createElement('a');
+                elemento.href = url.href;
+                elemento.target = '_blank';
+                elemento.rel = 'noopener noreferrer';
+                elemento.textContent = textoEnlace;
+            } catch {
+                elemento = document.createTextNode(coincidencia[0]);
+            }
+        } else if (codigo !== undefined) {
+            elemento = document.createElement('code');
+            elemento.textContent = codigo;
+        } else {
+            const etiqueta = negritaA !== undefined || negritaB !== undefined ? 'strong' :
+                tachado !== undefined ? 'del' : 'em';
+            elemento = document.createElement(etiqueta);
+            elemento.textContent = negritaA || negritaB || tachado || cursivaA || cursivaB;
+        }
+
+        contenedor.appendChild(elemento);
+        inicio = patron.lastIndex;
+    }
+
+    contenedor.appendChild(document.createTextNode(texto.slice(inicio)));
+}
+
+function esInicioBloqueMarkdown(linea) {
+    return /^\s*```/.test(linea) ||
+        /^#{1,6}\s+/.test(linea) ||
+        /^\s*[-*+]\s+/.test(linea) ||
+        /^\s*\d+[.)]\s+/.test(linea) ||
+        /^\s*>\s?/.test(linea) ||
+        /^ {0,3}(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/.test(linea);
+}
+
+function renderizarMarkdown(elemento, markdown) {
+    const fragmento = document.createDocumentFragment();
+    const lineas = markdown.split(/\r?\n/);
+
+    for (let i = 0; i < lineas.length;) {
+        const linea = lineas[i];
+        if (!linea.trim()) {
+            i++;
+            continue;
+        }
+
+        const cercado = linea.match(/^\s*```([\w+-]*)\s*$/);
+        if (cercado) {
+            const codigo = [];
+            i++;
+            while (i < lineas.length && !/^\s*```/.test(lineas[i])) codigo.push(lineas[i++]);
+            if (i < lineas.length) i++;
+            const pre = document.createElement('pre');
+            const bloqueCodigo = document.createElement('code');
+            bloqueCodigo.textContent = codigo.join('\n');
+            pre.appendChild(bloqueCodigo);
+            fragmento.appendChild(pre);
+            continue;
+        }
+
+        const encabezado = linea.match(/^(#{1,6})\s+(.+)$/);
+        if (encabezado) {
+            const titulo = document.createElement(`h${encabezado[1].length}`);
+            anadirMarkdownInline(titulo, encabezado[2]);
+            fragmento.appendChild(titulo);
+            i++;
+            continue;
+        }
+
+        if (/^ {0,3}(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/.test(linea)) {
+            fragmento.appendChild(document.createElement('hr'));
+            i++;
+            continue;
+        }
+
+        const marcadorLista = linea.match(/^\s*([-*+])\s+(.+)$/);
+        const marcadorNumerado = linea.match(/^\s*(\d+)[.)]\s+(.+)$/);
+        if (marcadorLista || marcadorNumerado) {
+            const esNumerada = Boolean(marcadorNumerado);
+            const lista = document.createElement(esNumerada ? 'ol' : 'ul');
+            while (i < lineas.length) {
+                const item = lineas[i].match(esNumerada ? /^\s*\d+[.)]\s+(.+)$/ : /^\s*[-*+]\s+(.+)$/);
+                if (!item) break;
+                const li = document.createElement('li');
+                anadirMarkdownInline(li, item[1]);
+                lista.appendChild(li);
+                i++;
+            }
+            fragmento.appendChild(lista);
+            continue;
+        }
+
+        if (/^\s*>\s?/.test(linea)) {
+            const cita = document.createElement('blockquote');
+            while (i < lineas.length && /^\s*>\s?/.test(lineas[i])) {
+                const parrafo = document.createElement('p');
+                anadirMarkdownInline(parrafo, lineas[i++].replace(/^\s*>\s?/, ''));
+                cita.appendChild(parrafo);
+            }
+            fragmento.appendChild(cita);
+            continue;
+        }
+
+        const parrafoLineas = [linea];
+        i++;
+        while (i < lineas.length && lineas[i].trim() && !esInicioBloqueMarkdown(lineas[i])) {
+            parrafoLineas.push(lineas[i++]);
+        }
+        const parrafo = document.createElement('p');
+        anadirMarkdownInline(parrafo, parrafoLineas.join(' '));
+        fragmento.appendChild(parrafo);
+    }
+
+    elemento.replaceChildren(fragmento);
+}
+
 async function preguntarOllama(pregunta, burbuja) {
     const mensajes = [];
     const sistema =
@@ -1214,12 +1343,12 @@ async function preguntarOllama(pregunta, burbuja) {
                 const datos = JSON.parse(linea);
                 if (datos.message?.content) {
                     respuesta += datos.message.content;
-                    burbuja.textContent = respuesta;
+                    renderizarMarkdown(burbuja, respuesta);
                     contenedor.scrollTop = contenedor.scrollHeight;
                 }
             }
         }
-        if (!respuesta) burbuja.textContent = 'Sin respuesta.';
+        if (!respuesta) renderizarMarkdown(burbuja, 'Sin respuesta.');
         asistenteHistorial.push({ role: 'user', content: pregunta }, { role: 'assistant', content: respuesta });
     } catch (err) {
         console.error('Error al contactar con Ollama:', err);
