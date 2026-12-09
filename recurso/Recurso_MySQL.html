@@ -99,6 +99,121 @@ EXIT;</code></pre>
         </article>
 
         <article class="content-article">
+          <details class="accordion" id="page-section-windows">
+            <summary class="summary-title">Instalación de MySQL en Windows <a class="headerlink" href="#instalacion-de-mysql-en-windows" title="Enlace permanente">¶</a></summary>
+            <p>En Windows puedes instalar solo un <strong>cliente</strong> para conectarte a un servidor MySQL que ya existe, o instalar el <strong>servidor</strong> para alojar bases de datos en este equipo. Son instalaciones distintas: MySQL Shell es un cliente y, por sí solo, no crea ni inicia un servidor.</p>
+            <p>Las capturas muestran MySQL Installer 8.0.46. La página de descarga puede ofrecer versiones y paquetes diferentes; selecciona una versión compatible con tu equipo y sigue las indicaciones del instalador correspondiente.</p>
+
+            <h3 id="descargar-mysql-para-windows">Descargar el instalador</h3>
+            <ol>
+              <li>Abre la página oficial de <a href="https://dev.mysql.com/downloads/installer/" target="_blank" rel="noopener noreferrer">MySQL Installer para Windows</a>.</li>
+              <li>Descarga el paquete MSI. El instalador web ocupa menos y descarga los componentes durante el proceso; el paquete completo permite instalar sin volver a descargarlos.</li>
+              <li>Ejecuta el archivo descargado. Si Windows solicita permisos de administrador, confirma solo si descargaste el instalador desde la página oficial.</li>
+            </ol>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--000.png" alt="Página oficial de descargas de MySQL Community" class="image-width-800" loading="lazy">
+              <figcaption>Página de descargas de MySQL Community; desde aquí se accede al instalador para Windows.</figcaption>
+            </figure>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--001.png" alt="Opciones de descarga de MySQL Installer para Windows" class="image-width-800" loading="lazy">
+              <figcaption>Ejemplo de la página del instalador: paquete web ligero o paquete MSI completo. La versión y el tamaño pueden cambiar.</figcaption>
+            </figure>
+
+            <h3 id="instalar-solo-el-cliente-mysql-shell">Opción A: instalar solo el cliente MySQL Shell</h3>
+            <p>Elige esta opción si el servidor está en otro equipo o ya está instalado y solo necesitas una herramienta para conectarte. En la selección de productos, añade <strong>MySQL Shell</strong> a la lista de instalación y no selecciones <strong>MySQL Server</strong>. En la captura se ha elegido Shell como único producto.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--002.png" alt="Selección de MySQL Shell sin seleccionar MySQL Server" class="image-width-800" loading="lazy">
+              <figcaption>Selecciona MySQL Shell y comprueba que MySQL Server no aparece en «Products To Be Installed».</figcaption>
+            </figure>
+            <p>Pulsa <strong>Next</strong> y después <strong>Execute</strong> para instalar el producto. Espera a que termine el proceso y comprueba que MySQL Shell aparece como instalado.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--003.png" alt="Instalación de MySQL Shell en curso" class="image-width-800" loading="lazy">
+              <figcaption>El instalador muestra el estado mientras copia MySQL Shell.</figcaption>
+            </figure>
+            <p>Abre MySQL Shell desde el menú Inicio. Al iniciarse aparece el modo JavaScript, indicado por <code>JS</code> en el indicador. Para conectarte a un servidor, escribe la dirección y el usuario que te haya proporcionado su administrador; no incluyas la contraseña en el comando, ya que el cliente la solicitará.</p>
+            <pre><code>\connect usuario@servidor:3306</code></pre>
+            <p>Cuando se establezca la conexión, cambia al modo SQL y ejecuta consultas terminadas en punto y coma:</p>
+            <pre><code>\sql
+SELECT VERSION();</code></pre>
+            <p>En MySQL Shell puedes consultar la ayuda con <code>\help</code> o <code>\?</code> y salir con <code>\quit</code>. La captura de conexión usa valores de ejemplo anonimizados: sustituye el usuario y el servidor por los datos reales de tu conexión.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--004.png" alt="MySQL Shell abierto en el indicador de JavaScript" class="image-width-800" loading="lazy">
+              <figcaption>Al abrir MySQL Shell se muestra el indicador del modo JavaScript.</figcaption>
+            </figure>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--005.png" alt="Carpeta de instalación de MySQL Shell en Archivos de programa" class="image-width-800" loading="lazy">
+              <figcaption>El instalador crea la carpeta de MySQL Shell dentro de Archivos de programa.</figcaption>
+            </figure>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--006.png" alt="Ejemplo anonimizado de conexión remota desde MySQL Shell y cambio al modo SQL" class="image-width-800" loading="lazy">
+              <figcaption>Ejemplo de conexión remota y cambio a modo SQL. El usuario y la dirección originales de la captura se han sustituido por valores genéricos.</figcaption>
+            </figure>
+
+            <h3 id="instalar-servidor-mysql-en-windows">Opción B: instalar MySQL Server en este equipo</h3>
+            <p>El servidor es el motor que almacena las bases de datos y atiende las conexiones de los clientes. En el instalador, añade <strong>MySQL Server</strong> a la lista de productos; puedes añadir también MySQL Shell u otro cliente si necesitas administrarlo desde este mismo equipo.</p>
+            <p>Al terminar la descarga e instalación de los componentes, pulsa <strong>Next</strong> para pasar a la configuración del servidor.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--007.png" alt="MySQL Server instalado y listo para configurar" class="image-width-800" loading="lazy">
+              <figcaption>Una vez instalado el paquete del servidor, el asistente continúa con su configuración.</figcaption>
+            </figure>
+
+            <h4 id="tipo-red-mysql-windows">1. Tipo de equipo y conexión de red</h4>
+            <p>Para un equipo de prácticas o desarrollo, <strong>Development Computer</strong> asigna recursos pensando en que el equipo ejecutará también otras aplicaciones. Mantén <strong>TCP/IP</strong> y el puerto predeterminado <strong>3306</strong>, salvo que exista un conflicto o el administrador indique otro. El puerto X Protocol predeterminado es <strong>33060</strong>.</p>
+            <p>Permite una regla del Firewall de Windows solo si clientes de otros equipos necesitan conectarse. Para trabajar desde el mismo ordenador, no es necesario habilitar el acceso de red entrante. No abras puertos en redes públicas sin autorización.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--008.png" alt="Configuración de tipo de equipo, TCP/IP y puertos de MySQL" class="image-width-800" loading="lazy">
+              <figcaption>Configuración de tipo de equipo y conectividad. Revisa especialmente el puerto y el acceso a través del firewall.</figcaption>
+            </figure>
+
+            <h4 id="autenticacion-mysql-windows">2. Método de autenticación</h4>
+            <p>Selecciona el método recomendado de contraseña segura. Usa el modo heredado únicamente cuando una aplicación o controlador antiguo no sea compatible con el método actual; en ese caso, conviene actualizar el cliente en cuanto sea posible.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--009.png" alt="Elección del método de autenticación de MySQL" class="image-width-800" loading="lazy">
+              <figcaption>El asistente recomienda el método de autenticación actual; el modo heredado es solo para compatibilidad.</figcaption>
+            </figure>
+
+            <h4 id="cuentas-mysql-windows">3. Contraseña y cuentas</h4>
+            <p>Define y confirma una contraseña robusta para <code>root</code>, la cuenta administrativa de MySQL. Guárdala en un gestor de contraseñas y no la compartas ni la reutilices. Si el asistente lo permite, crea además una cuenta propia para las aplicaciones y asigna solo los permisos que necesiten; evita utilizar <code>root</code> para el trabajo diario.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--010.png" alt="Configuración de la contraseña de root y cuentas de usuario MySQL" class="image-width-800" loading="lazy">
+              <figcaption>Establece la contraseña de root y, cuando proceda, añade cuentas con permisos adecuados.</figcaption>
+            </figure>
+
+            <h4 id="servicio-mysql-windows">4. Servicio de Windows y permisos</h4>
+            <p>Deja habilitada la instalación como servicio de Windows y el inicio automático si quieres que MySQL esté disponible al arrancar el ordenador. El nombre predeterminado del servicio se puede conservar. Para un uso habitual, la cuenta estándar del sistema es la opción recomendada.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--011.png" alt="Configuración de MySQL como servicio de Windows" class="image-width-800" loading="lazy">
+              <figcaption>El servicio permite que MySQL se inicie con Windows sin abrir manualmente el instalador.</figcaption>
+            </figure>
+            <p>En la pantalla de permisos de archivos, conserva la opción recomendada para que el servicio y los administradores puedan acceder a los archivos de datos. No concedas acceso general a otros usuarios si no es necesario.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--012.png" alt="Permisos del directorio de datos de MySQL Server" class="image-width-800" loading="lazy">
+              <figcaption>Los archivos de datos deben quedar protegidos y accesibles para el servicio de MySQL.</figcaption>
+            </figure>
+
+            <h4 id="aplicar-configuracion-mysql-windows">5. Aplicar la configuración y comprobarla</h4>
+            <p>Revisa las opciones y pulsa <strong>Execute</strong>. El asistente escribe la configuración, inicializa el directorio de datos, configura el servicio y arranca el servidor. Espera a que todos los pasos se completen correctamente y finaliza el asistente.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--013.png" alt="Pasos para aplicar la configuración del servidor MySQL" class="image-width-800" loading="lazy">
+              <figcaption>Aplicación de la configuración: espera a que el asistente complete todas las tareas.</figcaption>
+            </figure>
+            <p>Para comprobar la instalación, abre desde Inicio el cliente de línea de comandos de MySQL, introduce la contraseña de <code>root</code> cuando la solicite y ejecuta una consulta sencilla:</p>
+            <pre><code>SELECT VERSION();
+SHOW DATABASES;</code></pre>
+            <p>También puedes usar MySQL Shell siguiendo los pasos de la opción A. Si no aparece el cliente en el menú Inicio o el comando no se reconoce en PowerShell, usa el acceso del menú o añade a <code>PATH</code> la carpeta <code>bin</code> de la instalación.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--014.png" alt="Clientes de línea de comandos de MySQL disponibles en el menú Inicio" class="image-width-800" loading="lazy">
+              <figcaption>El menú Inicio puede incluir accesos al cliente de línea de comandos con distintas opciones de codificación.</figcaption>
+            </figure>
+            <p>Si necesitas un acceso directo, créalo desde el ejecutable instalado o desde el menú Inicio. No modifiques los argumentos de conexión del acceso directo a menos que conozcas su función; introduce la contraseña cuando el cliente la solicite.</p>
+            <figure>
+              <img src="media_Recurso_MySQL/captura--015.png" alt="Propiedades de un acceso directo del cliente de línea de comandos MySQL" class="image-width-800" loading="lazy">
+              <figcaption>Ejemplo de las propiedades de un acceso directo del cliente. La ruta puede variar según la versión y el tipo de instalación.</figcaption>
+            </figure>
+          </details>
+        </article>
+
+        <article class="content-article">
           <details class="accordion" id="page-section-3">
             <summary class="summary-title">Instalación de MySQL (OpenSuse)<a class="headerlink" href="#page-section-3" title="Enlace permanente">¶</a></summary>
             <h3 id="instalacion-de-mysql-en-opensuse">Instalación de MySQL en OpenSuse</h3>
