@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resumen interactivo del proyecto colaborativo de IA local en Formación Profesional para el curso 2026/2027.">
+  <title>Proyecto colaborativo - IA local en FP</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+  <style>
+    .project-hero {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #eff6ff, #fff 70%);
+    }
+
+    .project-funding-logos {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 1rem;
+    }
+
+    .project-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0.85rem 0;
+    }
+
+    .project-footer .project-funding-logos {
+      margin: 0 auto;
+    }
+
+    .project-eyebrow {
+      margin: 0 0 0.5rem;
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-hero h1 {
+      max-width: 52rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-lead {
+      max-width: 58rem;
+      font-size: 1.08rem;
+    }
+
+    .project-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid #fde68a;
+      border-radius: 999px;
+      background: #fffbeb;
+      color: #854d0e;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .project-card {
+      padding: 1.1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--module-surface);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    .project-card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      line-height: 1.2;
+    }
+
+    .project-card span {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.92rem;
+    }
+
+    .project-callout {
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: #eff6ff;
+    }
+
+    .project-callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .partner-grid,
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .partner-card,
+    .timeline-card {
+      padding: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: #fff;
+    }
+
+    .partner-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .partner-logo-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 5.5rem;
+      margin-bottom: 0.75rem;
+      padding: 0.5rem;
+      border: 1px solid #f1f5f9;
+      border-radius: var(--radius-sm);
+      background: #fff;
+    }
+
+    .partner-logo-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 4.5rem;
+    }
+
+    .partner-logo {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 4.5rem;
+      object-fit: contain;
+    }
+
+    .partner-logo--school {
+      max-width: 14rem;
+    }
+
+    .partner-card p {
+      margin-top: 0;
+    }
+
+    .phase-grid,
+    .result-grid,
+    .evaluation-moments,
+    .diffusion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .phase-card,
+    .result-card,
+    .evaluation-card,
+    .diffusion-card {
+      padding: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: #fff;
+    }
+
+    .phase-card {
+      border-top: 3px solid var(--primary);
+    }
+
+    .phase-card h3,
+    .result-card h3,
+    .evaluation-card h3,
+    .diffusion-card h3 {
+      margin: 0 0 0.45rem;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .phase-card p:last-child,
+    .result-card p:last-child,
+    .evaluation-card p:last-child,
+    .diffusion-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .phase-date {
+      display: inline-block;
+      margin-bottom: 0.45rem;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .phase-card ul,
+    .result-card ul,
+    .diffusion-card ul {
+      margin-bottom: 0;
+      padding-left: 1.25rem;
+    }
+
+    .evaluation-table {
+      width: 100%;
+      min-width: 40rem;
+      border-collapse: collapse;
+    }
+
+    .main-content .evaluation-table-wrapper {
+      overflow-x: auto !important;
+    }
+
+    .evaluation-table th,
+    .evaluation-table td {
+      padding: 0.7rem;
+      border: 1px solid var(--border-color);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .evaluation-table th {
+      background: #eff6ff;
+    }
+
+    .partner-card h3,
+    .timeline-card h3 {
+      margin: 0 0 0.45rem;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .timeline-card {
+      border-top: 3px solid var(--primary);
+    }
+
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .timeline-month {
+      padding: 0.5rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--primary-dark);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timeline-month:hover,
+    .timeline-month[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .timeline-month:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .timeline-card[hidden] {
+      display: none;
+    }
+
+    .timeline-status {
+      min-height: 1.5em;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    .timeline-date {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .timeline-card ul,
+    .partner-card p {
+      margin-bottom: 0;
+    }
+
+    .indicator-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .budget-table th,
+    .budget-table td {
+      padding: 0.7rem;
+      border: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    .budget-table th {
+      background: #eff6ff;
+    }
+
+    @media (max-width: 600px) {
+      .budget-table th,
+      .budget-table td {
+        padding: 0.55rem;
+      }
+
+      .evaluation-table th,
+      .evaluation-table td {
+        padding: 0.55rem;
+      }
+    }
+
+    @media print {
+      .timeline-card[hidden] {
+        display: block !important;
+      }
+
+      .evaluation-table {
+        min-width: 0;
+        table-layout: fixed;
+      }
+
+      .main-content .evaluation-table-wrapper {
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="../logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>PROYECTO COLABORATIVO &ndash; IA LOCAL</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Guardar como PDF" aria-label="Guardar como PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Secciones del proyecto" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Inicio</a></li>
+          <li><a href="#proyecto" class="nav-link">Proyecto</a></li>
+          <li><a href="#objetivos" class="nav-link">Objetivos</a></li>
+          <li><a href="#participantes" class="nav-link">Participantes</a></li>
+          <li><a href="#fases" class="nav-link">Fases</a></li>
+          <li><a href="#planificacion" class="nav-link">Cronograma</a></li>
+          <li><a href="#resultados" class="nav-link">Resultados</a></li>
+          <li><a href="#evaluacion" class="nav-link">Seguimiento y evaluación</a></li>
+          <li><a href="#difusion" class="nav-link">Difusión</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <main class="main-content">
+      <section id="proyecto" class="project-hero">
+        <img src="logos/financiacion-proyecto.png" alt="Logotipos de la Unión Europea, el Ministerio de Educación, Formación Profesional y Deportes, Fondos Europeos y la Junta de Andalucía, según la memoria del proyecto." class="project-funding-logos">
+        <p class="project-eyebrow">Curso 2026/2027 · Enero a junio de 2027</p>
+        <h1>Uso de IA local en los ciclos formativos de la familia de Informática y Comunicaciones</h1>
+        <p class="project-lead">Una iniciativa entre centros educativos y empresas para desplegar y utilizar arquitecturas de inteligencia artificial local en Formación Profesional, con atención a la privacidad, el aprendizaje práctico y el uso responsable de los recursos.</p>
+        <span class="project-status">Planificación prevista; sujeta a aprobación y disponibilidad de recursos</span>
+      </section>
+
+      <section aria-label="Datos destacados" class="project-grid">
+        <article class="project-card">
+          <strong>70</strong>
+          <span>estudiantes participantes directos</span>
+        </article>
+        <article class="project-card">
+          <strong>25</strong>
+          <span>docentes participantes directos</span>
+        </article>
+        <article class="project-card">
+          <strong>593 + 37</strong>
+          <span>estudiantes y docentes que podrían beneficiarse indirectamente</span>
+        </article>
+        <article class="project-card">
+          <strong>6 meses</strong>
+          <span>periodo de trabajo previsto: enero–junio de 2027</span>
+        </article>
+      </section>
+
+      <section class="content-section">
+        <article class="content-article">
+          <details class="accordion" id="objetivos" open>
+            <summary class="summary-title">Objetivos y enfoque <a class="headerlink" href="#objetivos" title="Enlace permanente">¶</a></summary>
+            <p>El proyecto busca acercar la inteligencia artificial local a los ciclos formativos de Informática y Comunicaciones y capacitar a alumnado y profesorado en su implantación y uso.</p>
+            <ul>
+              <li>Instalar, configurar, administrar y comparar arquitecturas y modelos de IA ejecutados localmente.</li>
+              <li>Desarrollar competencias prácticas para integrar soluciones locales en servicios, prototipos y aplicaciones.</li>
+              <li>Crear actividades y materiales didácticos reutilizables vinculados a los módulos de los ciclos.</li>
+              <li>Proteger la privacidad de la comunidad educativa y analizar críticamente la calidad, los límites y los riesgos de los resultados.</li>
+              <li>Aplicar los recursos de forma eficiente y responsable, considerando las limitaciones del hardware y el consumo energético.</li>
+              <li>Potenciar la colaboración entre centros y empresas para conectar la formación con casos de uso y necesidades profesionales.</li>
+            </ul>
+            <div class="project-callout">
+              <p><strong>Idea central:</strong> experimentar con sistemas locales, documentar lo aprendido y trasladarlo a actividades formativas evaluables.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="participantes">
+            <summary class="summary-title">Centros, empresas y participantes <a class="headerlink" href="#participantes" title="Enlace permanente">¶</a></summary>
+            <div class="partner-grid">
+              <article class="partner-card">
+                <div class="partner-logo-stage"><img src="../logo.png" alt="Logotipo del IES Celia Viñas" class="partner-logo" loading="lazy"></div>
+                <h3>IES Celia Viñas</h3>
+                <p>Centro coordinador del proyecto.</p>
+              </article>
+              <article class="partner-card">
+                <div class="partner-logo-stage"><a class="partner-logo-link" href="https://iesalandalus.org/joomla/" aria-label="Web oficial del IES Al-Ándalus"><img src="logos/ies-al-andalus.png" alt="Logotipo del IES Al-Ándalus" class="partner-logo partner-logo--school" loading="lazy"></a></div>
+                <h3>IES Al-Ándalus</h3>
+                <p>Centro educativo participante.</p>
+              </article>
+              <article class="partner-card">
+                <div class="partner-logo-stage"><a class="partner-logo-link" href="https://www.michelin.es/" aria-label="Web oficial de Michelin España"><img src="logos/michelin.svg" alt="Logotipo de Michelin" class="partner-logo" loading="lazy"></a></div>
+                <h3>Michelin España Portugal S.A.</h3>
+                <p>Empresa colaboradora.</p>
+              </article>
+              <article class="partner-card">
+                <div class="partner-logo-stage"><a class="partner-logo-link" href="https://www.seyte.com/" aria-label="Web oficial de SEYTE"><img src="logos/seyte.png" alt="Logotipo de SEYTE" class="partner-logo" loading="lazy"></a></div>
+                <h3>Servicios Empresariales y Tecnológicos S.L.</h3>
+                <p>Empresa colaboradora.</p>
+              </article>
+            </div>
+            <p>La memoria contempla directamente a 70 estudiantes y 25 docentes. Como beneficiarios potenciales, estima 593 estudiantes y 37 docentes.</p>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="fases" open>
+            <summary class="summary-title">Fases del proyecto <a class="headerlink" href="#fases" title="Enlace permanente">¶</a></summary>
+            <p>La memoria organiza el trabajo en cinco fases, con evidencias concretas para documentar el avance.</p>
+            <div class="phase-grid">
+              <article class="phase-card">
+                <span class="phase-date">Enero–febrero</span>
+                <h3>1. Preparación y despliegue</h3>
+                <ul>
+                  <li>Adquisición, instalación y configuración del equipamiento.</li>
+                  <li>Pruebas iniciales y comparación de calidad, latencia, consumo y arquitecturas.</li>
+                  <li><strong>Evidencias:</strong> equipamiento, arquitecturas operativas, documentación técnica e informe comparativo.</li>
+                </ul>
+              </article>
+              <article class="phase-card">
+                <span class="phase-date">Enero–marzo</span>
+                <h3>2. Coordinación y desarrollo</h3>
+                <ul>
+                  <li>Reuniones iniciales, asesoramiento de empresas y selección de casos de uso.</li>
+                  <li>Diseño de actividades por módulos y elaboración de rúbricas.</li>
+                  <li><strong>Evidencias:</strong> actas, actividades y rúbricas; revisión inicial de su adecuación.</li>
+                </ul>
+              </article>
+              <article class="phase-card">
+                <span class="phase-date">Abril–mayo</span>
+                <h3>3. Implementación en el aula</h3>
+                <ul>
+                  <li>Realización de actividades con alumnado de ambos centros.</li>
+                  <li>Administración del servicio, consumo de API, integración en prototipos, evaluación y seguridad.</li>
+                  <li><strong>Evidencias:</strong> actividades realizadas y rúbricas de evaluación.</li>
+                </ul>
+              </article>
+              <article class="phase-card">
+                <span class="phase-date">Durante el proyecto; revisión en mayo</span>
+                <h3>4. Evaluación y difusión</h3>
+                <ul>
+                  <li>Valoración de actividades, competencias y funcionamiento de los recursos.</li>
+                  <li>Análisis conjunto de resultados y conclusiones; difusión transversal.</li>
+                  <li><strong>Evidencias:</strong> encuestas, actas y acciones de difusión.</li>
+                </ul>
+              </article>
+              <article class="phase-card">
+                <span class="phase-date">Junio</span>
+                <h3>5. Finalización</h3>
+                <ul>
+                  <li>Análisis de resultados y cierre coordinado.</li>
+                  <li>Elaboración de las memorias técnica y económica.</li>
+                  <li><strong>Evidencias:</strong> acta final e informes del proyecto.</li>
+                </ul>
+              </article>
+            </div>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="planificacion" open>
+            <summary class="summary-title">Cronograma previsto <a class="headerlink" href="#planificacion" title="Enlace permanente">¶</a></summary>
+            <p>La secuencia puede ajustarse a la aprobación del proyecto y a la disponibilidad de los recursos. La difusión se plantea de forma transversal durante el desarrollo.</p>
+            <div class="timeline-controls no-print" role="group" aria-label="Filtrar cronograma por mes">
+              <button type="button" class="timeline-month" data-month="todo" aria-pressed="true" aria-controls="timeline-activities">Mostrar todo</button>
+              <button type="button" class="timeline-month" data-month="enero" aria-pressed="false" aria-controls="timeline-activities">Enero</button>
+              <button type="button" class="timeline-month" data-month="febrero" aria-pressed="false" aria-controls="timeline-activities">Febrero</button>
+              <button type="button" class="timeline-month" data-month="marzo" aria-pressed="false" aria-controls="timeline-activities">Marzo</button>
+              <button type="button" class="timeline-month" data-month="abril" aria-pressed="false" aria-controls="timeline-activities">Abril</button>
+              <button type="button" class="timeline-month" data-month="mayo" aria-pressed="false" aria-controls="timeline-activities">Mayo</button>
+              <button type="button" class="timeline-month" data-month="junio" aria-pressed="false" aria-controls="timeline-activities">Junio</button>
+            </div>
+            <p class="timeline-status" id="timeline-status" role="status" aria-live="polite">Se muestran todas las etapas previstas.</p>
+            <div class="timeline-grid" id="timeline-activities">
+              <article class="timeline-card" data-months="enero">
+                <span class="timeline-date">Enero</span>
+                <h3>Preparación</h3>
+                <ul><li>Adquisición de recursos.</li></ul>
+              </article>
+              <article class="timeline-card" data-months="enero febrero">
+                <span class="timeline-date">Enero–febrero</span>
+                <h3>Despliegue y coordinación</h3>
+                <ul>
+                  <li>Instalación y configuración.</li>
+                  <li>Pruebas iniciales y comparación de arquitecturas y modelos.</li>
+                  <li>Coordinación inicial entre participantes.</li>
+                </ul>
+              </article>
+              <article class="timeline-card" data-months="marzo">
+                <span class="timeline-date">Marzo</span>
+                <h3>Diseño didáctico</h3>
+                <ul>
+                  <li>Diseño de actividades y rúbricas.</li>
+                  <li>Evaluación inicial.</li>
+                </ul>
+              </article>
+              <article class="timeline-card" data-months="abril mayo">
+                <span class="timeline-date">Abril–mayo</span>
+                <h3>Aplicación en el aula</h3>
+                <ul><li>Puesta en práctica de las actividades con el alumnado.</li></ul>
+              </article>
+              <article class="timeline-card" data-months="mayo">
+                <span class="timeline-date">Mayo</span>
+                <h3>Evaluación y difusión</h3>
+                <ul>
+                  <li>Evaluación de las actividades realizadas.</li>
+                  <li>Acciones de difusión, previstas también a lo largo del proyecto.</li>
+                </ul>
+              </article>
+              <article class="timeline-card" data-months="junio">
+                <span class="timeline-date">Junio</span>
+                <h3>Cierre y resultados</h3>
+                <ul>
+                  <li>Análisis de resultados.</li>
+                  <li>Elaboración de informes técnico y económico.</li>
+                </ul>
+              </article>
+            </div>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="resultados" open>
+            <summary class="summary-title">Resultados esperados <a class="headerlink" href="#resultados" title="Enlace permanente">¶</a></summary>
+            <p>Son resultados previstos en la memoria, no logros ya alcanzados.</p>
+            <div class="result-grid">
+              <article class="result-card">
+                <h3>Alumnado</h3>
+                <ul>
+                  <li>Competencias en herramientas y arquitecturas de IA local.</li>
+                  <li>Destrezas para instalar, configurar y administrar servicios.</li>
+                  <li>Resolución de problemas profesionales con atención a los límites del hardware y a la eficiencia del software.</li>
+                  <li>Mayor autonomía y capacidad crítica para valorar respuestas, límites y riesgos de la IA.</li>
+                </ul>
+              </article>
+              <article class="result-card">
+                <h3>Profesorado y departamentos</h3>
+                <ul>
+                  <li>Actualización técnica y pedagógica en IA local.</li>
+                  <li>Coordinación y transferencia de experiencias entre los dos centros.</li>
+                  <li>Materiales reutilizables: manuales, guías y actividades.</li>
+                </ul>
+              </article>
+              <article class="result-card">
+                <h3>Centros educativos</h3>
+                <ul>
+                  <li>Modernización de la infraestructura tecnológica de los ciclos.</li>
+                  <li>Uso de soluciones locales con atención a la privacidad de la comunidad educativa.</li>
+                </ul>
+              </article>
+              <article class="result-card">
+                <h3>Empresas y sector profesional</h3>
+                <ul>
+                  <li>Futuros profesionales mejor preparados para integrar e interactuar con soluciones de IA.</li>
+                  <li>Actividades y casos de uso conectados con demandas del sector.</li>
+                </ul>
+              </article>
+            </div>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="evaluacion" open>
+            <summary class="summary-title">Seguimiento y evaluación <a class="headerlink" href="#evaluacion" title="Enlace permanente">¶</a></summary>
+            <p>La evaluación se plantea de forma continua en tres momentos:</p>
+            <div class="evaluation-moments">
+              <article class="evaluation-card">
+                <h3>Inicial</h3>
+                <p>Análisis del punto de partida del profesorado en IA local y del estado de la infraestructura.</p>
+              </article>
+              <article class="evaluation-card">
+                <h3>Procesual</h3>
+                <p>Seguimiento del avance técnico, la participación en actividades y la resolución de incidencias del despliegue.</p>
+              </article>
+              <article class="evaluation-card">
+                <h3>Final</h3>
+                <p>Comprobación de objetivos, calidad de los materiales y repercusión de las prácticas en el aula.</p>
+              </article>
+            </div>
+            <h3>Instrumentos y técnicas</h3>
+            <ul>
+              <li><strong>Observación directa y registro sistemático</strong> de actividad en repositorios o plataformas: documentación, configuraciones y actividades de aula.</li>
+              <li><strong>Actas de coordinación</strong> y puestas en común con centros y empresas colaboradoras.</li>
+              <li><strong>Rúbricas técnicas y pedagógicas</strong> para valorar actividades y competencias del alumnado.</li>
+              <li><strong>Cuestionarios de valoración y retroalimentación</strong> dirigidos a alumnado, profesorado y empresas.</li>
+              <li><strong>Monitorización del hardware</strong> para valorar su funcionamiento y adecuación.</li>
+              <li><strong>Memoria técnica y de resultados</strong> con análisis crítico de los indicadores y del impacto del proyecto.</li>
+            </ul>
+            <p>Se combinarán autoevaluación docente, coevaluación de materiales en las reuniones y heteroevaluación mediante la coordinación y el seguimiento de las empresas. Cuando sea posible, la participación y los resultados se analizarán desglosados por sexo para comprobar la igualdad de oportunidades.</p>
+            <h3>Indicadores, instrumentos y metas</h3>
+            <div class="table-wrapper evaluation-table-wrapper" role="region" aria-label="Tabla de indicadores e instrumentos de evaluación" tabindex="0">
+              <table class="evaluation-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Indicador</th>
+                    <th scope="col">Instrumento</th>
+                    <th scope="col">Meta prevista</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Despliegue y configuración de arquitecturas</td>
+                    <td>Documentación técnica y manuales de despliegue/configuración; informe comparativo.</td>
+                    <td>Al menos 2 arquitecturas documentadas y comparadas.</td>
+                  </tr>
+                  <tr>
+                    <td>Adquisición de competencias del alumnado</td>
+                    <td>Rúbricas técnicas sobre instalación, configuración, gestión de servicios y uso eficiente; análisis por sexo.</td>
+                    <td>Media de valoración igual o superior a suficiente.</td>
+                  </tr>
+                  <tr>
+                    <td>Uso y adopción de la tecnología</td>
+                    <td>Registro de actividades, participación, scripts, manuales y pruebas.</td>
+                    <td>Al menos 4 actividades.</td>
+                  </tr>
+                  <tr>
+                    <td>Coordinación e intercambio de experiencias</td>
+                    <td>Actas de reuniones entre centros y empresas.</td>
+                    <td>Al menos 4 reuniones.</td>
+                  </tr>
+                  <tr>
+                    <td>Adecuación metodológica y conexión con el sector</td>
+                    <td>Cuestionarios y retroalimentación sobre utilidad, seguridad, privacidad y eficacia frente a la nube.</td>
+                    <td>Al menos un 70 % de valoración favorable.</td>
+                  </tr>
+                  <tr>
+                    <td>Impacto, satisfacción y consecución global</td>
+                    <td>Memoria técnica y de resultados con análisis de indicadores e impacto en los ciclos.</td>
+                    <td>Al menos un 70 % de valoración favorable.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="project-callout">
+              <p>Los umbrales son metas de la propuesta. Se valorará el uso responsable de los recursos y se revisarán las estrategias de participación si se detectan desequilibrios.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="difusion" open>
+            <summary class="summary-title">Difusión del proyecto <a class="headerlink" href="#difusion" title="Enlace permanente">¶</a></summary>
+            <p>La difusión se desarrollará durante todo el proyecto para compartir resultados técnicos y didácticos, facilitar la reutilización de materiales y dar visibilidad a la colaboración.</p>
+            <div class="diffusion-grid">
+              <article class="diffusion-card">
+                <h3>Repositorio y materiales</h3>
+                <p>Repositorio público en GitHub para código, configuraciones, procedimientos, scripts, prompts, manuales y actividades. La memoria plantea licencias abiertas CC BY-SA 4.0 o MIT, según el material.</p>
+              </article>
+              <article class="diffusion-card">
+                <h3>Web y redes</h3>
+                <p>Publicaciones en las webs y redes sociales de los centros y empresas colaboradoras.</p>
+              </article>
+              <article class="diffusion-card">
+                <h3>Jornadas y actividades</h3>
+                <p>Participación en jornadas y actividades relacionadas con Formación Profesional e Inteligencia Artificial.</p>
+              </article>
+              <article class="diffusion-card">
+                <h3>Blog de seguimiento</h3>
+                <p>Posible creación de un blog con WordPress para seguir y promocionar el proyecto, como actividad de aula de otros ciclos.</p>
+              </article>
+              <article class="diffusion-card">
+                <h3>Centros colaboradores</h3>
+                <p>Carteles y pantallas informativas en los centros.</p>
+              </article>
+            </div>
+            <div class="project-callout">
+              <p>Las publicaciones se limitarán a materiales autorizados y respetarán las obligaciones de visibilidad y comunicación de la financiación pública y europea aplicables.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="recursos">
+            <summary class="summary-title">Recursos y presupuesto previsto <a class="headerlink" href="#recursos" title="Enlace permanente">¶</a></summary>
+            <p>La memoria consigna los siguientes importes totales para los centros educativos:</p>
+            <div class="table-wrapper">
+              <table class="budget-table">
+                <thead>
+                  <tr><th scope="col">Centro</th><th scope="col">Importe total consignado</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>IES Celia Viñas</td><td>18.827,20 €</td></tr>
+                  <tr><td>IES Al-Ándalus</td><td>17.262,95 €</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Las cifras se presentan como importes de la propuesta, no como gasto ejecutado. Para el detalle del equipamiento, conviene consultar la versión aprobada de la memoria.</p>
+          </details>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="project-footer">
+        <p class="footer-text">Proyecto colaborativo · Curso 2026/2027</p>
+        <img src="logos/financiacion-proyecto.png" alt="Logotipos de la Unión Europea, el Ministerio de Educación, Formación Profesional y Deportes, Fondos Europeos y la Junta de Andalucía, según la memoria del proyecto." class="project-funding-logos">
+      </div>
+    </div>
+  </footer>
+  <script>
+    const timelineCards = Array.from(document.querySelectorAll('#timeline-activities .timeline-card'));
+    const timelineButtons = document.querySelectorAll('.timeline-month');
+    const timelineStatus = document.getElementById('timeline-status');
+
+    timelineButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selectedMonth = button.dataset.month;
+        const visibleCards = [];
+
+        timelineButtons.forEach((monthButton) => {
+          monthButton.setAttribute('aria-pressed', String(monthButton === button));
+        });
+
+        timelineCards.forEach((card) => {
+          const visible = selectedMonth === 'todo' || card.dataset.months.split(' ').includes(selectedMonth);
+          card.hidden = !visible;
+          if (visible) visibleCards.push(card);
+        });
+
+        timelineStatus.textContent = selectedMonth === 'todo'
+          ? 'Se muestran todas las etapas previstas.'
+          : `Se muestran ${visibleCards.length} actividades previstas para ${button.textContent.trim().toLowerCase()}.`;
+      });
+    });
+  </script>
+</body>
+
+</html>

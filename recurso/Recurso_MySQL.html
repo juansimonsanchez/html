@@ -86,11 +86,7 @@ sudo apt install -y mysql-server</code></pre>
 BY 'TuPasswordSegura123!';
 FLUSH PRIVILEGES;
 EXIT;</code></pre>
-            Cuidado para no tener problema y poder acceder desde cualquier equipo establecer como método de autenticación mysql_native_password
-            <pre><code>ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password
-BY 'TuPasswordSegura123!';
-FLUSH PRIVILEGES;
-EXIT;</code></pre>
+            <p>No habilites el acceso remoto para <code>root</code> ni cambies a <code>mysql_native_password</code> para resolver problemas de conexión. Conserva una cuenta administrativa local y crea usuarios específicos para las aplicaciones o equipos autorizados.</p>
 
             <h3 id="a4">Paso 5: Comprobar el acceso local</h3>
             <p>Ahora puedes iniciar sesión en MySQL con tu usuario y contraseña mediante el cliente local:</p>
@@ -217,7 +213,89 @@ SHOW DATABASES;</code></pre>
           <details class="accordion" id="page-section-3">
             <summary class="summary-title">Instalación de MySQL (OpenSuse)<a class="headerlink" href="#page-section-3" title="Enlace permanente">¶</a></summary>
             <h3 id="instalacion-de-mysql-en-opensuse">Instalación de MySQL en OpenSuse</h3>
-            <h3 id="primeros-pasos-con-mysql">Primeros pasos con MySQL</h3>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="page-section-5">
+            <summary class="summary-title">Primeros pasos en MySQL <a class="headerlink" href="#page-section-5" title="Enlace permanente">¶</a></summary>
+            <p>En los ejemplos se usa Ubuntu, una base de datos llamada <code>inventario</code> y un cliente con IP <code>192.168.1.25</code>. Sustituye las direcciones por las de tu red. Ejecuta las consultas SQL dentro de MySQL; los comandos que empiezan por <code>sudo</code>, <code>mysql</code> o <code>sudo ufw</code> se ejecutan en la terminal del sistema.</p>
+
+            <h3 id="listar-usuarios-de-mysql">Consultar los usuarios existentes</h3>
+            <p>Abre la consola como administrador local:</p>
+            <pre><code>sudo mysql</code></pre>
+            <p>Lista las cuentas y los equipos o patrones desde los que pueden autenticarse. La columna <code>Host</code> forma parte de la identidad de cada cuenta:</p>
+            <pre><code>SELECT User, Host
+FROM mysql.user
+ORDER BY User, Host;</code></pre>
+            <p>Ejemplo de resultado (las cuentas pueden variar según la instalación):</p>
+            <pre><code>+------------------+-----------+
+| User             | Host      |
++------------------+-----------+
+| debian-sys-maint | localhost |
+| mysql.infoschema | localhost |
+| mysql.session    | localhost |
+| mysql.sys        | localhost |
+| root             | localhost |
++------------------+-----------+
+5 rows in set (0.00 sec)</code></pre>
+
+            <h3 id="crear-usuario-remoto">Crear un usuario para un equipo autorizado</h3>
+            <p>MySQL identifica una cuenta por el par <code>usuario@host</code>. Para que el usuario se conecte desde el equipo cuya IP es <code>192.168.1.25</code>, crea la cuenta indicando esa IP. Usa una contraseña única y robusta; MySQL no muestra la contraseña mientras la escribes:</p>
+            <pre><code>CREATE USER 'app_admin'@'192.168.1.25'
+IDENTIFIED BY 'SustituyeEstaClavePorUnaUnicaYRobusta';</code></pre>
+            <p>Resultado esperado:</p>
+            <pre><code>Query OK, 0 rows affected (0.02 sec)</code></pre>
+            <p>Para permitir conexiones desde varios equipos, crea una cuenta para cada IP autorizada o conecta los equipos mediante una VPN y autoriza sus direcciones privadas. No uses <code>'usuario'@'%'</code> como solución general: acepta intentos desde cualquier dirección que alcance el servidor. La cuenta y el cortafuegos deben limitarse a los equipos que realmente necesiten acceso.</p>
+
+            <h3 id="asignar-permisos-base-datos">Dar permisos completos sobre una base de datos</h3>
+            <p>En lugar de conceder control sobre todo el servidor, concede todos los permisos necesarios únicamente sobre la base de datos de prácticas:</p>
+            <pre><code>CREATE DATABASE IF NOT EXISTS inventario;
+GRANT ALL PRIVILEGES ON inventario.* TO 'app_admin'@'192.168.1.25';
+SHOW GRANTS FOR 'app_admin'@'192.168.1.25';</code></pre>
+            <p><code>CREATE DATABASE IF NOT EXISTS</code> devuelve <code>Query OK</code>. La consulta de permisos debe mostrar un resultado similar a este:</p>
+            <pre><code>+------------------------------------------------------------------------------------------------------+
+| Grants for app_admin@192.168.1.25                                                                    |
++------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `app_admin`@`192.168.1.25`                                                     |
+| GRANT ALL PRIVILEGES ON `inventario`.* TO `app_admin`@`192.168.1.25`                                 |
++------------------------------------------------------------------------------------------------------+
+2 rows in set (0.00 sec)</code></pre>
+            <p>Los permisos completos quedan limitados a <code>inventario</code>; no incluyen administración global ni permiso para conceder privilegios a otras cuentas. Los cambios de <code>CREATE USER</code> y <code>GRANT</code> se aplican inmediatamente: no hace falta ejecutar <code>FLUSH PRIVILEGES</code>.</p>
+
+            <h3 id="conectar-a-otro-mysql">Conectarse a otro MySQL de la red</h3>
+            <p>Desde el equipo cliente, usa la IP del servidor (en este ejemplo, <code>192.168.1.10</code>), el puerto de MySQL y el usuario creado. La opción <code>-p</code> solicita la contraseña de forma interactiva:</p>
+            <pre><code>mysql -h 192.168.1.10 -P 3306 -u app_admin -p inventario</code></pre>
+            <p>Si la conexión funciona, verás una salida similar a la siguiente y el indicador <code>mysql&gt;</code>:</p>
+            <pre><code>Enter password:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 18
+Server version: 8.0.x MySQL Community Server
+
+mysql&gt; SELECT DATABASE();
++------------+
+| DATABASE() |
++------------+
+| inventario |
++------------+
+1 row in set (0.00 sec)</code></pre>
+            <p>Si aparece <code>ERROR 2003</code>, comprueba que el servicio escucha en la interfaz correcta y que el cortafuegos permite el puerto desde la IP cliente. Si aparece <code>ERROR 1130</code> o <code>Access denied</code>, revisa el <code>Host</code> de la cuenta, la IP de origen y los permisos.</p>
+
+            <h3 id="habilitar-acceso-red-mysql">Habilitar acceso por red de forma controlada</h3>
+            <p>En Ubuntu, la configuración del servidor suele estar en <code>/etc/mysql/mysql.conf.d/mysqld.cnf</code>. Comprueba el valor de <code>bind-address</code> y configúralo con la IP privada fija del servidor que usarán los clientes autorizados (ejemplo: <code>192.168.1.10</code>), dentro de la sección <code>[mysqld]</code>. Modifica la directiva existente, sin duplicar la sección:</p>
+            <pre><code>sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf</code></pre>
+            <pre><code>[mysqld]
+bind-address = 192.168.1.10</code></pre>
+            <p>Guarda el archivo y reinicia MySQL:</p>
+            <p><strong>Importante</strong>: Nosotros por comodidad o por la posibilidad de acceder desde otros equipos lo configuraremos de esta manera: 0.0.0.0</p>
+            <pre><code>sudo systemctl restart mysql
+sudo systemctl status mysql</code></pre>
+            <p>El estado esperado incluye <code>active (running)</code>. Después, permite el puerto 3306 solo desde la IP cliente autorizada:</p>
+            <pre><code>sudo ufw allow from 192.168.1.25 to any port 3306 proto tcp
+sudo ufw status</code></pre>
+            <p>La regla debe mostrar el origen <code>192.168.1.25</code> y el puerto <code>3306/tcp</code>. Verifica también que el router o las reglas de red no expongan ese puerto a toda Internet.</p>
+            <p>Para administrar el servidor desde fuera de la red local, la opción recomendada es conectarse primero mediante una VPN y usar la IP privada del servidor. No configures <code>bind-address = 0.0.0.0</code> ni publiques el puerto 3306 sin restricciones: eso hace que MySQL escuche en todas las interfaces y puede dejar el servicio expuesto. Si un servicio requiere acceso público, debe diseñarse con IPs de origen permitidas, cifrado TLS y reglas de cortafuegos revisadas por el administrador.</p>
+            <p><strong>Importante si el servidor está en OpenStack:</strong> además de configurar MySQL y el cortafuegos del sistema, añade una regla de entrada en el grupo de seguridad de la instancia para permitir tráfico TCP por el puerto <code>3306</code>. Limita el origen a la IP o rango de red de los clientes autorizados (o al grupo de seguridad correspondiente); no uses <code>0.0.0.0/0</code>.</p>
           </details>
         </article>
 
