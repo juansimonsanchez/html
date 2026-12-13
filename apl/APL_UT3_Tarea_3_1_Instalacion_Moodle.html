@@ -116,7 +116,7 @@
         <summary class="summary-title">Actividades <a class="headerlink" href="#page-section-2"
             title="Enlace permanente">¶</a></summary>
         <article class="box-card">
-          <h3 id="a1-descripcion-general-objetivos">1. DESCRIPCIÓN GENERAL.</h2>
+          <h3 id="a1-descripcion-general-objetivos">1. DESCRIPCIÓN GENERAL.</h3>
           <p>En esta actividad el alumno deberá instalar una plataforma Moodle en
             el servidor Web utilizado durante el curso.</p>
         </article>
@@ -131,6 +131,121 @@
             explicaciones de este documento y los enunciados. Se entregará un
             documento PDF con los requisitos establecidos para este tipo de
             documentos.</p>
+        </article>
+
+        <article class="box-card">
+          <h3 id="a2-guia-adaptada">2.1. GUÍA ORGANIZADA PARA REALIZAR LA TAREA</h3>
+          <p><strong>Antes de empezar:</strong> reserva una carpeta de trabajo con el nombre
+            <code>Tarea3.1_ApellidosNombre</code>. Realiza las actividades en el orden indicado
+            y marca cada apartado como terminado únicamente cuando hayas añadido la explicación,
+            la captura y la respuesta correspondiente.</p>
+
+          <h4>Documento que debes entregar</h4>
+          <ul>
+            <li>Entrega un único documento en formato <strong>PDF</strong>, con el nombre
+              <strong>Tarea3.1_ApellidosNombre.pdf</strong>.</li>
+            <li>Incluye portada, índice, introducción breve, todos los apartados numerados y una
+              conclusión personal. Mantén el texto <strong>justificado</strong>, con la letra y el
+              tamaño indicados por el profesor. No cambies el formato a mano si no es necesario.</li>
+            <li>Escribe con tus propias palabras qué has hecho, por qué lo has hecho y qué resultado
+              has obtenido. No copies explicaciones ajenas ni entregues únicamente capturas.</li>
+            <li>Verifica la autoría de cada captura: debe verse tu nombre, tu dirección IP, tu usuario
+              o el nombre de tu instancia. No borres esa identificación. Escribe además el nombre del
+              fichero de la captura y una explicación propia debajo de cada imagen.</li>
+          </ul>
+
+          <h4>Organización de las actividades</h4>
+          <ol>
+            <li>
+              <strong>Preparación e instalación base.</strong>
+              <ul>
+                <li>Comprueba que Apache, PHP y MySQL funcionan.</li>
+                <li>Descarga Moodle con Git y cambia a la rama estable indicada.</li>
+                <li>Copia Moodle a <code>/var/www/html</code> y crea <code>/var/www/moodledata</code>.</li>
+                <li>Comprueba los permisos y explica para qué sirven las carpetas utilizadas.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Configuración de MySQL.</strong>
+              <ul>
+                <li>Localiza y modifica <code>mysqld.cnf</code>.</li>
+                <li>Crea la base de datos, el usuario y los permisos solicitados.</li>
+                <li>Comprueba el acceso a MySQL y reinicia los servicios necesarios.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Configuración de Moodle.</strong>
+              <ul>
+                <li>Copia <code>config-dist.php</code> como <code>config.php</code>.</li>
+                <li>Establece la dirección IP, la base de datos, el usuario, la contraseña y
+                  <code>/var/www/moodledata</code>.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Comprobación e instalación web.</strong>
+              <ul>
+                <li>Accede a Moodle con tu URL.</li>
+                <li>Recorre el asistente de instalación y soluciona los problemas de los controles.</li>
+                <li>No completes el registro final de la plataforma.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <h4>Capturas obligatorias, en este orden</h4>
+          <table>
+            <tbody>
+              <tr class="header">
+                <td><strong>Actividad</strong></td>
+                <td><strong>Captura que debes incluir</strong></td>
+              </tr>
+              <tr class="odd">
+                <td>Descarga de Moodle</td>
+                <td>Contenido de <code>/var/www/html/moodle</code> identificándote por IP o nombre.</td>
+              </tr>
+              <tr class="header">
+                <td>Configuración de MySQL</td>
+                <td>Archivo <code>mysqld.cnf</code> con las tres líneas añadidas y reinicio de MySQL.</td>
+              </tr>
+              <tr class="odd">
+                <td>Consultas SQL</td>
+                <td>Resultado de <code>SHOW DATABASES;</code> y
+                  <code>SELECT user, host FROM mysql.user;</code>, con el prompt identificado.</td>
+              </tr>
+              <tr class="header">
+                <td>Configuración de Moodle</td>
+                <td>Archivos o pantallas que demuestren los datos configurados y su URL.</td>
+              </tr>
+              <tr class="odd">
+                <td>Comprobación del servidor</td>
+                <td>Pantalla de acceso a Moodle con tu URL visible.</td>
+              </tr>
+              <tr class="header">
+                <td>Asistente de instalación</td>
+                <td>Controles con errores, controles corregidos y pantalla final anterior al registro.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>Preguntas que debes responder</h4>
+          <ol>
+            <li>¿Qué es un LMS o sistema de gestión de aprendizaje? Escribe una definición propia.</li>
+            <li>¿Cuáles son los LMS más utilizados? Indica al menos dos y explica brevemente por qué.</li>
+            <li>Explica los pasos realizados para descargar, copiar y preparar Moodle.</li>
+            <li>¿Para qué sirve Git en esta práctica? No repitas el enunciado; explica su utilidad.</li>
+            <li>Indica cuál era la versión más antigua y cuál la más reciente disponible en las ramas consultadas.</li>
+            <li>Explica qué se ha creado y configurado en MySQL, relacionándolo con las capturas.</li>
+            <li>Explica qué pasos has realizado en el asistente de Moodle y cómo has corregido los errores.</li>
+          </ol>
+
+          <h4>Lista final antes de entregar</h4>
+          <ul>
+            <li>[ ] Los apartados tienen números y títulos visibles.</li>
+            <li>[ ] He incluido todas las capturas obligatorias y cada una tiene pie explicativo.</li>
+            <li>[ ] Todas las capturas permiten verificar mi autoría.</li>
+            <li>[ ] Las respuestas están escritas con mis propias palabras y no son simples copias.</li>
+            <li>[ ] El documento es PDF, está completo, organizado y el texto está justificado.</li>
+            <li>[ ] He revisado nombres de archivos, rutas, IP y contraseña visible antes de entregar.</li>
+          </ul>
         </article>
 
         <article class="box-card">

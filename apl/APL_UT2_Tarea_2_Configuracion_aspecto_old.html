@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APL - UT2 Tarea 2 Configuracion Aspecto</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+    <div class="header-container">
+        <div class="header-bar">
+      <div class="site-title site-title-row"><img src="logo.png" alt="Logo IES Celia Viñas" class="site-logo"><span>APL
+          &ndash; UT2 Tarea 2 Configuracion Aspecto</span></div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Descargar PDF" aria-label="Descargar PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación por bloques temáticos" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Inicio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <main class="main-content">
+        <section>
+            <header>
+        <h1 class="title" id="ut2-tarea-2-configuracion-general-y-aspecto-de-wordpress"><span id="a5" class="anchor"></span>UT2.
+          TAREA 2: CONFIGURACIÓN GENERAL Y ASPECTO DE WORDPRESS</h1>
+      </header>
+        </section>
+
+                <section>
+            <details class="accordion" id="page-section-1">
+                <summary class="summary-title">Ficha Técnica</summary>
+                <div class="box-card">
+                    <h3 id="ficha-tecnica-de-la-actividad">FICHA TÉCNICA DE LA
+        ACTIVIDAD</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <tbody>
+                                <tr class="header">
+                                    <td><strong>Unidad de Trabajo</strong></td>
+                                    <td>UT2: Implantación y explotación de gestores de contenidos (WordPress)</td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Nombre de la Tarea</strong></td>
+                                    <td>UT2. Tarea 2: Configuración general y aspecto de WordPress</td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Resultado de Aprendizaje Asociado</strong></td>
+                                    <td><strong>RA1:</strong> Instala gestores de contenidos, identificando sus aplicaciones y configurándolos según requerimientos.</td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Criterios de Evaluación</strong></td>
+                                    <td><p><strong>CE1.d:</strong> Se ha personalizado la interfaz del gestor de contenidos.</p>
+                                    <p><strong>CE1.e:</strong> Se han realizado pruebas de funcionamiento.</p>
+                                    <p><strong>CE1.g:</strong> Se han instalado y configurado los módulos y menús necesarios.</p>
+                                    <p><strong>CE1.j:</strong> Se han realizado copias de seguridad de los contenidos del gestor.</p></td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Tiempo Estimado</strong></td>
+                                    <td>4 horas (1 sesión semanal en aula-taller)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h4 id="metodo-de-entrega-y-formato">MÉTODO DE ENTREGA Y FORMATO</h4>
+                    <ul>
+        <li>
+            <p><strong>[X] Documento:</strong> Documento final en formato
+              <strong>[PDF]</strong> (UT2_Tarea2_NombreAlumno.pdf) que detalle todo el
+              proceso a través de explicaciones de los pasos realizados y las capturas
+              de pantalla solicitadas. El formato debe ser limpio y profesional, con
+              <strong>texto justificado</strong>, enunciados destacados en
+              <strong>negrita</strong> y comentarios obligatorios justo debajo de cada
+              captura. Es obligatorio incluir al final los <strong>enlaces de la
+                documentación oficial</strong> utilizados.
+            </p>
+        </li>
+        <li>
+            <p><strong>[ ] Archivos de Código:</strong> No se requiere la entrega de
+              archivos fuente para esta tarea.</p>
+        </li>
+        <li>
+            <p><strong>[X] Enlace/Texto:</strong> La instancia del servidor en
+              OpenStack debe permanecer en ejecución y accesible para que el profesor
+              pueda realizar la auditoría en vivo comparando el resultado con el sitio
+              de referencia.</p>
+        </li>
+      </ul>
+                </div>
+            </details>
+        </section>
+
+        <section>
+            <details class="accordion" id="page-section-2">
+                <summary class="summary-title">Actividades <a class="headerlink" href="#page-section-2" title="Enlace permanente">¶</a></summary>
+                <article class="box-card">
+                    <h1 id="a1-descripcion-general-objetivos">1. DESCRIPCIÓN GENERAL.
+        OBJETIVOS</h1>
+                    <p>El propósito de esta práctica es que el alumno aprenda a parametrizar
+        el núcleo interno de una aplicación web CMS en un entorno de producción
+        y a dominar el diseño estructural y estético mediante dos metodologías
+        de WordPress: la personalización clásica basada en temas adaptativos
+        (<em>Tema GO</em>) y la maquetación avanzada moderna mediante el Editor
+        del Sitio y bloques nativos (<em>Tema Twenty Twenty-Four</em>).</p>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a2-consideraciones-previas">2. CONSIDERACIONES PREVIAS</h1>
+                    <p>Antes de iniciar las modificaciones en el panel de control, el alumno
+        debe validar los siguientes requisitos técnicos en su
+        infraestructura:</p>
+                    <ol type="1">
+        <li>
+            <p><strong>Instancia y WordPress Activos:</strong> Disponer del servidor
+              en OpenStack operativo con la instalación de la tarea anterior accesible
+              en la ruta http://&lt;ip-flotante&gt;/iescelia.</p>
+        </li>
+        <li>
+            <p><strong>Acceso de Administración:</strong> Contar con las
+              credenciales activas del usuario administrador para iniciar sesión en la
+              URL de gestión /wp-admin.</p>
+        </li>
+        <li>
+            <p><strong>Conectividad a Internet:</strong> Asegurar que la máquina
+              virtual tiene salida a Internet para poder realizar la descarga,
+              búsqueda e instalación de temas directamente desde el repositorio
+              oficial de WordPress.</p>
+        </li>
+      </ol>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a3-actividades-a-realizar">3. ACTIVIDADES A REALIZAR</h1>
+                    <h4 id="paso-1-configuracion-general-del-nucleo-dashboard">Paso 1:
+        Configuración General del Núcleo (Dashboard)</h4>
+                    <ol type="1">
+        <li>
+            <p>Accede al panel de control (<em>dashboard</em>) de tu WordPress e
+              inicia sesión como administrador.</p>
+        </li>
+        <li>
+            <p>Modifica y parametriza de forma precisa las siguientes secciones de
+              los ajustes internos:</p>
+          <ul>
+            <li>
+                <p><strong>Idioma:</strong> Configura el sitio completamente en
+                  Español.</p>
+            </li>
+            <li>
+                <p><strong>Identidad Base:</strong> Modifica el título y la descripción
+                  corta del sitio en función del contenido que tenga (debes pensar un tema
+                  específico sobre el que versará el sitio web corporativo).</p>
+            </li>
+            <li>
+                <p><strong>Parámetros de Tiempo:</strong> Cambia la zona horaria a la
+                  local en caso de ser necesario.</p>
+            </li>
+            <li>
+                <p><strong>Seguridad y Control de Acceso:</strong> Modifica los ajustes
+                  de discusión para establecer que los comentarios sólo los puedan
+                  realizar los usuarios registrados en la plataforma.</p>
+            </li>
+            <li>
+                <p><strong>Enlaces Permanentes (Permalinks):</strong> Cambia la forma en
+                  que se visualizan los enlaces permanentes de tus entradas para que
+                  utilicen estructuras semánticas y legibles.</p>
+            </li>
+          </ul>
+        </li>
+        <li>
+            <p><em>Capturas requeridas:</em> Realiza las capturas de pantalla
+              oportunas de los formularios de ajustes modificados para incluirlas en
+              el documento final.</p>
+        </li>
+      </ol>
+                    <p><img src="media_APL_UT2_Tarea_2_Configuracion_aspecto/image4.png" alt="imagen" class="image-width-600"></p>
+                    <h4 id="paso-2-gestion-de-temas-clasicos-tema-go">Paso 2: Gestión de
+        Temas Clásicos (Tema GO)</h4>
+                    <ol type="1">
+        <li>
+            <p>En esta sección se elegirá un tema acorde con la temática
+              seleccionada para tu web. Recuerda que dispones de dos opciones:
+              buscarlo directamente desde el panel de control o buscar el tema por
+              Internet y subir el archivo .zip descargado. (En la dirección oficial
+              https://es.wordpress.org/themes/ puedes acceder a más de 13.000 temas
+              gratuitos).</p>
+        </li>
+        <li>
+            <p>Localiza el tema denominado <strong>GO</strong>, instálalo en tu
+              WordPress y actívalo.</p>
+        </li>
+        <li>
+            <p>Dirígete a la ruta <strong>Apariencia &gt; Personalizar</strong> e
+              implementa las siguientes modificaciones de diseño:</p>
+          <ul>
+            <li>
+                <p>Añade un logotipo corporativo en la sección <em>Identidad del
+                    sitio</em> (modificando y adaptando su tamaño adecuadamente).</p>
+            </li>
+            <li>
+                <p>Cambia la distribución de la cabecera utilizando el panel de opciones
+                  visuales según tu elección.</p>
+            </li>
+          </ul>
+        </li>
+      </ol>
+                    <p><img src="media_APL_UT2_Tarea_2_Configuracion_aspecto/image5.png" alt="imagen" class="image-width-300"></p>
+                    <ul>
+        <li>
+            <p>Modifica el color de fondo de la cabecera y del pie del sitio
+              web.</p>
+        </li>
+      </ul>
+                    <ol start="4" type="1">
+        <li>
+            <p><em>Capturas requeridas:</em> Sigue estrictamente el flujo de trabajo
+              de la guía: aporta una captura
+              <strong>después</strong> de aplicar las personalizaciones del tema
+              GO.
+            </p>
+        </li>
+      </ol>
+                    <p><img src="media_APL_UT2_Tarea_2_Configuracion_aspecto/image2.png" alt="imagen" class="image-width-600"></p>
+                    <p>Realizaremos las capturas de pantalla oportunas</p>
+                    <h4 id="paso-3-maquetacion-avanzada-y-fse-tema-twenty-twenty-four">Paso
+        3: Maquetación Avanzada y FSE (Tema Twenty Twenty-Four)</h4>
+                    <ol type="1">
+        <li>
+            <p>Regresa a la sección de temas y vuelve a establecer como tema activo
+              el predeterminado <strong>Twenty Twenty-Four</strong>.</p>
+        </li>
+        <li>
+            <p>Dirígete a la ruta <strong>Apariencia &gt; Editor</strong> para
+              acceder a las opciones modernas de edición del sitio completa (<em>Full
+                Site Editing</em>).</p>
+        </li>
+        <li>
+            <p>Se utilizará este entorno para modificar la Navegación (crear un menú),
+              modificar estilos generales (tipos de letra, paletas de colores),
+              cambiar el formato de las páginas y utilizar plantillas o patrones de
+              diseño. Esto se hará más adelante</p>
+        </li>
+        <li>
+            <p>Pulsa en la parte derecha de la interfaz donde se muestra el sitio
+              interactivo para editar los elementos en tiempo real.</p>
+        </li>
+        <li>
+            <p>Abre el <strong>Resumen del documento</strong> (icono de las tres
+              rayas horizontales en la parte superior izquierda de la barra de
+              herramientas) para desplegar el árbol de jerarquía del sitio. Identifica
+              todos los elementos y bloques presentes en la <em>Cabecera</em>, el
+              <em>Grupo</em> y el <em>Pie de página</em>.
+            </p>
+        </li>
+        <li>
+            <p>Limpia la estructura eliminando la mayoría de los elementos por
+              defecto hasta dejar exclusivamente la organización estructural
+              simplificada.</p>
+        </li>
+      </ol>
+                    <p><img src="media_APL_UT2_Tarea_2_Configuracion_aspecto/captura.png" alt="imagen" class="image-width-500"></p>
+      <ol start="7" type="1">
+        <li>
+            <p>Modifica el cuerpo central añadiendo un nuevo bloque de tipo
+              <strong>Grupo</strong> que contenga exactamente la siguiente estructura
+              jerárquica de elementos:
+            </p>
+          <ul>
+            <li>
+                <p>Una sección <strong>Fila</strong> . Tendrá que estar colocada justo debajo del Encabezado</p>
+            </li>
+            <li>
+                <p>Se añadirá una <strong>imagen del instituto</strong> y un
+                  <strong>texto descriptivo</strong> .
+                </p>
+                 <p><img src="media_APL_UT2_Tarea_2_Configuracion_aspecto/captura3.png" alt="imagen" class="image-width-500"></p>
+            </li>
+            <li>
+                <p>He modificado el relleno asociado a la fila incluida para que se estableca un margen derecho e izquierdo
+                </p>
+                <p><img src="media_APL_UT2_Tarea_2_Configuracion_aspecto/captura4.png" alt="imagen" class="image-width-500"></p>
+            </li>
+            <li>
+                <p>
+                  El resultado debe ser similar al siguiente:
+                </p>
+                 <p><img src="media_APL_UT2_Tarea_2_Configuracion_aspecto/captura6.png" alt="imagen" class="image-width-500"></p>
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <ol>
+        <li>
+            <p>Guarda todos los cambios en el editor.</p>
+        </li>
+        <li>
+            <p><em>Capturas requeridas:</em> Realiza una captura de pantalla final
+              de tu sitio web desde la vista pública del navegador para verificar el
+              maquetado. Como referencia, puedes visitar el sitio modelo del profesor
+              para comprobar que la disposición de los bloques, la imagen del
+              instituto y el cuerpo coinciden estructuralmente,
+              aunque los colores sean libres.</p>
+        </li>
+      </ol>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a4-calificacion">4. CALIFICACIÓN
+      </h1>
+                    <p><strong>IMPORTANTE:</strong> El retraso en el plazo de entrega a
+        través de la plataforma, la entrega del documento en formatos editables
+        no permitidos (como .docx) o la omisión de los enlaces de las fuentes
+        documentales utilizadas penalizará gravemente la nota o invalidará la
+        práctica.</p>
+                    <p>La actividad se evaluará ponderando las competencias técnicas
+        alcanzadas, la documentación formal del proceso de administración y el
+        acabado visual de la maquetación.</p>
+                    <h4 id="criterios-de-calificacion">CRITERIOS DE CALIFICACIÓN</h4>
+                    <div class="table-wrapper">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr class="header">
+                <th scope="col"><strong>Indicador / Criterio</strong></th>
+                <th scope="col"><strong>Nivel Excelente (100% - 90%)</strong></th>
+                <th scope="col"><strong>Nivel Adecuado (89% - 50%)</strong></th>
+                <th scope="col"><strong>Nivel Insuficiente (49% - 0%)</strong></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="odd">
+                <td><strong>Ajustes y Parametrización</strong> <em>(3.0
+                    Puntos)</em></td>
+                <td>Modifica de manera impecable todos los ajustes del núcleo: el idioma
+                  es correcto, la descripción es coherente, restringe los comentarios por
+                  seguridad de la base de datos y los permalinks son semánticos.</td>
+                <td>Se han configurado los parámetros generales pero se ha omitido la
+                  restricción de comentarios a usuarios registrados o los enlaces
+                  permanentes siguen usando la estructura simple por defecto.</td>
+                <td>Los ajustes del núcleo están sin configurar o las modificaciones
+                  bloquean el acceso al panel, no demostrando comprensión de las opciones
+                  de administración web.</td>
+              </tr>
+              <tr class="header">
+                <td><strong>Instalación y Personalización de Temas</strong> <em>(3.0
+                    Puntos)</em></td>
+                <td>Descarga, activa y personaliza con éxito el tema GO, alterando la
+                  cabecera, colores y logotipo. Realiza la comparativa visual del antes y
+                  el después de forma nítida.</td>
+                <td>Instala el tema GO pero la personalización estética es incompleta
+                  (no cambia colores de pie/cabecera o el logotipo desconfigura la
+                  proporción visual de la interfaz).</td>
+                <td>No instala el tema requerido, o la subida del paquete zip genera
+                  errores de servidor que el alumno no es capaz de diagnosticar ni
+                  documentar.</td>
+              </tr>
+              <tr class="odd">
+                <td><strong>Edición del Sitio y Bloques (FSE)</strong> <em>(4.0
+                    Puntos)</em></td>
+                <td>Domina el uso del Editor de Bloques nativo en Twenty Twenty-Four.
+                  Limpia el árbol de componentes y estructura el layout corporativo
+                  (Cabecera, Imagen+Texto, Bucle de Entradas y Pie).</td>
+                <td>Aplica cambios en el editor del sitio pero la estructura de bloques
+                  no respeta el orden solicitado, carece del bucle central de entradas o
+                  los bloques están desalineados.</td>
+                <td>No utiliza el Editor del Sitio, rompe la jerarquía de las plantillas
+                  predeterminadas del tema o el sitio web muestra pantallas en blanco o
+                  errores de renderizado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+                    <p><strong>IMPORTANTE</strong>:</p>
+                    <ol type="1">
+        <li>
+            <p><strong>El impacto de los Permalinks en el archivo
+                .htaccess:</strong> Al cambiar los enlaces permanentes (Paso 1) a
+              "Nombre de la entrada" (/%postname%/), WordPress intenta escribir de
+              forma automática en el archivo oculto .htaccess de la carpeta
+              /var/www/html/iescelia. Si los alumnos no heredaron correctamente los
+              permisos de propiedad de la tarea anterior (www-data:www-data),
+              WordPress mostrará un aviso en la parte inferior indicando que el
+              archivo no es editable. Recordarles revisar los permisos con ls -la
+              solucionará este problema de infraestructura de forma proactiva.</p>
+        </li>
+        <li>
+            <p><strong>Caché del navegador al cambiar de Tema:</strong> Al realizar
+              la transición estética entre el tema GO personalizado y el regreso a
+              Twenty Twenty-Four, algunos navegadores retienen en caché las hojas de
+              estilo CSS antiguas, haciendo que los bloques parezcan desconfigurados
+              en la pantalla del alumno. Recomiéndales refrescar el navegador de forma
+              limpia utilizando la combinación de teclas <strong>Ctrl + F5</strong> (o
+              Cmd + Shift + R en Mac) para forzar la lectura del nuevo árbol de
+              bloques del servidor Apache.</p>
+        </li>
+      </ol>
+                </article>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-text">Curso 2026/2027</p>
+        </div>
+    </footer>
+</body>
+</html>
