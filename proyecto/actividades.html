@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Línea temporal vertical interactiva de actividades ASIR y CE Python para desarrollar una aplicación de reconocimiento local de códigos de neumáticos.">
+  <title>Actividades ASIR y Python - Reconocimiento de neumáticos con IA local</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+  <style>
+    /* Estilos propios para la línea vertical interactiva con desplegables al pasar el ratón */
+    .v-timeline-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #eef4ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+    }
+
+    .v-timeline {
+      position: relative;
+      max-width: 920px;
+      margin: 2rem auto 2.5rem;
+      padding: 0.5rem 0 0.5rem 2.75rem;
+    }
+
+    /* Línea vertical continua */
+    .v-timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 1.35rem;
+      width: 4px;
+      background: linear-gradient(180deg, #1d4ed8 0%, #3b82f6 50%, #0f766e 100%);
+      border-radius: 999px;
+    }
+
+    .v-step {
+      position: relative;
+      margin-bottom: 1.4rem;
+    }
+
+    .v-step:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Punto/nodo sobre la línea vertical */
+    .v-point {
+      position: absolute;
+      left: -2.55rem;
+      top: 0.95rem;
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #1d4ed8;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .v-step:hover .v-point,
+    .v-step:focus-within .v-point,
+    .v-step.is-open .v-point {
+      background: #1d4ed8;
+      color: #ffffff;
+      transform: scale(1.12);
+      box-shadow: 0 0 0 6px rgba(29, 78, 216, 0.16);
+    }
+
+    /* Cabecera siempre visible junto al punto */
+    .v-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .v-step:hover .v-card,
+    .v-step:focus-within .v-card,
+    .v-step.is-open .v-card {
+      border-color: #2563eb;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.10);
+    }
+
+    .v-trigger {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .v-title-group h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #0f172a;
+    }
+
+    .v-module-badge {
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .v-module-badge.python {
+      color: #0f766e;
+      background: #f0fdfa;
+      border-color: #ccfbf1;
+    }
+
+    .v-extra-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .v-chevron {
+      font-size: 0.85rem;
+      color: #64748b;
+      transition: transform 0.25s ease;
+      user-select: none;
+    }
+
+    .v-step:hover .v-chevron,
+    .v-step:focus-within .v-chevron,
+    .v-step.is-open .v-chevron {
+      transform: rotate(180deg);
+      color: #1d4ed8;
+    }
+
+    /* Desplegable con las indicaciones al pasar el ratón o enfocar */
+    .v-dropdown {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, opacity 0.25s ease, margin-top 0.25s ease, padding-top 0.25s ease;
+      border-top: 1px solid transparent;
+    }
+
+    .v-step:hover .v-dropdown,
+    .v-step:focus-within .v-dropdown,
+    .v-step.is-open .v-dropdown {
+      max-height: 520px;
+      opacity: 1;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top-color: #e2e8f0;
+    }
+
+    .v-dropdown p {
+      margin: 0 0 0.6rem;
+      color: #334155;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .v-dropdown ul {
+      margin: 0 0 0.9rem 1.2rem;
+      padding: 0;
+      color: #334155;
+      font-size: 0.93rem;
+      line-height: 1.48;
+    }
+
+    .v-dropdown li {
+      margin-bottom: 0.3rem;
+    }
+
+    .v-ra {
+      font-size: 0.85rem;
+      color: #475569;
+      background: #f8fafc;
+      border-left: 3px solid #3b82f6;
+      padding: 0.45rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 0.9rem;
+    }
+
+    .v-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #1d4ed8;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .v-link-btn:hover,
+    .v-link-btn:focus {
+      background: #1e40af;
+      transform: translateX(2px);
+    }
+
+    /* Para impresión / PDF: mostrar todos los desplegables abiertos */
+    @media print {
+      .v-dropdown {
+        max-height: none !important;
+        opacity: 1 !important;
+        margin-top: 0.75rem !important;
+        padding-top: 0.75rem !important;
+        border-top-color: #cbd5e1 !important;
+      }
+      .v-chevron {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .v-timeline {
+        padding-left: 2.2rem;
+      }
+      .v-timeline::before {
+        left: 1rem;
+      }
+      .v-point {
+        left: -2.15rem;
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="../logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>ACTIVIDADES ASIR Y PYTHON &ndash; IA LOCAL</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <button type="button" class="btn-icon-header" onclick="toggleTimelineAll(true)" title="Expandir todas las fases" aria-label="Expandir todas las fases">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleTimelineAll(false)" title="Contraer todas las fases" aria-label="Contraer todas las fases">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Guardar como PDF" aria-label="Guardar como PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación de actividades" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Inicio</a></li>
+          <li><a href="index.html" class="nav-link">Proyecto</a></li>
+          <li><a href="#desarrollo" class="nav-link">Fases de desarrollo</a></li>
+          <li><a href="#modulos" class="nav-link">Relación con módulos</a></li>
+          <li><a href="#otras-ensenanzas" class="nav-link">Otros ciclos</a></li>
+          <li><a href="actividad-neumaticos.html" class="nav-link">Ficha completa de actividades</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="project-hero activity-intro">
+      <p class="project-eyebrow">Caso práctico colaborativo · ASIR y CE en Python</p>
+      <h1>Aplicación para reconocer códigos de neumáticos con IA local</h1>
+      <p class="project-lead">Una fábrica de neumáticos necesita una aplicación web sencilla para sacar fotos a las ruedas desde el móvil o la tablet, enviarlas a una IA local (sin subir nada a internet), leer el código grabado en el neumático y guardar los resultados en una base de datos segura.</p>
+      <span class="v-timeline-hint">Coloca el ratón encima de cada punto de la línea vertical (o pulsa sobre él) para desplegar las indicaciones</span>
+    </section>
+
+    <section id="desarrollo" aria-labelledby="titulo-fases">
+      <h2 id="titulo-fases">Línea vertical de fases del proyecto</h2>
+      <p>La secuencia va desde los requisitos y el diseño de datos hasta la infraestructura y el backend Python; después se completa la interfaz, se protege el despliegue y se realizan las pruebas finales. En las actividades prácticas se usará el <strong>servidor de IA local del centro (Open WebUI)</strong> como apoyo, comprobando siempre sus resultados.</p>
+
+      <div class="v-timeline" role="list">
+
+        <!-- FASE 01 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Fase 01: Análisis y requisitos">01</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Análisis y requisitos del sistema</h3>
+                <span class="v-module-badge">Proyecto intermodular · 2.º ASIR</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Definir qué necesita la fábrica, quién usará la aplicación y qué pasos sigue una foto desde que se hace hasta que se guarda el código.</p>
+              <ul>
+                <li>Describir el recorrido de la imagen: captura, lectura por la IA local, revisión humana y guardado.</li>
+                <li>Listar requisitos básicos y riesgos de privacidad (datos siempre en local).</li>
+                <li>Dibujar el esquema sencillo de conexión entre web, Python, Ollama y base de datos.</li>
+              </ul>
+              <div class="v-ra"><strong>Enfoque:</strong> Planificación, documentación técnica y análisis de riesgos.</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#analisis">Ir a la actividad 01 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 02 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Fase 02: Datos y diseño de base de datos">02</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Datos, fotografías y diseño de la base de datos</h3>
+                <span class="v-module-badge">GBD · 1.º ASIR</span>
+                <span class="v-extra-badge">+ Ampliación</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Preparar el conjunto de imágenes de prueba y corregir las tablas SQL donde se guardarán trabajadores y revisiones de neumáticos.</p>
+              <ul>
+                <li>Encontrar y corregir 4 errores ocultos en <code>tablas.sql</code> (claves, tipos de datos y valor por defecto).</li>
+                <li>Usar Open WebUI para generar 10 sentencias <code>INSERT</code> de ejemplo y 2 consultas <code>SELECT</code>, revisando posibles fallos.</li>
+                <li><strong>Ampliación:</strong> Añadir la tabla <code>tipos_rueda</code> y hacer una consulta con <code>JOIN</code>.</li>
+              </ul>
+              <div class="v-ra"><strong>RA / CE:</strong> RA3 (Crear tablas en SQL) y RA4 (Realizar consultas sencillas).</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#datos">Ir a la actividad 02 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 03 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Fase 03: Apache e IA local con Docker">03</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Servidor web Apache e IA local con Docker</h3>
+                <span class="v-module-badge">IAW · 2.º ASIR</span>
+                <span class="v-extra-badge">+ Ampliación</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Poner en marcha el servidor web Apache (<code>httpd</code>) y el motor de IA local (Ollama) usando contenedores Docker.</p>
+              <ul>
+                <li>Revisar las 3 líneas con fallo señaladas en <code>docker-compose.yml</code>, descubrir qué falla y corregirlo.</li>
+                <li>Consultar a la IA local sobre el puerto interno de Apache, carpetas y explicación del archivo.</li>
+                <li><strong>Ampliación:</strong> Cambiar el puerto al <code>8888</code> y crear una página 404 personalizada con <code>.htaccess</code>.</li>
+              </ul>
+              <div class="v-ra"><strong>RA / CE:</strong> RA1 y RA2 (Instalar y poner en marcha aplicaciones web con contenedores).</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#modelo">Ir a la actividad 03 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 04 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Fase 04: Programa Python y guardado en JSON">04</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Programa en Python para leer la rueda y guardar en JSON</h3>
+                <span class="v-module-badge python">Programación en Python · CE DAP</span>
+                <span class="v-extra-badge">+ Ampliación</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Enviar la fotografía del neumático al servidor local de Ollama desde Python y almacenar cada lectura en un archivo <code>resultados.json</code>.</p>
+              <ul>
+                <li>Corregir 3 fallos en <code>leer_rueda.py</code> (modo binario, mejora del prompt y URL de Ollama).</li>
+                <li>Pedir a la IA local cómo acumular varias lecturas en una lista JSON sin sobrescribir las anteriores.</li>
+                <li><strong>Ampliación:</strong> Recorrer automáticamente una carpeta con varias fotos y guardar fecha y hora.</li>
+              </ul>
+              <div class="v-ra"><strong>RA / CE:</strong> RA2 y RA3 (Programas en Python, conexión a servicios locales y ficheros JSON).</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#backend">Ir a la actividad 04 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 05 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Actividad 05: Organización y validación en Python">05</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Organizar el programa Python y validar entradas</h3>
+                <span class="v-module-badge python">Programación en Python · CE DAP</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Mejorar el script de lectura dividiéndolo en funciones y comprobando los archivos y las respuestas antes de guardar resultados.</p>
+              <ul>
+                <li>Separar validación, consulta a Ollama y guardado en funciones, y aceptar la imagen como argumento.</li>
+                <li>Gestionar archivos inexistentes, extensiones no admitidas y errores de conexión con mensajes claros.</li>
+                <li>Probar los casos válidos y los fallos sin guardar lecturas incompletas.</li>
+              </ul>
+              <div class="v-ra"><strong>Enfoque:</strong> Funciones, módulos, argumentos y gestión de errores en Python.</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#python-estructura">Ir a la actividad 05 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 06 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Actividad 06: Persistencia con SQLite desde Python">06</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Guardar y consultar lecturas con SQLite</h3>
+                <span class="v-module-badge python">Programación en Python · CE DAP</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Añadir persistencia local a la aplicación con el módulo <code>sqlite3</code> incluido en Python.</p>
+              <ul>
+                <li>Crear una tabla de lecturas y guardar resultados con consultas parametrizadas.</li>
+                <li>Consultar las lecturas pendientes de revisión y buscar por código.</li>
+                <li>Verificar que los datos siguen disponibles al cerrar y volver a abrir la conexión.</li>
+              </ul>
+              <div class="v-ra"><strong>Enfoque:</strong> Persistencia, consultas parametrizadas y transacciones con SQLite.</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#python-sqlite">Ir a la actividad 06 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 07 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Actividad 07: Pruebas automatizadas en Python">07</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Crear pruebas automatizadas para el programa</h3>
+                <span class="v-module-badge python">Programación en Python · CE DAP</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Verificar las funciones del programa sin depender de imágenes reales ni de que el servidor Ollama esté disponible.</p>
+              <ul>
+                <li>Crear pruebas con <code>unittest</code> para entradas válidas, inválidas y errores de conexión.</li>
+                <li>Usar archivos temporales y simular la petición HTTP con <code>unittest.mock</code>.</li>
+                <li>Ejecutar las pruebas con <code>python -m unittest -v</code> y corregir los fallos.</li>
+              </ul>
+              <div class="v-ra"><strong>Enfoque:</strong> Pruebas unitarias, dobles de prueba y aislamiento de dependencias.</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#python-tests">Ir a la actividad 07 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 08 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Fase 08: Página web y cámara móvil">08</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Página web para hacer fotos a las ruedas</h3>
+                <span class="v-module-badge">LMSGI · 1.º ASIR</span>
+                <span class="v-extra-badge">+ Ampliación</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Crear y arreglar el formulario HTML5 para que los trabajadores escriban su nombre y saquen la foto directamente con la cámara del móvil o la tablet.</p>
+              <ul>
+                <li>Corregir 4 fallos marcados en <code>index.html</code> (UTF-8, CSS, método POST/enctype y cámara trasera con <code>capture="environment"</code>).</li>
+                <li>Pedir al servidor de IA local (Open WebUI) una hoja de estilos <code>estilos.css</code> adaptada a móvil.</li>
+                <li><strong>Ampliación:</strong> Mostrar una vista previa de la foto en pantalla antes de enviarla.</li>
+              </ul>
+              <div class="v-ra"><strong>RA / CE:</strong> RA1 y RA2 (Crear páginas web básicas con HTML5 y darles estilo con CSS).</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#frontend">Ir a la actividad 08 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 09 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Fase 09: Usuario restringido y copias de seguridad">09</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Usuario restringido y copias de seguridad de la BD</h3>
+                <span class="v-module-badge">ASGBD · 2.º ASIR</span>
+                <span class="v-extra-badge">+ Ampliación</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Evitar que la aplicación use el usuario administrador y practicar la creación y restauración de copias de seguridad.</p>
+              <ul>
+                <li>Crear el usuario <code>app_ruedas</code> con permisos solo sobre la base de datos <code>fabrica_ruedas</code>.</li>
+                <li>Completar y probar los comandos de copia (<code>mysqldump</code>) y restauración (<code>mysql</code>) simulando un borrado.</li>
+                <li><strong>Ampliación:</strong> Crear un usuario de solo lectura (<code>SELECT</code>) y programar copia automática con <code>cron</code>.</li>
+              </ul>
+              <div class="v-ra"><strong>RA / CE:</strong> RA2 (Usuarios y permisos) y RA4 (Copias de seguridad y recuperación).</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#base-datos">Ir a la actividad 09 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 10 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Fase 10: Seguridad, contraseñas y puertos">10</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Proteger contraseñas y cerrar puertos expuestos</h3>
+                <span class="v-module-badge">SAD · 2.º ASIR</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Corregir fallos básicos de seguridad en los contenedores del proyecto para proteger los datos de la fábrica.</p>
+              <ul>
+                <li>Sacar la contraseña fija de <code>seguridad_bd.yml</code> usando una variable <code>${CLAVE_BD}</code> y un archivo <code>.env</code>.</li>
+                <li>Cerrar el puerto <code>5432</code> al exterior para que la base de datos solo sea accesible desde la red interna.</li>
+                <li>Pedir a la IA local 5 consejos sencillos de seguridad en Docker y justificar los 3 más útiles.</li>
+              </ul>
+              <div class="v-ra"><strong>RA / CE:</strong> RA2 y RA3 (Protección de servicios en red y configuración segura).</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#seguridad">Ir a la actividad 10 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FASE 11 -->
+        <article class="v-step" role="listitem">
+          <div class="v-point" tabindex="0" aria-label="Fase 11: Pruebas, documentación y evaluación">11</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Pruebas finales, documentación y evaluación</h3>
+                <span class="v-module-badge">Proyecto intermodular · 2.º ASIR</span>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Comprobar el funcionamiento completo del sistema, revisar los límites de la IA local y entregar la documentación final.</p>
+              <ul>
+                <li>Probar fotos nítidas y borrosas, marcando siempre como dudosas las lecturas sin verificar.</li>
+                <li>Entregar archivos corregidos, capturas con el usuario visible y reflexión sobre el uso de Open WebUI.</li>
+                <li>Consultar la rúbrica común de evaluación del proyecto.</li>
+              </ul>
+              <div class="v-ra"><strong>Enfoque:</strong> Validación, pensamiento crítico frente a la IA y documentación.</div>
+              <a class="v-link-btn" href="actividad-neumaticos.html#pruebas">Ir a la actividad 11 en ficha completa &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="modulos" aria-labelledby="titulo-modulos">
+      <h2 id="titulo-modulos">Distribución entre módulos (ASIR y CE en Python)</h2>
+      <p>Cada actividad está pensada para trabajarse de forma independiente dentro de un módulo concreto, con lenguaje sencillo y ejercicios opcionales de ampliación.</p>
+      <div class="activity-matrix">
+        <article>
+          <h3>1.º ASIR (LMSGI y GBD)</h3>
+          <p>Formulario web HTML5 con cámara móvil, diseño CSS con apoyo de IA local, corrección de tablas SQL y consultas básicas.</p>
+        </article>
+        <article>
+          <h3>2.º ASIR (IAW y ASGBD)</h3>
+          <p>Despliegue de Apache y Ollama en Docker, creación de usuarios con permisos mínimos y copias de seguridad/restauración.</p>
+        </article>
+        <article>
+          <h3>2.º ASIR (SAD y Proyecto)</h3>
+          <p>Protección de contraseñas con <code>.env</code>, cierre de puertos, análisis inicial, pruebas de calidad y documentación final.</p>
+        </article>
+        <article>
+          <h3>CE en Python (DAP)</h3>
+          <p>Script modular para enviar imágenes a Ollama, validar entradas y gestionar errores; pruebas automatizadas con <code>unittest</code> y persistencia de lecturas con SQLite.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="otras-ensenanzas" aria-labelledby="titulo-otras-ensenanzas">
+      <h2 id="titulo-otras-ensenanzas">Actividades para otros ciclos y Ciberseguridad</h2>
+      <p>Propuestas complementarias para integrar el proyecto en otros ciclos y en el curso de especialización. Se realizarán con los servicios locales autorizados del aula.</p>
+      <div class="activity-matrix">
+        <article>
+          <h3>SMR · Puesto y red local</h3>
+          <p>Configurar un equipo cliente, documentar IP, puerta de enlace y DNS, comprobar el acceso a la aplicación local y resolver una incidencia sencilla.</p>
+          <a class="v-link-btn" href="actividad-neumaticos.html#actividad-smr">Ver actividad para SMR &rarr;</a>
+        </article>
+        <article>
+          <h3>DAW · API REST</h3>
+          <p>Diseñar e implementar rutas para consultar lecturas, validar parámetros, responder con códigos HTTP adecuados y documentar el formato JSON.</p>
+          <a class="v-link-btn" href="actividad-neumaticos.html#actividad-daw">Ver actividad para DAW &rarr;</a>
+        </article>
+        <article>
+          <h3>DAM · Aplicación móvil</h3>
+          <p>Crear un cliente móvil para capturar una imagen, consultar la API y mostrar estados de carga, error y revisión humana pendiente.</p>
+          <a class="v-link-btn" href="actividad-neumaticos.html#actividad-dam">Ver actividad para DAM &rarr;</a>
+        </article>
+        <article>
+          <h3>Ciberseguridad · Revisión defensiva</h3>
+          <p>Identificar riesgos, revisar credenciales, permisos, puertos y copias, y verificar una mejora defensiva en el entorno local.</p>
+          <a class="v-link-btn" href="actividad-neumaticos.html#actividad-ciberseguridad">Ver actividad de Ciberseguridad &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p class="footer-text">Proyecto colaborativo · Actividades ASIR y CE Python · Curso 2026/2027</p>
+    </div>
+  </footer>
+
+  <script>
+    // Permite abrir o cerrar todos los puntos con los botones de la cabecera
+    function toggleTimelineAll(open) {
+      document.querySelectorAll('.v-step').forEach(function (step) {
+        if (open) {
+          step.classList.add('is-open');
+        } else {
+          step.classList.remove('is-open');
+        }
+      });
+    }
+
+    // Soporte táctil / clic en móviles y tablets para fijar el desplegable
+    document.querySelectorAll('.v-step .v-trigger, .v-step .v-point').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var step = el.closest('.v-step');
+        if (step) {
+          step.classList.toggle('is-open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

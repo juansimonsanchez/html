@@ -8,8 +8,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const navList = document.querySelector('.main-nav .nav-list');
     if (navList) {
+        const existingTargets = new Set(
+            Array.from(navList.querySelectorAll('a[href]'))
+                .map(link => {
+                    const href = link.getAttribute('href') || '';
+                    const hashIndex = href.indexOf('#');
+                    if (hashIndex === -1) return null;
+                    try {
+                        return decodeURIComponent(href.substring(hashIndex + 1));
+                    } catch (err) {
+                        return href.substring(hashIndex + 1);
+                    }
+                })
+                .filter(Boolean)
+        );
+
         document.querySelectorAll('main details').forEach((detail, index) => {
-            if (detail.parentElement.closest('details')) return;
+            if (detail.hasAttribute('data-no-nav') || detail.parentElement.closest('details')) return;
 
             const summary = detail.querySelector(':scope > summary');
             if (!summary) return;
@@ -24,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!detail.id) {
                 detail.id = `page-section-${index + 1}`;
             }
+            if (existingTargets.has(detail.id)) return;
 
             const item = document.createElement('li');
             const link = document.createElement('a');

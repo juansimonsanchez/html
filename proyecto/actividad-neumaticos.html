@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ficha completa de actividades para desarrollar una aplicación de reconocimiento de códigos de neumáticos con IA local en ASIR y CE Python.">
+  <title>Actividades - Reconocimiento de códigos de neumáticos</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+  <style>
+    /* Estilos de apoyo para los bloques de código, etiquetas de módulo y ampliaciones */
+    .activity-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .meta-pill {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .meta-pill.ra {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .code-block-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 1rem 0 0.35rem;
+    }
+
+    pre.code-sample {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0 0 1rem;
+      border: 1px solid #1e293b;
+    }
+
+    .ampliacion-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      margin-top: 1.15rem;
+    }
+
+    .ampliacion-box h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      color: #92400e;
+    }
+
+    .ia-tip-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      margin: 0.9rem 0;
+    }
+
+    .entrega-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="../logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>FICHA DE ACTIVIDADES &ndash; IA LOCAL</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <a href="actividades.html" class="header-text-link" title="Línea vertical" aria-label="Volver a la línea vertical">Línea vertical</a>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Descargar PDF" aria-label="Descargar PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación de la actividad" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="#analisis" class="nav-link">01 Análisis</a></li>
+          <li><a href="#datos" class="nav-link">02 BD</a></li>
+          <li><a href="#modelo" class="nav-link">03 Docker</a></li>
+          <li><a href="#backend" class="nav-link">04 Python</a></li>
+          <li><a href="#python-estructura" class="nav-link">05 Python</a></li>
+          <li><a href="#python-sqlite" class="nav-link">06 SQLite</a></li>
+          <li><a href="#python-tests" class="nav-link">07 Tests</a></li>
+          <li><a href="#frontend" class="nav-link">08 Web</a></li>
+          <li><a href="#base-datos" class="nav-link">09 ASGBD</a></li>
+          <li><a href="#seguridad" class="nav-link">10 Seguridad</a></li>
+          <li><a href="#pruebas" class="nav-link">11 Pruebas</a></li>
+          <li><a href="#evaluacion" class="nav-link">Evaluación</a></li>
+          <li><a href="#otras-ensenanzas" class="nav-link">Otros ciclos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section>
+      <h1 class="title" id="actividad-neumaticos">Proyecto integrador: reconocimiento local de códigos de neumáticos</h1>
+    </section>
+
+    <section>
+      <details class="accordion" id="ficha-tecnica" open>
+        <summary class="summary-title">Ficha técnica</summary>
+        <div class="box-card">
+          <h3>Ficha técnica del proyecto</h3>
+          <div class="table-wrapper">
+            <table>
+              <tbody>
+                <tr><td><strong>Unidad de Trabajo</strong></td><td>Proyecto colaborativo de IA local en ciclos de Informática</td></tr>
+                <tr><td><strong>Nombre del proyecto</strong></td><td>Reconocimiento local de códigos de neumáticos</td></tr>
+                <tr><td><strong>Módulos implicados</strong></td><td>LMSGI (1.º ASIR), GBD (1.º ASIR), IAW (2.º ASIR), ASGBD (2.º ASIR), SAD (2.º ASIR), Proyecto intermodular (2.º ASIR) y Programación en Python (CE DAP)</td></tr>
+                <tr><td><strong>Resultado esperado</strong></td><td>Página web con cámara móvil, servidor Apache + Ollama en Docker, programa Python con salida JSON, base de datos segura y documentación técnica</td></tr>
+                <tr><td><strong>Tiempo estimado</strong></td><td>26 horas, repartidas por módulos y sesiones de aula</td></tr>
+                <tr><td><strong>Formato de entrega</strong></td><td>Archivos corregidos, capturas con usuario visible y breve reflexión sobre el uso de la IA local</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Metodología de entrega</h4>
+          <ul>
+            <li><strong>[X] Código y configuración:</strong> archivos corregidos y probados por el alumnado.</li>
+            <li><strong>[X] Evidencias:</strong> capturas de pantalla funcionando donde se vea el nombre de usuario en el equipo.</li>
+            <li><strong>[X] Uso crítico de IA local:</strong> breve explicación de qué se preguntó al servidor Open WebUI y qué errores de la IA se corrigieron.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="introduccion" data-no-nav open>
+        <summary class="summary-title">Introducción y reglas de uso de la IA local <a class="headerlink" href="#introduccion" title="Enlace permanente">¶</a></summary>
+        <article class="box-card">
+          <h2>Descripción general y objetivos</h2>
+          <p>Una fábrica de neumáticos necesita automatizar la lectura de los códigos grabados en el flanco de cada rueda (por ejemplo, <code>205/55 R16</code>). El objetivo es construir una aplicación sencilla que permita hacer una foto desde un móvil o una tablet, enviarla a una <strong>IA local</strong> instalada en el centro (sin enviar imágenes a internet) y guardar los resultados para su consulta y revisión.</p>
+          <p>Cada actividad está dirigida a un solo módulo y redactada paso a paso para facilitar su realización, incluyendo ejercicios opcionales de ampliación para quienes terminen antes. El orden recomendado avanza desde el análisis y los datos hasta la infraestructura, el backend Python, la interfaz y las pruebas finales.</p>
+          <div class="ia-tip-box">
+            <strong>Regla de uso del servidor de IA local (Open WebUI):</strong> En las actividades prácticas debes usar el servidor de IA local del centro como ayuda para generar código, datos de prueba o consultas. <strong>Nunca copies y pegues sin comprobar:</strong> debes probarlo todo y anotar si la IA se equivocó en algo.
+          </div>
+        </article>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="actividades" data-no-nav open>
+        <summary class="summary-title">Actividades por fase y módulo <a class="headerlink" href="#actividades" title="Enlace permanente">¶</a></summary>
+
+        <!-- FASE 01: ANÁLISIS -->
+        <details class="accordion activity-accordion" id="analisis">
+          <summary class="summary-title">01. Análisis y requisitos</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: Proyecto intermodular (2.º ASIR)</span>
+            <span class="meta-pill ra">Planificación y documentación</span>
+          </div>
+          <p>Antes de programar o instalar nada, hay que tener claro qué necesita la fábrica, quién va a usar la aplicación y cómo se protegerán los datos para que ninguna imagen salga fuera de la red local.</p>
+          <ol>
+            <li>Describe paso a paso el recorrido de una fotografía: captura desde móvil/tablet, envío al servidor, lectura con la IA local, revisión por una persona y guardado en base de datos.</li>
+            <li>Escribe una lista sencilla de requisitos (qué debe hacer el sistema y qué límites tiene, por ejemplo tamaño máximo de foto o tiempo de respuesta).</li>
+            <li>Dibuja un esquema de bloques con los 4 elementos principales (Web, Python, Ollama y Base de datos) y anota 3 riesgos de privacidad o fallos posibles.</li>
+          </ol>
+          <p><strong>Entregable:</strong> documento breve con los requisitos, el esquema inicial y la lista de riesgos.</p>
+          </article>
+        </details>
+
+        <!-- FASE 02: GBD -->
+        <details class="accordion activity-accordion" id="datos">
+          <summary class="summary-title">02. Datos, fotografías y base de datos para guardar los códigos</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: GBD (1.º ASIR)</span>
+            <span class="meta-pill ra">RA3 (Tablas SQL) y RA4 (Consultas SELECT)</span>
+          </div>
+          <p>Necesitamos recopilar un pequeño conjunto de fotos de prueba (sin datos personales) y guardar en una base de datos quién ha revisado cada rueda, qué día fue y qué código ha leído la IA.</p>
+          <ol>
+            <li><strong>Encuentra y arregla los fallos de <code>tablas.sql</code>:</strong> El código de abajo tiene <strong>4 errores</strong> (relacionados con claves primarias, claves foráneas, tipos de datos y valores por defecto). Búscalos, corrígelos y ejecuta el archivo en MySQL o PostgreSQL.</li>
+            <li><strong>Usa la IA local para crear datos de prueba:</strong> Pega tu código corregido en Open WebUI y pídele: <em>&laquo;Genera 10 sentencias INSERT con datos de ejemplo inventados para estas dos tablas (trabajadores y revisiones)&raquo;</em>. Ejecútalas y comprueba que no den error.</li>
+            <li><strong>Usa la IA local para hacer consultas:</strong> Pídele que te escriba <strong>2 consultas SQL</strong>: una para ver todas las revisiones con estado <code>'ERROR'</code> y otra para contar cuántas ruedas ha revisado cada trabajador. Pruébalas y corrige cualquier fallo si la IA se ha equivocado en algún nombre de columna.</li>
+          </ol>
+
+          <p class="code-block-title">Código para arreglar (<code>tablas.sql</code>):</p>
+          <pre class="code-sample"><code>CREATE TABLE trabajadores (
+    id INT,
+    nombre VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE revisiones (
+    id INT PRIMARY KEY,
+    fecha VARCHAR(20),
+    codigo_rueda VARCHAR(30),
+    estado VARCHAR(20),
+    id_trabajador INT
+);</code></pre>
+
+          <div class="ampliacion-box">
+            <h3>Reto de ampliación (opcional): Añadir tipos de rueda y cruzar tablas</h3>
+            <p>La fábrica quiere saber también qué tipo de neumático se ha revisado (coche, furgoneta o camión).</p>
+            <ol>
+              <li>Crea una tercera tabla llamada <code>tipos_rueda</code> con <code>id</code> (clave primaria) y <code>descripcion</code> (texto obligatorio).</li>
+              <li>Añade una columna <code>id_tipo</code> en <code>revisiones</code> y conéctala con <code>tipos_rueda</code> usando una clave foránea (<code>FOREIGN KEY</code>).</li>
+              <li>Inserta 3 tipos de rueda y haz una consulta <code>SELECT</code> con <code>JOIN</code> que muestre el <strong>nombre del trabajador</strong>, el <strong>código de la rueda</strong> y el <strong>tipo de rueda</strong>.</li>
+            </ol>
+          </div>
+          </article>
+        </details>
+
+        <!-- FASE 03: IAW -->
+        <details class="accordion activity-accordion" id="modelo">
+          <summary class="summary-title">03. Servidor web Apache e IA local con Docker</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: IAW (2.º ASIR)</span>
+            <span class="meta-pill ra">RA1 y RA2 · Contenedores y servicios web</span>
+          </div>
+          <p>Para que nuestra página web (usando el servidor <strong>Apache</strong>) y el motor de IA local (<strong>Ollama</strong>) funcionen juntos sin instalar todo a mano, vamos a usar <strong>Docker</strong> con un archivo <code>docker-compose.yml</code>.</p>
+          <ol>
+            <li><strong>Arregla el archivo <code>docker-compose.yml</code>:</strong> Tiene <strong>3 fallos</strong>. En el código te indicamos en qué línea está cada fallo, pero tendrás que descubrir tú qué está mal y corregirlo.</li>
+            <li><strong>Usa la IA local:</strong> Si te atascas, pregunta en Open WebUI: <em>&laquo;¿Qué puerto interno usa la imagen oficial de Apache (httpd) en Docker y en qué carpeta se guardan los archivos HTML?&raquo;</em>. Pídele también que te explique con palabras sencillas qué hace cada línea del archivo.</li>
+            <li><strong>Arranca el sistema:</strong> Guarda tu <code>index.html</code> dentro de una carpeta llamada <code>html</code>, ejecuta <code>docker compose up -d</code> en la terminal y comprueba en <code>http://localhost:8080</code> que se ve tu página web.</li>
+          </ol>
+
+          <p class="code-block-title">Código para arreglar (<code>docker-compose.yml</code>):</p>
+          <pre class="code-sample"><code>services:
+  web_apache:
+    image: httpd:latest
+    ports:
+      # FALLO 1 aquí:
+      - "8080:9999"
+    volumes:
+      # FALLO 2 aquí:
+      - :/usr/local/apache2/htdocs/
+
+  ia_local:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    # FALLO 3 aquí:
+    restart: nunca</code></pre>
+
+          <div class="ampliacion-box">
+            <h3>Reto de ampliación (opcional): Cambiar el puerto y página de error propia</h3>
+            <ol>
+              <li>Cambia <code>docker-compose.yml</code> para que la web funcione en el puerto <code>8888</code> en lugar del <code>8080</code>, reinicia los contenedores y comprueba <code>http://localhost:8888</code>.</li>
+              <li>Crea dentro de la carpeta <code>html</code> un archivo <code>error.html</code> con el mensaje: <em>&laquo;Página no encontrada - Control de Ruedas&raquo;</em>.</li>
+              <li>Pregunta a la IA local cómo crear un archivo <code>.htaccess</code> sencillo en Apache para que el error 404 muestre <code>error.html</code> y pruébalo entrando en una dirección inventada.</li>
+            </ol>
+          </div>
+          </article>
+        </details>
+
+        <!-- FASE 04: PYTHON: INTEGRACIÓN CON OLLAMA -->
+        <details class="accordion activity-accordion" id="backend">
+          <summary class="summary-title">04. Programa en Python que lee la rueda y guarda el resultado en JSON</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: Programación en Python (CE DAP)</span>
+            <span class="meta-pill ra">RA2 y RA3 · API local y ficheros JSON</span>
+          </div>
+          <p>Este programa en Python coge una foto de una rueda (<code>rueda.jpg</code>), se la envía a nuestro servidor de IA local (Ollama) y guarda la respuesta en un archivo llamado <strong><code>resultados.json</code></strong>.</p>
+          <ol>
+            <li><strong>Arregla el archivo <code>leer_rueda.py</code>:</strong> Tiene <strong>3 fallos</strong> que impiden que funcione bien. Corrígelos.</li>
+            <li><strong>Mejora la instrucción (prompt):</strong> Cambia el texto <code>"¿Qué ves aquí?"</code> por una orden más clara para que la IA solo responda con el código de la rueda (ejemplo: <code>205/55 R16</code>).</li>
+            <li><strong>Usa la IA local:</strong> Pega tu código arreglado en Open WebUI y pídele: <em>&laquo;Modifica este código Python para que, en vez de sobrescribir el archivo resultados.json cada vez, vaya añadiendo cada rueda nueva a una lista dentro del mismo JSON&raquo;</em>. Ejecútalo dos veces y comprueba que se guardan ambos resultados.</li>
+          </ol>
+
+          <p class="code-block-title">Código para arreglar (<code>leer_rueda.py</code>):</p>
+          <pre class="code-sample"><code>import requests
+import base64
+import json
+
+# 1. Leer la imagen de la rueda
+# FALLO 1: Para leer una imagen hace falta abrirla en modo binario ("rb"), no en modo texto ("r")
+with open("rueda.jpg", "r") as archivo:
+    foto_texto = base64.b64encode(archivo.read()).decode("utf-8")
+
+# 2. Preparar los datos para enviar a la IA local
+datos = {
+    "model": "llama3.2-vision",
+    # FALLO 2: Mejora esta pregunta para que la IA solo devuelva el código del neumático
+    "prompt": "¿Qué ves aquí?",
+    "images": [foto_texto],
+    "stream": False
+}
+
+# 3. Enviar la petición al servidor local
+# FALLO 3: La dirección correcta de Ollama termina en /api/generate, no en /api/hola
+respuesta = requests.post("http://localhost:11434/api/hola", json=datos)
+codigo_leido = respuesta.json()["response"]
+
+# 4. Guardar el resultado en un archivo JSON
+registro = {
+    "imagen": "rueda.jpg",
+    "codigo": codigo_leido
+}
+
+with open("resultados.json", "w", encoding="utf-8") as fichero_json:
+    json.dump(registro, fichero_json, indent=4, ensure_ascii=False)
+
+print("Resultado guardado en resultados.json")</code></pre>
+
+          <div class="ampliacion-box">
+            <h3>Reto de ampliación (opcional): Leer varias fotos seguidas y guardar la fecha</h3>
+            <ol>
+              <li>Crea una carpeta llamada <code>fotos_ruedas</code> y guarda dentro 3 imágenes de neumáticos.</li>
+              <li>Modifica <code>leer_rueda.py</code> para que recorra todos los archivos <code>.jpg</code> de esa carpeta y los envíe uno por uno a Ollama.</li>
+              <li>Añade un campo <code>"fecha"</code> en cada elemento de <code>resultados.json</code> con el día y la hora actuales (puedes pedir un ejemplo de <code>os.listdir</code> y <code>datetime</code> a la IA local).</li>
+            </ol>
+          </div>
+          </article>
+        </details>
+
+        <!-- FASE 05: PYTHON: ESTRUCTURA Y VALIDACIÓN -->
+        <details class="accordion activity-accordion" id="python-estructura">
+          <summary class="summary-title">05. Organizar el programa Python y validar las entradas</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: Programación en Python (CE DAP)</span>
+            <span class="meta-pill ra">Funciones, módulos y gestión de errores</span>
+          </div>
+          <p>El script inicial funciona como una prueba, pero para mantenerlo y reutilizarlo conviene separar sus tareas y detectar los problemas antes de enviar una imagen al servidor.</p>
+          <ol>
+            <li>Divide <code>leer_rueda.py</code> en funciones para validar la imagen, consultar Ollama y guardar el resultado. Añade un bloque <code>if __name__ == "__main__":</code> para iniciar el programa.</li>
+            <li>Recibe la ruta de la imagen como argumento con <code>argparse</code> y comprueba que el archivo existe y tiene una extensión de imagen admitida.</li>
+            <li>Añade un tiempo límite a la petición HTTP y gestiona por separado los errores de archivo, conexión y respuesta. Muestra un mensaje útil y evita guardar lecturas incompletas.</li>
+            <li>Prueba el programa con una imagen válida, una ruta inexistente y el servidor apagado; anota el resultado de cada caso.</li>
+          </ol>
+          <p><strong>Entregable:</strong> script organizado en funciones, instrucciones de ejecución y evidencias de las tres pruebas.</p>
+          <div class="ampliacion-box">
+            <h3>Reto de ampliación (opcional): Configuración externa</h3>
+            <p>Mueve la dirección del servidor y el nombre del modelo a argumentos opcionales o variables de entorno. Comprueba que el programa informa claramente si falta una configuración necesaria.</p>
+          </div>
+          </article>
+        </details>
+
+        <!-- FASE 06: PYTHON: PERSISTENCIA -->
+        <details class="accordion activity-accordion" id="python-sqlite">
+          <summary class="summary-title">06. Guardar y consultar lecturas con SQLite desde Python</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: Programación en Python (CE DAP)</span>
+            <span class="meta-pill ra">sqlite3, consultas parametrizadas y transacciones</span>
+          </div>
+          <p>Además del archivo JSON, la aplicación puede guardar las lecturas en una base de datos local para consultarlas y revisarlas más adelante. Python incluye el módulo <code>sqlite3</code>, así que no hace falta instalar un servidor de base de datos.</p>
+          <ol>
+            <li>Crea una función que abra <code>ruedas.db</code> y cree una tabla <code>lecturas</code> con identificador, nombre de imagen, código detectado, fecha y estado de revisión.</li>
+            <li>Guarda cada resultado con una consulta parametrizada y confirma la transacción; no construyas la consulta concatenando texto recibido del usuario o de la IA.</li>
+            <li>Añade una opción para listar las lecturas pendientes de revisión y otra para buscar por código de neumático.</li>
+            <li>Comprueba el funcionamiento insertando varias lecturas de prueba, cerrando y volviendo a abrir la conexión, y verificando que los datos siguen disponibles.</li>
+          </ol>
+          <p><strong>Entregable:</strong> archivo Python y base de datos de prueba con varias lecturas consultables.</p>
+          <div class="ampliacion-box">
+            <h3>Reto de ampliación (opcional): Exportar una consulta</h3>
+            <p>Permite exportar a CSV las lecturas de una fecha indicada y comprueba el archivo con una hoja de cálculo o un editor de texto.</p>
+          </div>
+          </article>
+        </details>
+
+        <!-- FASE 07: PYTHON: PRUEBAS -->
+        <details class="accordion activity-accordion" id="python-tests">
+          <summary class="summary-title">07. Crear pruebas automatizadas para el programa</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: Programación en Python (CE DAP)</span>
+            <span class="meta-pill ra">Pruebas unitarias y aislamiento de dependencias</span>
+          </div>
+          <p>Las pruebas permiten comprobar los casos habituales y los errores sin tener que enviar una imagen real a Ollama en cada ejecución.</p>
+          <ol>
+            <li>Crea un archivo <code>test_leer_rueda.py</code> con pruebas usando <code>unittest</code> para la validación de rutas y la preparación del registro.</li>
+            <li>Usa <code>tempfile.TemporaryDirectory</code> para crear imágenes y archivos JSON temporales, sin modificar tus resultados reales.</li>
+            <li>Simula la respuesta HTTP con <code>unittest.mock</code> para probar una respuesta correcta y un fallo de conexión sin necesitar el servidor Ollama.</li>
+            <li>Ejecuta <code>python -m unittest -v</code>, corrige los fallos y conserva la salida de una ejecución correcta.</li>
+          </ol>
+          <p><strong>Entregable:</strong> pruebas que cubran al menos una entrada válida, una inválida y un error de conexión, junto con el resultado del comando.</p>
+          <div class="ampliacion-box">
+            <h3>Reto de ampliación (opcional): Evitar regresiones</h3>
+            <p>Añade una prueba que compruebe que un resultado anterior se conserva al guardar una nueva lectura y que el JSON final se puede volver a cargar.</p>
+          </div>
+          </article>
+        </details>
+
+        <!-- FASE 08: LMSGI -->
+        <details class="accordion activity-accordion" id="frontend">
+          <summary class="summary-title">08. Página web para hacer fotos a las ruedas</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: LMSGI (1.º ASIR)</span>
+            <span class="meta-pill ra">RA1 y RA2 · HTML5 y CSS3</span>
+          </div>
+          <p>La fábrica necesita una página web muy sencilla para que los trabajadores escriban su nombre y <strong>hagan una foto a la rueda directamente con la cámara del móvil o la tablet</strong>.</p>
+          <ol>
+            <li><strong>Arregla el archivo <code>index.html</code></strong> que tienes abajo. Tiene <strong>4 fallos</strong> marcados con comentarios (<code>&lt;!-- FALLO --&gt;</code>). Corrígelos.</li>
+            <li><strong>Usa la IA local:</strong> Entra en Open WebUI y pídele: <em>&laquo;Crea un archivo estilos.css sencillo para este formulario HTML, con letra grande, botones azules y que se vea bien en la pantalla de un móvil&raquo;</em>.</li>
+            <li><strong>Comprueba el resultado:</strong> Guarda <code>estilos.css</code>, enlázalo en tu HTML y ábrelo en el navegador (o desde el móvil) para comprobar que intenta abrir la cámara.</li>
+          </ol>
+
+          <p class="code-block-title">Código para arreglar (<code>index.html</code>):</p>
+          <pre class="code-sample"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;!-- FALLO 1: Falta la etiqueta meta para que se vean bien las tildes y la ñ (UTF-8) --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Control de Ruedas&lt;/title&gt;
+    &lt;!-- FALLO 2: Falta enlazar el archivo estilos.css --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Foto del neumático&lt;/h1&gt;
+
+    &lt;!-- FALLO 3: Para enviar archivos, el método debe ser POST y falta enctype="multipart/form-data" --&gt;
+    &lt;form action="/subir" method="GET"&gt;
+        &lt;label&gt;Nombre del trabajador:&lt;/label&gt;
+        &lt;input type="text" name="trabajador" required&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;Hacer foto a la rueda:&lt;/label&gt;
+        &lt;!-- FALLO 4: Añade accept="image/*" y capture="environment" para que abra la cámara trasera del móvil o tablet --&gt;
+        &lt;input type="file" name="foto" required&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;button type="submit"&gt;Enviar foto&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+          <div class="ampliacion-box">
+            <h3>Reto de ampliación (opcional): Vista previa de la foto antes de enviar</h3>
+            <p>Haz que el trabajador pueda ver en pantalla la foto que acaba de sacar antes de pulsar en &laquo;Enviar foto&raquo;, para comprobar que el código no ha salido borroso.</p>
+            <ol>
+              <li>Añade una etiqueta <code>&lt;img id="vistaPrevia" width="250"&gt;</code> vacía debajo del botón de seleccionar la foto.</li>
+              <li>Pide a la IA local en Open WebUI: <em>&laquo;Escribe un código muy corto de JavaScript para que, al elegir una foto en un input file, se muestre dentro de una etiqueta img con id vistaPrevia&raquo;</em>.</li>
+              <li>Pega ese código antes de cerrar <code>&lt;/body&gt;</code> y comprueba que al seleccionar una imagen aparece en pantalla.</li>
+            </ol>
+          </div>
+          </article>
+        </details>
+
+        <!-- FASE 09: ASGBD -->
+        <details class="accordion activity-accordion" id="base-datos">
+          <summary class="summary-title">09. Usuario restringido y copias de seguridad de la base de datos</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: ASGBD (2.º ASIR)</span>
+            <span class="meta-pill ra">RA2 (Usuarios y permisos) y RA4 (Copias y recuperación)</span>
+          </div>
+          <p>La aplicación de la fábrica no debe conectarse a la base de datos con el usuario administrador (<code>root</code> o <code>postgres</code>), porque podría borrar otras bases de datos por error. Además, debemos saber hacer copias de seguridad y restaurarlas.</p>
+          <ol>
+            <li><strong>Crea un usuario con permisos solo para el proyecto:</strong> Arregla los comandos SQL de abajo para crear el usuario <code>app_ruedas</code> y darle permisos <strong>únicamente</strong> sobre la base de datos <code>fabrica_ruedas</code>.</li>
+            <li><strong>Haz una copia de seguridad y restaura los datos:</strong> Guarda la copia en <code>copia_ruedas.sql</code>, borra una fila o tabla de prueba para simular un fallo y vuelve a restaurar la copia comprobando que los datos reaparecen.</li>
+            <li><strong>Usa la IA local:</strong> Pregunta en Open WebUI: <em>&laquo;Explícame qué significa cada parámetro de los comandos mysqldump (o pg_dump) que he usado y dime cómo programar esta copia automáticamente todos los días a las 3 de la madrugada en Linux&raquo;</em>.</li>
+          </ol>
+
+          <p class="code-block-title">Comandos SQL y terminal para arreglar y completar (ejemplo MySQL; si usas PostgreSQL pide la equivalencia a la IA local):</p>
+          <pre class="code-sample"><code>-- 1. Crear el usuario con contraseña
+CREATE USER 'app_ruedas'@'%' IDENTIFIED BY 'ClaveSegura2026!';
+
+-- FALLO: Este comando da permisos sobre TODAS las bases de datos (*.*).
+-- Cámbialo para que solo tenga permisos sobre fabrica_ruedas.*
+GRANT ALL PRIVILEGES ON *.* TO 'app_ruedas'@'%';
+
+FLUSH PRIVILEGES;</code></pre>
+
+          <pre class="code-sample"><code># 2. Comando para hacer la copia de seguridad (terminal Linux)
+# Completa el nombre de la base de datos donde pone [COMPLETAR]
+mysqldump -u root -p [COMPLETAR] &gt; copia_ruedas.sql
+
+# 3. Comando para restaurar la copia de seguridad
+# Completa el nombre de la base de datos donde pone [COMPLETAR]
+mysql -u root -p [COMPLETAR] &lt; copia_ruedas.sql</code></pre>
+
+          <div class="ampliacion-box">
+            <h3>Reto de ampliación (opcional): Usuario de solo lectura y copia programada</h3>
+            <ol>
+              <li>Crea un segundo usuario llamado <code>consulta_ruedas</code> con permiso <strong>únicamente de lectura (<code>SELECT</code>)</strong> sobre <code>fabrica_ruedas</code>.</li>
+              <li>Entra con ese usuario, intenta ejecutar un <code>DELETE</code> y haz una captura del error que demuestra que no tiene permiso.</li>
+              <li>Pide a la IA local la línea exacta para <code>crontab -e</code> que haga la copia todos los viernes a las 22:00 añadiendo la fecha al nombre del archivo (por ejemplo, <code>copia_ruedas_2027-05-14.sql</code>).</li>
+            </ol>
+          </div>
+          </article>
+        </details>
+
+        <!-- FASE 10: SAD -->
+        <details class="accordion activity-accordion" id="seguridad">
+          <summary class="summary-title">10. Proteger las contraseñas y cerrar puertos</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: SAD (2.º ASIR)</span>
+            <span class="meta-pill ra">RA2 y RA3 · Protección de servicios</span>
+          </div>
+          <p>El archivo de configuración de nuestra base de datos tiene dos fallos importantes de seguridad: la contraseña está escrita a la vista y cualquier ordenador de la red puede intentar conectarse a la base de datos.</p>
+          <ol>
+            <li><strong>Arregla el archivo <code>seguridad_bd.yml</code>:</strong> Quita la contraseña escrita directamente y sustitúyela por la variable <code>${CLAVE_BD}</code>, guardando la clave real en un archivo aparte llamado <code>.env</code>.</li>
+            <li><strong>Cierra el puerto al exterior:</strong> Borra la sección <code>ports</code> para que la base de datos solo sea accesible desde los contenedores internos del proyecto.</li>
+            <li><strong>Usa la IA local:</strong> Pregunta en Open WebUI: <em>&laquo;Dame 5 consejos básicos y sencillos para proteger una base de datos que está dentro de Docker&raquo;</em>. Elige los 3 que te parezcan más útiles y explica con tus palabras por qué son importantes.</li>
+          </ol>
+
+          <p class="code-block-title">Código para arreglar (<code>seguridad_bd.yml</code>):</p>
+          <pre class="code-sample"><code>services:
+  base_datos:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: admin
+      # FALLO 1: Contraseña a la vista y muy fácil de adivinar. Cámbiala por ${CLAVE_BD}
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: fabrica_ruedas
+    # FALLO 2: Al abrir el puerto 5432 aquí, cualquiera en la red puede intentar entrar. Borra estas dos líneas.
+    ports:
+      - "5432:5432"</code></pre>
+          </article>
+        </details>
+
+        <!-- FASE 11: INTEGRACIÓN Y DOCUMENTACIÓN -->
+        <details class="accordion activity-accordion" id="pruebas">
+          <summary class="summary-title">11. Pruebas, documentación y entrega común</summary>
+          <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Módulo: Proyecto intermodular (2.º ASIR)</span>
+            <span class="meta-pill ra">Calidad, pruebas y pensamiento crítico</span>
+          </div>
+          <p>Valida el funcionamiento del sistema con fotos claras y con fotos difíciles (poca luz, suciedad o desenfoque). Recuerda que una lectura dudosa de la IA <strong>nunca</strong> debe darse por válida sin revisión humana.</p>
+          <ol>
+            <li>Realiza pruebas con al menos 5 imágenes de neumáticos y anota cuántas leyó bien la IA local y en cuáles falló.</li>
+            <li>Reúne los manuales básicos de instalación y uso para que otro compañero pueda poner el sistema en marcha.</li>
+            <li>Prepara la entrega común indicada abajo.</li>
+          </ol>
+
+          <div class="entrega-box">
+            <strong>Entrega común para todas las actividades:</strong>
+            <ol>
+              <li>Los archivos corregidos de tu actividad.</li>
+              <li>Capturas de pantalla donde se vea que funciona correctamente y aparezca tu nombre de usuario en el ordenador.</li>
+              <li>Un pequeño texto (5-6 líneas) explicando <strong>qué le preguntaste a la IA local (Open WebUI)</strong> y <strong>si tuviste que corregir algo</strong> de lo que te respondió.</li>
+            </ol>
+          </div>
+          </article>
+        </details>
+
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="evaluacion" open>
+        <summary class="summary-title">Evaluación <a class="headerlink" href="#evaluacion" title="Enlace permanente">¶</a></summary>
+        <article class="box-card">
+          <h2>Criterios de evaluación</h2>
+          <p>El proyecto se evaluará mediante una rúbrica técnica, documental y colaborativa. La nota global se calcula con los porcentajes indicados (cada módulo evalúa su actividad correspondiente).</p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th scope="col">Indicador</th><th scope="col">Ponderación</th><th scope="col">Nivel excelente</th><th scope="col">Nivel aceptable</th><th scope="col">Nivel insuficiente</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Análisis y arquitectura</td><td>15 %</td><td>Requisitos completos, esquema claro y riesgos de privacidad documentados.</td><td>Requisitos adecuados y esquema comprensible, con alguna mejora pendiente.</td><td>Requisitos incompletos o esquema incoherente.</td></tr>
+                <tr><td>Modelo, Docker y Python</td><td>20 %</td><td>Apache y Ollama operativos; programa modular, validado, probado y capaz de guardar y consultar lecturas.</td><td>Servicios y programa operativos, con pruebas o gestión de errores incompletas.</td><td>Servicios no operativos o programa sin funcionar ni validar sus entradas.</td></tr>
+                <tr><td>Base de datos y ASGBD</td><td>15 %</td><td>Tablas corregidas, consultas válidas, usuario restringido y copia restaurada.</td><td>Tablas funcionales y copia documentada, con alguna mejora en permisos.</td><td>Errores graves en tablas, permisos o sin copia probada.</td></tr>
+                <tr><td>Aplicación web (LMSGI)</td><td>15 %</td><td>Formulario corregido, captura con cámara móvil y estilos CSS bien aplicados.</td><td>Formulario funcional con mejoras pendientes en estilos o uso móvil.</td><td>Formulario incompleto o no permite subir imagen.</td></tr>
+                <tr><td>Seguridad (SAD)</td><td>15 %</td><td>Contraseñas en <code>.env</code>, puertos internos cerrados y consejos bien justificados.</td><td>Controles básicos aplicados con alguna mejora pendiente.</td><td>Contraseñas a la vista o puertos expuestos sin control.</td></tr>
+                <tr><td>Pruebas, documentación e IA</td><td>20 %</td><td>Pruebas funcionales y automatizadas, capturas claras, documentación y reflexión crítica sobre Open WebUI.</td><td>Documentación comprensible y pruebas básicas realizadas.</td><td>Sin evidencias, pruebas o reflexión sobre el uso de la IA.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Importante:</strong> una lectura automática dudosa debe mostrarse como pendiente de revisión; nunca se presentará como resultado confirmado sin intervención humana.</p>
+        </article>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="otras-ensenanzas">
+        <summary class="summary-title">Otros ciclos</summary>
+        <p>Propuestas complementarias para SMR, DAW, DAM y Ciberseguridad. Realízalas en el entorno de prácticas del centro y con servicios locales autorizados.</p>
+
+      <details class="accordion activity-accordion" id="actividad-smr">
+        <summary class="summary-title">SMR · Preparar el puesto y comprobar la red local</summary>
+        <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Ciclo: Sistemas Microinformáticos y Redes (SMR)</span>
+            <span class="meta-pill ra">Sistemas operativos, redes y soporte</span>
+          </div>
+          <p>Prepara un equipo cliente para que el personal pueda acceder a la aplicación desde la red de prácticas.</p>
+          <ol>
+            <li>Documenta el nombre del equipo, la dirección IP, la puerta de enlace y el DNS configurados en el cliente.</li>
+            <li>Comprueba el acceso al servidor local con herramientas de diagnóstico de red y abre la página desde el navegador.</li>
+            <li>Simula una incidencia sencilla (por ejemplo, dirección incorrecta o servicio detenido), identifica la causa y registra cómo la resolviste.</li>
+          </ol>
+          <p><strong>Entregable:</strong> ficha de configuración, evidencias de conectividad y breve informe de la incidencia.</p>
+        </article>
+      </details>
+
+      <details class="accordion activity-accordion" id="actividad-daw">
+        <summary class="summary-title">DAW · Diseñar una API web para consultar lecturas</summary>
+        <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Ciclo: Desarrollo de Aplicaciones Web (DAW)</span>
+            <span class="meta-pill ra">Backend, servicios web y documentación</span>
+          </div>
+          <p>Define una API REST para que otras aplicaciones autorizadas consulten las lecturas guardadas por el sistema.</p>
+          <ol>
+            <li>Especifica los recursos y respuestas de dos operaciones de consulta, como listar lecturas y obtener una lectura por identificador.</li>
+            <li>Implementa las rutas en el framework web trabajado en el módulo, validando parámetros y devolviendo códigos HTTP adecuados.</li>
+            <li>Prueba respuestas correctas, identificadores inexistentes y parámetros inválidos; documenta el formato JSON de cada caso.</li>
+          </ol>
+          <p><strong>Entregable:</strong> API ejecutable en local, colección de pruebas y documentación breve de sus rutas.</p>
+        </article>
+      </details>
+
+      <details class="accordion activity-accordion" id="actividad-dam">
+        <summary class="summary-title">DAM · Crear una aplicación móvil para revisar lecturas</summary>
+        <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Ciclo: Desarrollo de Aplicaciones Multiplataforma (DAM)</span>
+            <span class="meta-pill ra">Aplicación móvil, interfaz y consumo de API</span>
+          </div>
+          <p>Desarrolla un cliente móvil que facilite la captura y revisión de neumáticos usando la API del proyecto.</p>
+          <ol>
+            <li>Diseña una pantalla para seleccionar o capturar una imagen y otra para mostrar el código detectado y su estado de revisión.</li>
+            <li>Envía la imagen al servicio local y representa los estados de carga, resultado, error de conexión y lectura pendiente de confirmación.</li>
+            <li>Prueba la interfaz con diferentes tamaños de pantalla y verifica que la imagen no se conserva más tiempo del necesario.</li>
+          </ol>
+          <p><strong>Entregable:</strong> prototipo móvil funcional y evidencias de los casos de éxito y error.</p>
+        </article>
+      </details>
+
+      <details class="accordion activity-accordion" id="actividad-ciberseguridad">
+        <summary class="summary-title">Ciberseguridad · Revisar y reforzar la configuración del servicio</summary>
+        <article class="box-card">
+          <div class="activity-meta">
+            <span class="meta-pill">Curso de Especialización en Ciberseguridad</span>
+            <span class="meta-pill ra">Análisis de riesgos, protección y auditoría defensiva</span>
+          </div>
+          <p>Realiza una revisión defensiva de la instalación del proyecto y prioriza medidas de protección aplicables en el laboratorio.</p>
+          <ol>
+            <li>Identifica los activos, los datos que deben protegerse y tres riesgos relacionados con accesos, disponibilidad o privacidad.</li>
+            <li>Comprueba que las credenciales no estén en el repositorio, que los permisos sean mínimos y que solo se publiquen los puertos necesarios.</li>
+            <li>Revisa los registros y la política de copias de seguridad; redacta una recomendación para cada hallazgo sin probar sistemas ajenos.</li>
+            <li>Aplica una mejora acordada en el entorno local y documenta el antes y el después.</li>
+          </ol>
+          <p><strong>Entregable:</strong> lista priorizada de riesgos, evidencias de configuración y propuesta de mejora verificada.</p>
+        </article>
+      </details>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p class="footer-text">Proyecto colaborativo · Actividades ASIR y CE Python · Curso 2026/2027</p>
+    </div>
+  </footer>
+</body>
+</html>
