@@ -160,9 +160,12 @@
               <strong>Preparación e instalación base.</strong>
               <ul>
                 <li>Comprueba que Apache, PHP y MySQL funcionan.</li>
-                <li>Descarga Moodle con Git y cambia a la rama estable indicada.</li>
-                <li>Copia Moodle a <code>/var/www/html</code> y crea <code>/var/www/moodledata</code>.</li>
-                <li>Comprueba los permisos y explica para qué sirven las carpetas utilizadas.</li>
+                <li>Clona directamente la rama estable <code>MOODLE_405_STABLE</code> en
+                  <code>/var/www/html/moodle</code> con Git (<code>--depth=1</code>).</li>
+                <li>Crea la carpeta de datos <code>/var/www/moodledata</code> y configura los propietarios y
+                  permisos adecuados en ambas carpetas.</li>
+                <li>Accede a <code>/var/www/html/moodle</code>, comprueba su contenido y permisos, y explica para
+                  qué sirven las carpetas utilizadas.</li>
               </ul>
             </li>
             <li>
@@ -199,8 +202,10 @@
                 <td><strong>Captura que debes incluir</strong></td>
               </tr>
               <tr class="odd">
-                <td>Descarga de Moodle</td>
-                <td>Contenido de <code>/var/www/html/moodle</code> identificándote por IP o nombre.</td>
+                <td>Descarga y preparación de Moodle</td>
+                <td>Clonado de Moodle, creación de <code>/var/www/moodledata</code>, configuración de permisos y
+                  contenido de <code>/var/www/html/moodle</code> (tras acceder con
+                  <code>cd /var/www/html/moodle</code>) identificándote por IP o nombre.</td>
               </tr>
               <tr class="header">
                 <td>Configuración de MySQL</td>
@@ -230,9 +235,10 @@
           <ol>
             <li>¿Qué es un LMS o sistema de gestión de aprendizaje? Escribe una definición propia.</li>
             <li>¿Cuáles son los LMS más utilizados? Indica al menos dos y explica brevemente por qué.</li>
-            <li>Explica los pasos realizados para descargar, copiar y preparar Moodle.</li>
+            <li>Explica los pasos realizados para descargar y preparar Moodle y sus carpetas.</li>
             <li>¿Para qué sirve Git en esta práctica? No repitas el enunciado; explica su utilidad.</li>
-            <li>Indica cuál era la versión más antigua y cuál la más reciente disponible en las ramas consultadas.</li>
+            <li>¿Qué función cumplen las opciones <code>-b MOODLE_405_STABLE</code> y <code>--depth=1</code> en el
+              comando <code>git clone</code>?</li>
             <li>Explica qué se ha creado y configurado en MySQL, relacionándolo con las capturas.</li>
             <li>Explica qué pasos has realizado en el asistente de Moodle y cómo has corregido los errores.</li>
           </ol>
@@ -258,59 +264,43 @@
           <p>- ¿Cuáles son los LMS más utilizados? (0,25)</p>
 
           <p><strong>Descarga de Moodle</strong></p>
-          <p>Realizar las mismas capturas de pantalla que aparecen aquí pero que se os identifique. Incluir los comentarios de lo que se está haciendo.</p>
-          <p>Vaya al directorio "opt" y con git vamos a clonar lo que
-            necesitamos:</p>
-          <pre><code>cd /opt
-sudo git clone https://github.com/moodle/moodle.git</code></pre>
-          <p><img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image6.png" alt="imagen" class="image-width-600"></p>
-          <p>Una vez instalado, navegue hasta la carpeta donde vamos a descargar
-            los archivos deseados.</p>
-          <pre><code>cd moodle</code></pre>
-          <p>Enumere las versiones disponibles, si es necesario:</p>
-          <pre><code>sudo git branch -a</code></pre>
-          <p><img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image4.png" alt="imagen" class="image-width-300"></p>
-          <p>Pulsar ENTER para verlas todas y CTRL+Z para finalizar.</p>
-          <p>Después de eso, seleccionamos una rama en particular y la
-            instalamos.</p>
-          <p>En nuestro caso será la última versión estable y con soporte
-            ampliado.</p>
-          <pre><code>sudo git branch --track MOODLE_405_STABLE origin/MOODLE_405_STABLE</code></pre>
-          <p><img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image12.png" alt="imagen" class="image-width-600"></p>
-          <p>Las nuevas versiones 500 y 501 son distintas en cuanto a los
-            requisitos y proceso de instalación.</p>
-          <p>Verifique la versión instalada de Moodle en nuestro servidor :</p>
-          <pre><code>sudo git checkout MOODLE_405_STABLE</code></pre>
-          <p><img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image8.png" alt="imagen" class="image-width-600"></p>
-          <p>Vamos a copiar el contenido de la carpeta donde hemos descargado
-            Moodle (en nuestro caso <strong>/opt/moodle)</strong>, al directorio
-            donde será accesible para apache. En nuestro caso, Wordpress lo
-            instalamos en la carpeta <strong>/var/www/html</strong>. Ejecutar el
-            siguiente comando:</p>
-          <pre><code>sudo mkdir /var/www/html/moodle
-sudo cp -R /opt/moodle /var/www/html/moodle</code></pre>
-          <p>Vamos a crear una carpeta donde se almacenarán los datos de
-            Moodle:</p>
-          <pre><code>sudo mkdir /var/www/moodledata</code></pre>
-          <p><strong>IMPORTANTE</strong>: esta carpeta no puede ser accesible
-            desde la web. Se guardarán archivos de los cursos, no de
-            configuración.</p>
-          <p>No olvides darle ciertos permisos:</p>
-          <pre><code>sudo chown -R www-data /var/www/moodledata
-sudo chmod -R 777 /var/www/moodledata
-sudo chmod ugoa=rwx /var/www/moodledata
-sudo chmod -R 0755 /var/www/html/moodle</code></pre>
+          <p>Realizar capturas de pantalla de cada paso que ejecutéis en la terminal donde se os identifique
+            claramente (por ejemplo, visualizando vuestra IP o vuestro nombre en el prompt). Incluir comentarios
+            propios explicando lo que se está haciendo.</p>
+          <p>Vamos a clonar directamente la rama estable con soporte ampliado (<code>MOODLE_405_STABLE</code>) dentro
+            del directorio accesible por Apache. En nuestro caso, WordPress lo instalamos en
+            <strong>/var/www/html</strong>, por lo que descargaremos Moodle en <strong>/var/www/html/moodle</strong>.
+            La opción <code>--depth=1</code> descarga únicamente el último commit de esa rama, haciendo la descarga
+            mucho más rápida y ligera:</p>
+          <pre><code>sudo git clone -b MOODLE_405_STABLE --depth=1 https://github.com/moodle/moodle.git /var/www/html/moodle</code></pre>
+          <p>Las nuevas versiones 500 y 501 son distintas en cuanto a los requisitos y proceso de instalación.</p>
+          <p>A continuación, creamos la carpeta donde se almacenarán los datos de Moodle:</p>
+          <pre><code>sudo mkdir -p /var/www/moodledata</code></pre>
+          <p><strong>IMPORTANTE</strong>: esta carpeta no puede ser accesible desde la web. Se guardarán archivos de
+            los cursos, no de configuración.</p>
+          <p>Asignamos los propietarios y permisos adecuados a ambas carpetas: <code>www-data:www-data</code> y
+            <code>770</code> en <strong>/var/www/moodledata</strong> para que el servidor web pueda leer y escribir
+            datos de los cursos, y <code>root:www-data</code> con <code>755</code> en
+            <strong>/var/www/html/moodle</strong> para que Apache pueda leer y ejecutar el código de Moodle de forma
+            segura:</p>
+          <pre><code>sudo chown -R www-data:www-data /var/www/moodledata
+sudo chmod -R 770 /var/www/moodledata
+sudo chown -R root:www-data /var/www/html/moodle
+sudo chmod -R 755 /var/www/html/moodle</code></pre>
+          <p>Por último, accedemos al directorio de Moodle para verificar el contenido y los permisos (por ejemplo con
+            <code>ls -la</code>) y realizar las capturas solicitadas:</p>
+          <pre><code>cd /var/www/html/moodle</code></pre>
           <p><strong>Contesta a las siguientes preguntas:</strong></p>
           <p>- Explicar los pasos que se han realizado (no hace falta indicar los
             comandos utilizados) (1)</p>
-          <p>- ¿El comando git para que sirve? Incluir una pequeña explicación.
+          <p>- ¿El comando git para qué sirve? Incluir una pequeña explicación.
             (0,25)</p>
-          <p>- Indicar cual es la versión más antigua y las más reciente que se
-            puede descargar. (0,25)</p>
-          <p>- Hacer una captura del contenido de la carpeta /var/www/html/moodle.
-            Se tiene que identificar que es vuestra instancia. Por ejemplo
-            visualizando la IP de vuestra instancia o escribiendo vuestro nombre en
-            el prompt del sistema.(0,5)</p>
+          <p>- ¿Qué función cumplen las opciones <code>-b MOODLE_405_STABLE</code> y <code>--depth=1</code> en el
+            comando <code>git clone</code>? (0,25)</p>
+          <p>- Hacer capturas de los pasos realizados (clonado, creación de carpetas y permisos) y del contenido de la
+            carpeta <code>/var/www/html/moodle</code> tras entrar con <code>cd /var/www/html/moodle</code>. Se tiene
+            que identificar que es vuestra instancia. Por ejemplo visualizando la IP de vuestra instancia o escribiendo
+            vuestro nombre en el prompt del sistema. (0,5)</p>
           <p><strong>PARTE 2. CONFIGURACIÓN DE MYSQL</strong></p>
           <p>Para configurar la base de datos, primero tendremos que modificar la
             configuración de MySQL. Con cualquier editor de texto, en nuestro caso
@@ -328,7 +318,7 @@ sudo chmod -R 0755 /var/www/html/moodle</code></pre>
           <p>Copiar en un editor de texto los siguientes comandos,<strong>IMPORTANTE</strong> establecer una contraseña
             y anotarla, para que no se olvide. Volver a copiar y pegar en la consola de MySQL :</p>
           <pre><code>CREATE DATABASE moodle DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER moodle@'localhost' IDENTIFIED BY 'P@ssw0rd';
+CREATE USER moodle@'localhost' IDENTIFIED BY 'moodle';
 GRANT SELECT, INSERT,UPDATE,DELETE,CREATE,CREATE TEMPORARY TABLES,DROP,INDEX,ALTER ON moodle.* TO moodle@'localhost'; 
 FLUSH PRIVILEGES;</code></pre>
           <p>Explicar los pasos que se han realizado (no hace falta indicar los
@@ -337,16 +327,16 @@ FLUSH PRIVILEGES;</code></pre>
             sentencias de SQL: (0,5)</p>
           <p><code>SHOW DATABASES;</code></p>
           <p><code>SELECT user, host FROM mysql.user;</code></p>
-          <p>Ya nos podemos salir de la consola de MySQL:<code>quit;</code>
-          <p>Otorgar derechos de acceso a la carpeta "moodle":</p>
-          <pre><code>sudo chmod -R 777 /var/www/html/moodle</code></pre>
+          <p>Ya nos podemos salir de la consola de MySQL: <code>quit;</code></p>
           <p>Reinicie su servidor:</p>
           <pre><code>sudo systemctl restart apache2</code></pre>
           <p><strong>PARTE 3. ARCHIVO DE CONFIGURACIÓN DE MOODLE</strong></p>
-          <p>En la carpeta, /var/www/html/moodle, hacer una copia del archivo
-            config-dist.php con el nombre config.php.</p>
-          <p>Editar el archivo config.php para que quede de la siguiente
-            forma:</p>
+          <p>En la carpeta <code>/var/www/html/moodle</code>, hacer una copia del archivo
+            <code>config-dist.php</code> con el nombre <code>config.php</code> utilizando <code>sudo</code> (por
+            ejemplo, <code>sudo cp config-dist.php config.php</code>), ya que la carpeta pertenece a
+            <code>root:www-data</code> con permisos <code>755</code>.</p>
+          <p>Editar el archivo <code>config.php</code> con <code>sudo</code> (por ejemplo,
+            <code>sudo nano config.php</code>) para que quede de la siguiente forma:</p>
           <p><img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image11.png" alt="imagen" class="image-width-600"></p>
           <p><img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image9.png" alt="imagen" class="image-width-600"></p>
           <p>Cuidado, establecer vuestra contraseña de la base de datos y vuestro
