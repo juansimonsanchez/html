@@ -1019,15 +1019,18 @@ function descargarPDF() {
 
 
 /* ==========================================================================
-   ASISTENTE IA FLOTANTE (Ollama local)
+   ASISTENTE IA FLOTANTE (LiteLLM + SGLang en 172.16.0.20)
    ========================================================================== */
-const ASISTENTE_BASE_URL = `http://${window.location.hostname || 'localhost'}:11434`;
+const ASISTENTE_PLACEHOLDER_KEY = 'sk-REEMPLAZAR-POR-VIRTUAL-KEY';
+const ASISTENTE_BASE_URL = 'http://172.16.0.20:4000/v1';
 const ASISTENTE_CONFIG = {
-    url: `${ASISTENTE_BASE_URL}/api/chat`,
-    urlEstado: `${ASISTENTE_BASE_URL}/api/tags`, // se usa para comprobar si Ollama está disponible
-    modelo: 'gemma4:26b-iq4xs',
+    url: `${ASISTENTE_BASE_URL}/chat/completions`,
+    urlEstado: `${ASISTENTE_BASE_URL}/models`, // comprueba si LiteLLM responde y expone el modelo
+    // Crear una Virtual Key en http://172.16.0.20:4000/ui restringida a gemma-4-chat y con límite de RPM
+    apiKey: 'sk-XgXbkhis0PeggKrRSbUStA',
+    modelo: 'gemma-4-chat',       // alias común para Gemma 4 12B (diario) y 26B (--profile 26b)
     intervaloComprobacion: 30000, // ms entre comprobaciones de disponibilidad
-    maxCaracteresContexto: 30000, // ~8k tokens, cabe en un contexto de 16k
+    maxCaracteresContexto: 30000, // ~8k tokens, cabe cómodamente en 32k de contexto
     temperatura: 0.2,             // baja = se ciñe más al texto y divaga menos
     respuestaFueraDeTema: 'Solo puedo responder preguntas sobre el contenido de esta página.'
 };
@@ -1035,21 +1038,38 @@ const ASISTENTE_CONFIG = {
 const asistenteHistorial = [];
 let asistenteDisponible = false;
 
-// Comprueba si Ollama responde y si tiene instalado el modelo configurado
-async function comprobarOllama() {
+function cabecerasAsistente(conJson = false) {
+    const cabeceras = {};
+    if (conJson) cabeceras['Content-Type'] = 'application/json';
+    if (ASISTENTE_CONFIG.apiKey) cabeceras['Authorization'] = `Bearer ${ASISTENTE_CONFIG.apiKey}`;
+    return cabeceras;
+}
+
+// Comprueba si LiteLLM responde, acepta la Virtual Key y expone el modelo configurado
+async function comprobarAsistente() {
+    if (!ASISTENTE_CONFIG.apiKey || ASISTENTE_CONFIG.apiKey === ASISTENTE_PLACEHOLDER_KEY) {
+        return { ok: false, motivo: 'Configura ASISTENTE_CONFIG.apiKey con una Virtual Key de LiteLLM' };
+    }
     const control = new AbortController();
     const temporizador = setTimeout(() => control.abort(), 3000);
     try {
-        const resp = await fetch(ASISTENTE_CONFIG.urlEstado, { signal: control.signal, cache: 'no-store' });
-        if (!resp.ok) return { ok: false, motivo: `Ollama respondió con error HTTP ${resp.status}` };
+        const resp = await fetch(ASISTENTE_CONFIG.urlEstado, {
+            headers: cabecerasAsistente(),
+            signal: control.signal,
+            cache: 'no-store'
+        });
+        if (resp.status === 401 || resp.status === 403) {
+            return { ok: false, motivo: 'Virtual Key de LiteLLM no válida o sin permisos' };
+        }
+        if (!resp.ok) return { ok: false, motivo: `LiteLLM respondió con error HTTP ${resp.status}` };
         const datos = await resp.json();
-        const modelos = (datos.models || []).map(m => m.name);
+        const modelos = (datos.data || []).map(m => m.id);
         if (!modelos.includes(ASISTENTE_CONFIG.modelo)) {
-            return { ok: false, motivo: `El modelo ${ASISTENTE_CONFIG.modelo} no está instalado en Ollama` };
+            return { ok: false, motivo: `El modelo ${ASISTENTE_CONFIG.modelo} no está disponible en LiteLLM` };
         }
         return { ok: true };
     } catch (err) {
-        return { ok: false, motivo: 'No se puede acceder a Ollama' };
+        return { ok: false, motivo: `No se puede acceder a LiteLLM en ${ASISTENTE_BASE_URL}` };
     } finally {
         clearTimeout(temporizador);
     }
@@ -1060,7 +1080,7 @@ async function actualizarEstadoAsistente() {
     const panel = document.getElementById('assist-panel');
     if (!btn || !panel) return false;
 
-    const estado = await comprobarOllama();
+    const estado = await comprobarAsistente();
     asistenteDisponible = estado.ok;
 
     btn.classList.toggle('is-disabled', !estado.ok);
@@ -1091,7 +1111,7 @@ function initAsistente() {
     btn.id = 'assist-btn';
     btn.type = 'button';
     btn.className = 'no-print is-disabled';
-    btn.title = 'Comprobando conexión con Ollama…';
+    btn.title = 'Comprobando conexión con el asistente…';
     btn.setAttribute('aria-disabled', 'true');
     btn.setAttribute('aria-label', 'Abrir asistente IA');
     btn.innerHTML = `
@@ -1125,7 +1145,7 @@ function initAsistente() {
 
     btn.addEventListener('click', async () => {
         if (!asistenteDisponible) {
-            // Al pulsar estando inhabilitado se vuelve a comprobar por si Ollama ya está en marcha
+            // Al pulsar estando inhabilitado se vuelve a comprobar por si el servidor ya está en marcha
             btn.classList.add('is-checking');
             const ok = await actualizarEstadoAsistente();
             btn.classList.remove('is-checking');
@@ -1163,7 +1183,7 @@ function initAsistente() {
         anadirMensajeAsistente(pregunta, 'assist-user');
         const burbuja = anadirMensajeAsistente('Pensando…', 'assist-assistant assist-loading');
         try {
-            await preguntarOllama(pregunta, burbuja);
+            await preguntarAsistente(pregunta, burbuja);
         } finally {
             burbuja.classList.remove('assist-loading');
             delete form.dataset.busy;
@@ -1310,8 +1330,9 @@ function renderizarMarkdown(elemento, markdown) {
     elemento.replaceChildren(fragmento);
 }
 
-async function preguntarOllama(pregunta, burbuja) {
+async function preguntarAsistente(pregunta, burbuja) {
     const mensajes = [];
+    // Prefijo fijo sin variables dinámicas para maximizar cache hits en RadixAttention + HiCache
     const sistema =
         'Eres un asistente docente que SOLO puede hablar del contenido de la página de apuntes que se te proporciona.\n' +
         'REGLAS OBLIGATORIAS:\n' +
@@ -1332,45 +1353,87 @@ async function preguntarOllama(pregunta, burbuja) {
     try {
         const resp = await fetch(ASISTENTE_CONFIG.url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: cabecerasAsistente(true),
             body: JSON.stringify({
                 model: ASISTENTE_CONFIG.modelo,
                 messages: mensajes,
                 stream: true,
-                options: { temperature: ASISTENTE_CONFIG.temperatura }
+                temperature: ASISTENTE_CONFIG.temperatura
             })
         });
+        if (resp.status === 401 || resp.status === 403) {
+            throw new Error('Virtual Key de LiteLLM no válida o sin permisos');
+        }
+        if (resp.status === 429) {
+            throw new Error('Límite de peticiones alcanzado en LiteLLM (espera un momento y reintenta)');
+        }
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${await resp.text()}`);
 
-        // Respuesta en streaming (NDJSON): se va mostrando a medida que llega
+        // Respuesta en streaming SSE (formato OpenAI / LiteLLM)
         const reader = resp.body.getReader();
         const decoder = new TextDecoder();
         let buffer = '';
         let respuesta = '';
-        burbuja.textContent = '';
-        while (true) {
+        let terminado = false;
+
+        const procesarLinea = (lineaRaw) => {
+            const linea = lineaRaw.trim();
+            if (!linea || !linea.startsWith('data:')) return false;
+            const payload = linea.slice(5).trim();
+            if (!payload) return false;
+            if (payload === '[DONE]') return true;
+
+            const datos = JSON.parse(payload);
+            if (datos.error) {
+                throw new Error(datos.error.message || JSON.stringify(datos.error));
+            }
+            const delta = datos.choices?.[0]?.delta;
+            // Con --reasoning-parser gemma4, ignorar delta.reasoning_content y mantener "Pensando…"
+            if (delta?.content) {
+                if (!respuesta) {
+                    burbuja.classList.remove('assist-loading');
+                    burbuja.textContent = '';
+                }
+                respuesta += delta.content;
+                renderizarMarkdown(burbuja, respuesta);
+                contenedor.scrollTop = contenedor.scrollHeight;
+            }
+            return false;
+        };
+
+        while (!terminado) {
             const { done, value } = await reader.read();
             if (done) break;
             buffer += decoder.decode(value, { stream: true });
-            const lineas = buffer.split('\n');
+            const lineas = buffer.split(/\r?\n/);
             buffer = lineas.pop();
             for (const linea of lineas) {
-                if (!linea.trim()) continue;
-                const datos = JSON.parse(linea);
-                if (datos.message?.content) {
-                    respuesta += datos.message.content;
-                    renderizarMarkdown(burbuja, respuesta);
-                    contenedor.scrollTop = contenedor.scrollHeight;
+                if (procesarLinea(linea)) {
+                    terminado = true;
+                    break;
                 }
             }
         }
-        if (!respuesta) renderizarMarkdown(burbuja, 'Sin respuesta.');
-        asistenteHistorial.push({ role: 'user', content: pregunta }, { role: 'assistant', content: respuesta });
+        if (!terminado) {
+            buffer += decoder.decode();
+            if (buffer.trim()) {
+                for (const linea of buffer.split(/\r?\n/)) {
+                    if (procesarLinea(linea)) break;
+                }
+            }
+        }
+
+        if (!respuesta) {
+            burbuja.classList.remove('assist-loading');
+            renderizarMarkdown(burbuja, 'Sin respuesta.');
+        } else {
+            asistenteHistorial.push({ role: 'user', content: pregunta }, { role: 'assistant', content: respuesta });
+        }
     } catch (err) {
-        console.error('Error al contactar con Ollama:', err);
+        console.error('Error al contactar con LiteLLM:', err);
         burbuja.classList.add('assist-error');
-        burbuja.textContent = 'No se pudo contactar con Ollama (' + err.message + '). ' +
-            '¿Está en marcha y con OLLAMA_ORIGINS configurado?';
+        burbuja.textContent = `No se pudo contactar con LiteLLM en ${ASISTENTE_BASE_URL} (${err.message}). ` +
+            'Comprueba que el servicio esté activo, la Virtual Key sea válida y CORS esté permitido.';
         actualizarEstadoAsistente();
     }
 }
