@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GBD - UT7 Actividades de Clase</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>GBD &ndash; UT7 Actividades de clase</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Descargar PDF" aria-label="Descargar PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación por bloques temáticos" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Inicio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section>
+      <header id="a5">
+        <h1 class="title" id="ut7-manipulacion-de-datos-y-transacciones">
+          <span id="a6" class="anchor"></span><br>
+          <br>
+          <strong>UT7 TAREA. MANIPULACIÓN DE DATOS (DML) Y CONTROL DE TRANSACCIONES</strong>
+        </h1>
+      </header>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-1">
+        <summary class="summary-title">Ficha Técnica</summary>
+        <div class="box-card">
+          <h3 id="ficha-tecnica">FICHA TÉCNICA</h3>
+          <div class="table-wrapper">
+            <table>
+              <tbody>
+                <tr class="header">
+                  <td><strong>Unidad de Trabajo</strong></td>
+                  <td>UT7: Manipulación de datos y control de transacciones</td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Resultado de Aprendizaje Asociado</strong></td>
+                  <td><strong>RA5:</strong> Actualiza e inserta información en las bases de datos empleando DML, guiones y entornos de gestión.</td>
+                </tr>
+                <tr class="header">
+                  <td><strong>Criterios de Evaluación</strong></td>
+                  <td>
+                    <p><strong>CE5.a:</strong> Identificación de las herramientas y sentencias de edición de datos.</p>
+                    <p><strong>CE5.b:</strong> Operaciones directas de inserción, modificación y borrado de registros.</p>
+                    <p><strong>CE5.c:</strong> Carga e inserción masiva a partir de conjuntos de resultados de consultas.</p>
+                    <p><strong>CE5.d:</strong> Garantía y preservación de la integridad semántica de la información.</p>
+                    <p><strong>CE5.e:</strong> Desarrollo de guiones de automatización de sentencias secuenciales.</p>
+                    <p><strong>CE5.f:</strong> Comprensión y aplicación del procesamiento de transacciones.</p>
+                    <p><strong>CE5.g:</strong> Ejecución de retrocesos y reversión total/parcial de transacciones.</p>
+                    <p><strong>CE5.h:</strong> Análisis del impacto de las políticas de bloqueo en accesos concurrentes.</p>
+                  </td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Tiempo Estimado</strong></td>
+                  <td>10 horas prácticas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-2">
+        <summary class="summary-title">Actividades de clase <a class="headerlink" href="#actividades-de-clase" title="Enlace permanente">¶</a></summary>
+
+        <article class="box-card">
+          <h1 id="actividades-de-clase">Actividades de clase</h1>
+          <nav id="a8" class="contents-panel" aria-label="Índice de apartados">
+            <h2 id="indice-de-apartados" class="heading-compact">Índice de apartados</h2>
+            <ul class="list-compact">
+              <li>
+                <a href="#bloque-1-dml-tienda" class="link-primary">1. Manipulación de datos: Base de datos <code>tienda</code></a>
+                <ul class="list-compact-nested">
+                  <li><a href="#b1-inserciones" class="link-muted">Ejercicios 1&ndash;6: Inserciones, copias y vistas</a></li>
+                  <li><a href="#b1-modificaciones" class="link-muted">Ejercicios 7&ndash;12: Eliminaciones, actualizaciones e integridad referencial</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#bloque-2-dml-empleados" class="link-primary">2. Manipulación de datos: Base de datos <code>empleados</code></a>
+                <ul class="list-compact-nested">
+                  <li><a href="#b2-inserciones" class="link-muted">Ejercicios 1&ndash;6: Inserciones y tabla de backup</a></li>
+                  <li><a href="#b2-modificaciones" class="link-muted">Ejercicios 7&ndash;11: Eliminaciones, actualizaciones e integridad referencial</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#bloque-3-transacciones" class="link-primary">3. Transacciones y control de <code>AUTOCOMMIT</code></a>
+                <ul class="list-compact-nested">
+                  <li><a href="#b3-ej-1" class="link-muted">Ejercicio 1: Pérdida de conexión con <code>AUTOCOMMIT = 0</code></a></li>
+                  <li><a href="#b3-ej-2" class="link-muted">Ejercicio 2: <code>AUTOCOMMIT</code>, <code>START TRANSACTION</code>, <code>ROLLBACK</code> y DDL</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+
+          <p><strong>TODOS los ejercicios se resolverán y corregirán en clase, pero únicamente se entregarán a través de la plataforma aquellos que se indiquen expresamente.</strong></p>
+
+          <h2 id="bloque-1-dml-tienda">1. Manipulación de datos: Base de datos <code>tienda</code></h2>
+          <p><em>Realice las siguientes operaciones DML sobre la base de datos <code>tienda</code>.</em></p>
+
+          <div class="exercise-item" id="b1-inserciones">
+            <ol>
+              <li>Inserta un nuevo fabricante indicando su <code>código</code> y <code>nombre</code>.</li>
+              <li>Inserta un nuevo fabricante indicando solamente su <code>nombre</code>.</li>
+              <li>Inserta un nuevo producto asociado a uno de los nuevos fabricantes. La sentencia de inserción debe incluir: <code>código</code>, <code>nombre</code>, <code>precio</code> y <code>código_fabricante</code>.</li>
+              <li>Inserta un nuevo producto asociado a uno de los nuevos fabricantes. La sentencia de inserción debe incluir: <code>nombre</code>, <code>precio</code> y <code>código_fabricante</code>.</li>
+              <li>Crea una nueva tabla con el nombre <code>fabricante_productos</code> que tenga las siguientes columnas: <code>nombre_fabricante</code>, <code>nombre_producto</code> y <code>precio</code>. Una vez creada la tabla, inserta todos los registros de la base de datos <code>tienda</code> en esta tabla haciendo uso de una única operación de inserción.</li>
+              <li>Crea una vista con el nombre <code>vista_fabricante_productos</code> que tenga las siguientes columnas: <code>nombre_fabricante</code>, <code>nombre_producto</code> y <code>precio</code>.</li>
+            </ol>
+          </div>
+
+          <div class="exercise-item" id="b1-modificaciones">
+            <ol start="7">
+              <li>Elimina el fabricante <code>Asus</code>. ¿Es posible eliminarlo? Si no fuese posible, ¿qué cambios debería realizar para que fuese posible borrarlo?</li>
+              <li>Elimina el fabricante <code>Xiaomi</code>. ¿Es posible eliminarlo? Si no fuese posible, ¿qué cambios debería realizar para que fuese posible borrarlo?</li>
+              <li>Actualiza el código del fabricante <code>Lenovo</code> y asígnale el valor <code>20</code>. ¿Es posible actualizarlo? Si no fuese posible, ¿qué cambios debería realizar para que fuese posible actualizarlo?</li>
+              <li>Actualiza el código del fabricante <code>Huawei</code> y asígnale el valor <code>30</code>. ¿Es posible actualizarlo? Si no fuese posible, ¿qué cambios debería realizar para que fuese posible actualizarlo?</li>
+              <li>Actualiza el precio de todos los productos sumándole 5 € al precio actual.</li>
+              <li>Elimina todas las impresoras que tienen un precio menor de 200 €.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="box-card">
+          <h2 id="bloque-2-dml-empleados">2. Manipulación de datos: Base de datos <code>empleados</code></h2>
+          <p><em>Realice las siguientes operaciones DML sobre la base de datos <code>empleados</code>.</em></p>
+
+          <div class="exercise-item" id="b2-inserciones">
+            <ol>
+              <li>Inserta un nuevo departamento indicando su <code>código</code>, <code>nombre</code> y <code>presupuesto</code>.</li>
+              <li>Inserta un nuevo departamento indicando su <code>nombre</code> y <code>presupuesto</code>.</li>
+              <li>Inserta un nuevo departamento indicando su <code>código</code>, <code>nombre</code>, <code>presupuesto</code> y <code>gastos</code>.</li>
+              <li>Inserta un nuevo empleado asociado a uno de los nuevos departamentos. La sentencia de inserción debe incluir: <code>código</code>, <code>nif</code>, <code>nombre</code>, <code>apellido1</code>, <code>apellido2</code> y <code>codigo_departamento</code>.</li>
+              <li>Inserta un nuevo empleado asociado a uno de los nuevos departamentos. La sentencia de inserción debe incluir: <code>nif</code>, <code>nombre</code>, <code>apellido1</code>, <code>apellido2</code> y <code>codigo_departamento</code>.</li>
+              <li>Crea una nueva tabla con el nombre <code>departamento_backup</code> que tenga las mismas columnas que la tabla <code>departamento</code>. Una vez creada, copia todas las filas de la tabla <code>departamento</code> en <code>departamento_backup</code>.</li>
+            </ol>
+          </div>
+
+          <div class="exercise-item" id="b2-modificaciones">
+            <ol start="7">
+              <li>Elimina el departamento <code>Proyectos</code>. ¿Es posible eliminarlo? Si no fuese posible, ¿qué cambios debería realizar para que fuese posible borrarlo?</li>
+              <li>Elimina el departamento <code>Desarrollo</code>. ¿Es posible eliminarlo? Si no fuese posible, ¿qué cambios debería realizar para que fuese posible borrarlo?</li>
+              <li>Actualiza el código del departamento <code>Recursos Humanos</code> y asígnale el valor <code>30</code>. ¿Es posible actualizarlo? Si no fuese posible, ¿qué cambios debería realizar para que fuese posible actualizarlo?</li>
+              <li>Actualiza el código del departamento <code>Publicidad</code> y asígnale el valor <code>40</code>. ¿Es posible actualizarlo? Si no fuese posible, ¿qué cambios debería realizar para que fuese posible actualizarlo?</li>
+              <li>Actualiza el presupuesto de los departamentos sumándole 50000 € al valor del presupuesto actual, solamente a aquellos departamentos que tienen un presupuesto menor que 20000 €.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="box-card">
+          <h2 id="bloque-3-transacciones">3. Transacciones y control de <code>AUTOCOMMIT</code></h2>
+
+          <div class="exercise-item" id="b3-ej-1">
+            <p><strong>Ejercicio 1.</strong> Ejecuta las siguientes instrucciones y resuelve las cuestiones que se plantean en cada paso.</p>
+            <pre><code>SET AUTOCOMMIT = 0;
+SELECT @@AUTOCOMMIT;
+
+DROP DATABASE IF EXISTS test;
+CREATE DATABASE test CHARACTER SET utf8mb4;
+USE test;
+
+CREATE TABLE producto (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  precio DOUBLE
+);
+
+INSERT INTO producto (id, nombre) VALUES (1, 'Primero');
+INSERT INTO producto (id, nombre) VALUES (2, 'Segundo');
+INSERT INTO producto (id, nombre) VALUES (3, 'Tercero');
+
+-- 1. Comprueba que las filas se han insertado en la tabla de forma correcta.
+SELECT *
+FROM producto;</code></pre>
+            <p>Ahora vamos a simular que perdemos la conexión con el servidor antes de que la transacción sea completada (observa que hemos ejecutado <code>SET AUTOCOMMIT = 0</code>). Para simular que perdemos la conexión desde <em>MySQL Workbench</em> hay que cerrar la pestaña de conexión con el servidor. Si estás conectado al servidor desde la consola de MySQL solo tienes que ejecutar el comando <code>EXIT</code>.</p>
+            <p>Volvemos a conectar con el servidor y ejecutamos las siguientes instrucciones:</p>
+            <pre><code>USE test;
+
+-- ¿Qué devolverá esta consulta? Justifique su respuesta.
+SELECT *
+FROM producto;</code></pre>
+          </div>
+
+          <div class="exercise-item" id="b3-ej-2">
+            <p><strong>Ejercicio 2.</strong> Ejecuta las siguientes instrucciones y resuelve las cuestiones que se plantean en cada paso.</p>
+            <pre><code>SET AUTOCOMMIT = 1;
+SELECT @@AUTOCOMMIT;
+
+DROP DATABASE IF EXISTS test;
+CREATE DATABASE test CHARACTER SET utf8mb4;
+USE test;
+
+CREATE TABLE producto (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  precio DOUBLE
+);
+
+INSERT INTO producto (id, nombre) VALUES (1, 'Primero');
+INSERT INTO producto (id, nombre) VALUES (2, 'Segundo');
+INSERT INTO producto (id, nombre) VALUES (3, 'Tercero');
+
+-- 1. ¿Qué devolverá esta consulta?
+SELECT *
+FROM producto;
+
+-- 2. Vamos a intentar deshacer la transacción actual.
+ROLLBACK;
+
+-- 3. ¿Qué devolverá esta consulta? Justifique su respuesta.
+SELECT *
+FROM producto;
+
+-- 4. Ejecutamos la siguiente transacción.
+START TRANSACTION;
+INSERT INTO producto (id, nombre) VALUES (4, 'Cuarto');
+SELECT * FROM producto;
+ROLLBACK;
+
+-- 5. ¿Qué devolverá esta consulta? Justifique su respuesta.
+SELECT * FROM producto;
+
+-- 6. Ejecutamos la siguiente transacción.
+INSERT INTO producto (id, nombre) VALUES (5, 'Quinto');
+ROLLBACK;
+
+-- 7. ¿Qué devolverá esta consulta? Justifique su respuesta.
+SELECT * FROM producto;
+
+-- 8. Desactivamos el modo AUTOCOMMIT y borramos el contenido de la tabla.
+SET AUTOCOMMIT = 0;
+SELECT @@AUTOCOMMIT;
+
+DELETE FROM producto WHERE id &gt; 0;
+
+-- 9. Comprobamos que la tabla está vacía.
+SELECT * FROM producto;
+
+-- 10. Insertamos dos filas nuevas.
+INSERT INTO producto (id, nombre) VALUES (6, 'Sexto');
+INSERT INTO producto (id, nombre) VALUES (7, 'Séptimo');
+SELECT * FROM producto;
+
+-- 11. Hacemos un ROLLBACK.
+ROLLBACK;
+
+-- 12. ¿Qué devolverá esta consulta? Justifique su respuesta.
+SELECT * FROM producto;
+
+-- 13. Ejecutamos la siguiente transacción.
+SET AUTOCOMMIT = 0;
+START TRANSACTION;
+CREATE TABLE fabricante (id INT UNSIGNED);
+INSERT INTO fabricante (id) VALUES (1);
+SELECT * FROM fabricante;
+ROLLBACK;
+
+-- 14. ¿Se puede hacer ROLLBACK de instrucciones de tipo DDL (CREATE, ALTER, DROP, RENAME y TRUNCATE)?</code></pre>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><strong>Nota:</strong> Todos los ejercicios se resolverán y corregirán en clase, pero únicamente se entregarán a través de la plataforma aquellos que se indiquen expresamente. Recuerda justificar razonadamente tus respuestas en el apartado de transacciones y probar cada bloque en MySQL.</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p class="footer-text">Curso 2026/2027</p>
+    </div>
+  </footer>
+</body>
+
+</html>

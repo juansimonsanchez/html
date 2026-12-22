@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GBD - UT8 Actividades de Clase</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>GBD &ndash; UT8 Actividades de clase</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Descargar PDF" aria-label="Descargar PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación por bloques temáticos" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Inicio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section>
+      <header id="a5">
+        <h1 class="title" id="ut8-programacion-de-bases-de-datos">
+          <span id="a6" class="anchor"></span><br>
+          <br>
+          <strong>UT8 TAREA. PROGRAMACIÓN DE BASES DE DATOS EN MYSQL</strong>
+        </h1>
+      </header>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-1">
+        <summary class="summary-title">Ficha Técnica</summary>
+        <div class="box-card">
+          <h3 id="ficha-tecnica">FICHA TÉCNICA</h3>
+          <div class="table-wrapper">
+            <table>
+              <tbody>
+                <tr class="header">
+                  <td><strong>Unidad de Trabajo</strong></td>
+                  <td>UT8: Programación de bases de datos (Procedimientos, funciones, cursores y triggers)</td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Resultado de Aprendizaje Asociado</strong></td>
+                  <td><strong>RA5:</strong> Actualiza e inserta información en las bases de datos empleando DML, guiones y entornos de gestión.</td>
+                </tr>
+                <tr class="header">
+                  <td><strong>Criterios de Evaluación</strong></td>
+                  <td>
+                    <p><strong>CE5.a:</strong> Identificación de las herramientas y sentencias de edición de datos.</p>
+                    <p><strong>CE5.b:</strong> Operaciones directas de inserción, modificación y borrado de registros.</p>
+                    <p><strong>CE5.c:</strong> Carga e inserción masiva a partir de conjuntos de resultados de consultas.</p>
+                    <p><strong>CE5.d:</strong> Garantía y preservación de la integridad semántica de la información.</p>
+                    <p><strong>CE5.e:</strong> Desarrollo de guiones de automatización de sentencias secuenciales.</p>
+                    <p><strong>CE5.f:</strong> Comprensión y aplicación del procesamiento de transacciones.</p>
+                    <p><strong>CE5.g:</strong> Ejecución de retrocesos y reversión total/parcial de transacciones.</p>
+                    <p><strong>CE5.h:</strong> Análisis del impacto de las políticas de bloqueo en accesos concurrentes.</p>
+                  </td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Tiempo Estimado</strong></td>
+                  <td>12 horas prácticas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-2">
+        <summary class="summary-title">Actividades de clase <a class="headerlink" href="#actividades-de-clase" title="Enlace permanente">¶</a></summary>
+
+        <article class="box-card">
+          <h1 id="actividades-de-clase">Actividades de clase</h1>
+          <nav id="a8" class="contents-panel" aria-label="Índice de apartados">
+            <h2 id="indice-de-apartados" class="heading-compact">Índice de apartados</h2>
+            <ul class="list-compact">
+              <li><a href="#bloque-1-plantillas-sintaxis" class="link-primary">1. Primeros pasos: estructura de procedimientos, funciones y triggers</a></li>
+              <li><a href="#bloque-2-procedimientos-sin-sql" class="link-primary">2. Procedimientos sin sentencias SQL</a></li>
+              <li><a href="#bloque-3-funciones-sin-sql" class="link-primary">3. Funciones sin sentencias SQL</a></li>
+              <li><a href="#bloque-4-bucles-y-tablas" class="link-primary">4. Estructuras iterativas y tablas auxiliares (BD <code>procedimientos</code>)</a></li>
+              <li>
+                <a href="#bloque-5-rutinas-con-sql" class="link-primary">5. Procedimientos y funciones con sentencias SQL</a>
+                <ul class="list-compact-nested">
+                  <li><a href="#b5-tienda" class="link-muted">5.1 Funciones sobre la BD <code>tienda</code></a></li>
+                  <li><a href="#b5-jardineria" class="link-muted">5.2 Procedimientos y funciones sobre la BD <code>jardineria</code></a></li>
+                  <li><a href="#b5-usuarios" class="link-muted">5.3 Gestión y validación de usuarios</a></li>
+                  <li><a href="#b5-alumnos" class="link-muted">5.4 Gestión de edades y fechas en <code>alumnos</code></a></li>
+                </ul>
+              </li>
+              <li><a href="#bloque-6-analisis-flujo-handlers" class="link-primary">6. Análisis de código y manejo de errores (<code>HANDLER</code>)</a></li>
+              <li><a href="#bloque-7-cursores" class="link-primary">7. Cursores</a></li>
+              <li><a href="#bloque-8-triggers" class="link-primary">8. Disparadores (<code>TRIGGER</code>)</a></li>
+            </ul>
+          </nav>
+
+          <p><strong>TODOS los ejercicios se resolverán y corregirán en clase, pero únicamente se entregarán a través de la plataforma aquellos que se indiquen expresamente.</strong></p>
+
+          <h2 id="bloque-1-plantillas-sintaxis">1. Primeros pasos: estructura de procedimientos, funciones y triggers</h2>
+          <p><em>Escribe el esqueleto (cabecera, delimitadores y bloque <code>BEGIN ... END</code>) de cada una de las siguientes rutinas y disparadores:</em></p>
+          <div class="exercise-item">
+            <ol>
+              <li>Procedimiento sin parámetros de entrada ni de salida.</li>
+              <li>Procedimiento con dos parámetros de entrada y uno de salida.</li>
+              <li>Procedimiento con un parámetro de entrada y salida (<code>INOUT</code>).</li>
+              <li>Procedimiento con tres parámetros de entrada y salida.</li>
+              <li>Función con un parámetro de entrada.</li>
+              <li>Función con dos parámetros de entrada.</li>
+              <li>Trigger para la tabla <code>alumno</code> que se ejecute antes de insertar un registro.</li>
+              <li>Trigger para la tabla <code>alumno</code> que se ejecute después de borrar un registro.</li>
+              <li>Trigger para la tabla <code>alumno</code> que se ejecute antes de modificar un registro.</li>
+              <li>Indica si es posible crear en MySQL un único trigger que se ejecute antes de cualquier operación de manipulación de datos y justifica tu respuesta.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="box-card">
+          <h2 id="bloque-2-procedimientos-sin-sql">2. Procedimientos sin sentencias SQL</h2>
+          <p><em>En los ejercicios de repaso, nombra los procedimientos y funciones como <code>ejercicio_x</code> (siendo <code>x</code> el número del ejercicio) e incluye las sentencias necesarias para probar su funcionamiento.</em></p>
+
+          <div class="exercise-item">
+            <ol>
+              <li>Escribe un procedimiento que no tenga ningún parámetro de entrada ni de salida y que muestre el texto <code>¡Hola mundo!</code>.</li>
+              <li>Crea un procedimiento simple que muestre por pantalla el texto <code>"Esto es un ejemplo de procedimiento"</code> (donde la cabecera de la columna sea <code>mensaje</code>).</li>
+              <li>Crea un procedimiento donde se declaren tres variables internas: una de tipo entero con valor <code>1</code>, otra de tipo <code>VARCHAR(10)</code> con valor nulo por defecto y otra de tipo <code>DECIMAL(4,2)</code>. Dentro del procedimiento, modifica el valor de la variable entera (realizando una operación matemática), la variable de tipo texto (concatenando un texto), realiza alguna operación matemática con las variables y muestra los resultados en un <code>SELECT</code>.</li>
+              <li>Crea un procedimiento que modifique un parámetro variable y muestre el valor de dicha variable tanto dentro del procedimiento como fuera de él. El parámetro será tanto de entrada como de salida (<code>INOUT</code>).</li>
+              <li>Escribe un procedimiento que reciba un número real de entrada y muestre un mensaje indicando si el número es positivo, negativo o cero.</li>
+              <li>Modifica el procedimiento anterior para que tenga un parámetro de entrada (número real) y un parámetro de salida (cadena de caracteres indicando si es positivo, negativo o cero).</li>
+              <li>Escribe un procedimiento que reciba un número real de entrada, que representa el valor de la nota de un alumno, y muestre un mensaje indicando qué nota ha obtenido teniendo en cuenta las siguientes condiciones:
+                <ul>
+                  <li><code>[0, 5)</code> = Insuficiente</li>
+                  <li><code>[5, 6)</code> = Aprobado</li>
+                  <li><code>[6, 7)</code> = Bien</li>
+                  <li><code>[7, 9)</code> = Notable</li>
+                  <li><code>[9, 10]</code> = Sobresaliente</li>
+                  <li>En cualquier otro caso la nota no será válida.</li>
+                </ul>
+              </li>
+              <li>Modifica el procedimiento anterior para que devuelva el texto mediante un parámetro de salida.</li>
+              <li>Resuelve el procedimiento diseñado en el ejercicio anterior haciendo uso de la estructura de control <code>CASE</code>.</li>
+              <li>Escribe un procedimiento que reciba como parámetro de entrada un valor numérico que represente un día de la semana y que devuelva una cadena de caracteres con el nombre del día correspondiente (por ejemplo, para <code>1</code> devolverá <code>lunes</code>). Resuélvelo usando <code>IF</code>.</li>
+              <li>Resuelve el procedimiento anterior haciendo uso de la estructura de control <code>CASE</code>.</li>
+              <li>Crea un procedimiento que reciba dos parámetros: uno de tipo entero y otro de tipo fecha. Dentro del procedimiento, incrementa la fecha tantos días como los indicados por el entero y devuelve dicho valor por un tercer parámetro de salida.</li>
+              <li>Crea un procedimiento que use la estructura <code>CASE ... WHEN</code> para comprobar si la fecha pasada como parámetro corresponde a una persona mayor de edad o no, mostrando un mensaje de salida.</li>
+              <li>Crea un procedimiento que, pasándole un número, muestre un <code>SELECT</code> para cada número comprendido entre el número y <code>1</code>. Si el número es <code>0</code> o negativo no mostrará nada. Implementa tres versiones: usando <code>LOOP</code>, <code>WHILE</code> y <code>REPEAT</code>.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="box-card">
+          <h2 id="bloque-3-funciones-sin-sql">3. Funciones sin sentencias SQL</h2>
+          <div class="exercise-item">
+            <ol>
+              <li>Escribe una función que reciba un número entero de entrada y devuelva <code>TRUE</code> si el número es par o <code>FALSE</code> en caso contrario.</li>
+              <li>Realiza una función que realice lo mismo que el ejercicio 12 del bloque anterior (incrementar una fecha en un número entero de días), sin tercer parámetro, devolviendo el cálculo.</li>
+              <li>Crea una función que reciba una cantidad de euros y el IVA a aplicar, y devuelva la cantidad más el IVA correspondiente.</li>
+              <li>Escribe una función que devuelva el valor de la hipotenusa de un triángulo a partir de los valores de sus catetos.</li>
+              <li>Escribe una función que devuelva el valor del área de un círculo a partir del valor del radio recibido como parámetro de entrada.</li>
+              <li>Escribe una función que reciba tres números reales como parámetros de entrada y devuelva el mayor de los tres.</li>
+              <li>Escribe una función que reciba como parámetro de entrada un valor numérico que represente un día de la semana y devuelva una cadena de caracteres con el nombre del día correspondiente (por ejemplo, para <code>1</code> devolverá <code>lunes</code>).</li>
+              <li>Escribe una función que devuelva como salida el número de años que han transcurrido entre dos fechas que se reciben como parámetros de entrada. Por ejemplo, para <code>2018-01-01</code> y <code>2008-01-01</code> deberá devolver <code>10</code>. <em>Ayuda: puedes usar <code>DATEDIFF</code> y <code>TRUNCATE</code>.</em></li>
+              <li>Escribe una función que reciba una cadena de entrada y devuelva la misma cadena pero sin acentos, reemplazando todas las vocales acentuadas por la misma vocal sin acento (por ejemplo, <code>María</code> &rarr; <code>Maria</code>).</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="box-card">
+          <h2 id="bloque-4-bucles-y-tablas">4. Estructuras iterativas y tablas auxiliares (BD <code>procedimientos</code>)</h2>
+          <div class="exercise-item">
+            <p><strong>Ejercicio 1.</strong> Crea una base de datos llamada <code>procedimientos</code> que contenga una tabla llamada <code>cuadrados</code> con dos columnas de tipo <code>INT UNSIGNED</code>: <code>número</code> y <code>cuadrado</code>.</p>
+            <p>Crea un procedimiento llamado <code>calcular_cuadrados</code> que reciba un parámetro de entrada <code>tope</code> (<code>INT UNSIGNED</code>) y calcule los cuadrados de los primeros números naturales hasta <code>tope</code>, almacenándolos en <code>cuadrados</code>. Antes de insertar los nuevos valores debe eliminar el contenido actual de la tabla.</p>
+            <p>Resuelve el procedimiento usando: <strong>a)</strong> bucle <code>WHILE</code>, <strong>b)</strong> bucle <code>REPEAT</code>, <strong>c)</strong> bucle <code>LOOP</code>.</p>
+          </div>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 2.</strong> En la base de datos <code>procedimientos</code>, crea una tabla llamada <code>ejercicio</code> con una única columna llamada <code>número</code> (<code>INT UNSIGNED</code>).</p>
+            <p>Crea un procedimiento llamado <code>calcular_numeros</code> que reciba un parámetro <code>valor_inicial</code> (<code>INT UNSIGNED</code>) y almacene en <code>ejercicio</code> toda la secuencia desde <code>valor_inicial</code> hasta <code>1</code>, eliminando previamente el contenido actual de la tabla.</p>
+            <p>Resuelve el procedimiento usando: <strong>a)</strong> bucle <code>WHILE</code>, <strong>b)</strong> bucle <code>REPEAT</code>, <strong>c)</strong> bucle <code>LOOP</code>.</p>
+          </div>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 3.</strong> En la base de datos <code>procedimientos</code>, crea las tablas <code>pares</code> e <code>impares</code>, ambas con una única columna llamada <code>número</code> (<code>INT UNSIGNED</code>).</p>
+            <p>Crea un procedimiento llamado <code>calcular_pares_impares</code> que reciba un parámetro <code>tope</code> (<code>INT UNSIGNED</code>) y almacene los números pares e impares comprendidos entre <code>1</code> y <code>tope</code> en sus respectivas tablas, borrando previamente el contenido actual de ambas.</p>
+            <p>Resuelve el procedimiento usando: <strong>a)</strong> bucle <code>WHILE</code>, <strong>b)</strong> bucle <code>REPEAT</code>, <strong>c)</strong> bucle <code>LOOP</code>.</p>
+          </div>
+        </article>
+
+        <article class="box-card">
+          <h2 id="bloque-5-rutinas-con-sql">5. Procedimientos y funciones con sentencias SQL</h2>
+
+          <h3 id="b5-tienda">5.1 Funciones sobre la BD <code>tienda</code></h3>
+          <div class="exercise-item">
+            <ol>
+              <li>Escribe una función que devuelva el número total de productos que hay en la tabla <code>producto</code>.</li>
+              <li>Escribe una función que devuelva el valor medio del precio de los productos de un determinado fabricante recibido por su nombre como parámetro de entrada.</li>
+              <li>Escribe una función que devuelva el valor máximo del precio de los productos de un determinado fabricante recibido por su nombre como parámetro de entrada.</li>
+              <li>Escribe una función que devuelva el valor mínimo del precio de los productos de un determinado fabricante recibido por su nombre como parámetro de entrada.</li>
+            </ol>
+          </div>
+
+          <h3 id="b5-jardineria">5.2 Procedimientos y funciones sobre la BD <code>jardineria</code></h3>
+          <div class="exercise-item">
+            <ol>
+              <li>Escribe un procedimiento que reciba el nombre de un país como parámetro de entrada y realice una consulta sobre la tabla <code>cliente</code> para obtener todos los clientes de ese país.</li>
+              <li>Escribe un procedimiento llamado <code>obtener_numero_empleados</code> que reciba el código de una oficina y devuelva el número de empleados que tiene. Incluye la sentencia de llamada para comprobarlo.</li>
+              <li>Escribe un procedimiento que reciba como parámetro de entrada una forma de pago (<code>PayPal</code>, <code>Transferencia</code>, etc.) y devuelva como salida el pago de máximo valor realizado para esa forma de pago.</li>
+              <li>Escribe un procedimiento que reciba una forma de pago como parámetro de entrada y devuelva como salida: el pago de máximo valor, el pago de mínimo valor, el valor medio de los pagos, la suma de todos los pagos y el número de pagos realizados para esa forma de pago.</li>
+              <li>Escribe una función llamada <code>cantidad_total_de_productos_vendidos</code> que reciba el código de un producto y devuelva la cantidad total de unidades vendidas de ese producto. Incluye una llamada de comprobación.</li>
+              <li>Crea la función <code>calcular_precio_total_pedido</code>:
+                <ul>
+                  <li><strong>Entrada:</strong> <code>codigo_pedido</code> (<code>INT</code>).</li>
+                  <li><strong>Salida:</strong> precio total del pedido (<code>FLOAT</code>), teniendo en cuenta varios productos y cantidades.</li>
+                </ul>
+              </li>
+              <li>Crea la función <code>calcular_suma_pedidos_cliente</code>:
+                <ul>
+                  <li><strong>Entrada:</strong> <code>codigo_cliente</code> (<code>INT</code>).</li>
+                  <li><strong>Salida:</strong> suma total de todos los pedidos realizados por el cliente (<code>FLOAT</code>), reutilizando <code>calcular_precio_total_pedido</code>.</li>
+                </ul>
+              </li>
+              <li>Crea la función <code>calcular_suma_pagos_cliente</code>:
+                <ul>
+                  <li><strong>Entrada:</strong> <code>codigo_cliente</code> (<code>INT</code>).</li>
+                  <li><strong>Salida:</strong> suma total de todos los pagos realizados por ese cliente (<code>FLOAT</code>).</li>
+                </ul>
+              </li>
+              <li>Crea el procedimiento <code>calcular_pagos_pendientes</code> que calcule los pagos pendientes de todos los clientes (cuando la suma total de pedidos sea mayor que la suma total de pagos) e inserte en una tabla <code>clientes_con_pagos_pendientes</code> las columnas: <code>id_cliente</code>, <code>suma_total_pedidos</code>, <code>suma_total_pagos</code> y <code>pendiente_de_pago</code>.</li>
+            </ol>
+          </div>
+
+          <h3 id="b5-usuarios">5.3 Gestión y validación de usuarios</h3>
+          <div class="exercise-item">
+            <ol>
+              <li>Crea una tabla llamada <code>usuarios</code> que almacene varios usuarios y sus contraseñas.</li>
+              <li>Crea un procedimiento que reciba dos parámetros de entrada (<code>usuario</code> y <code>password</code>) e inserte un nuevo usuario. Comprueba que el usuario tiene entre 3 y 8 caracteres y el password mínimo 8 caracteres; si no cumple esas condiciones, muestra un mensaje de error.</li>
+              <li>Crea un procedimiento que reciba <code>usuario</code> y <code>password</code> y verifique si existe dicho usuario con esa contraseña. Muestra mediante <code>SELECT</code> mensajes diferenciados si no existe el usuario, si la contraseña no coincide o si todo es correcto.</li>
+              <li>Modifica el procedimiento anterior para que el mensaje sea un parámetro de salida (<code>OUT</code>).</li>
+              <li>Crea una función equivalente que devuelva dicho mensaje.</li>
+            </ol>
+          </div>
+
+          <h3 id="b5-alumnos">5.4 Gestión de edades y fechas en <code>alumnos</code></h3>
+          <div class="exercise-item">
+            <ol>
+              <li>Crea una función que calcule la edad a partir de la fecha de nacimiento (ayuda: usa <code>TIMESTAMPDIFF(YEAR, fecha_nac, CURDATE())</code>). Incluye una sentencia para probarla.</li>
+              <li>Crea un procedimiento para insertar un alumno nuevo, calculando automáticamente la edad a partir de la fecha de nacimiento. Tendrá tantos parámetros de entrada como campos tenga la tabla. Incluye una sentencia para probarlo.</li>
+              <li>Crea un procedimiento al que se le pase un valor numérico correspondiente a un año y devuelva la fecha más pequeña y la fecha mayor de los nacidos dicho año. Incluye las sentencias necesarias para probarlo.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="box-card">
+          <h2 id="bloque-6-analisis-flujo-handlers">6. Análisis de código y manejo de errores (<code>HANDLER</code>)</h2>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 1.</strong> Teniendo en cuenta el significado de los siguientes códigos de error:</p>
+            <ul>
+              <li><code>Error 1036 (ER_OPEN_AS_READONLY)</code>: Table &lsquo;%s&rsquo; is read only.</li>
+              <li><code>Error 1062 (ER_DUP_ENTRY)</code>: Duplicate entry &lsquo;%s&rsquo; for key %d.</li>
+            </ul>
+            <pre><code>-- Paso 1
+CREATE TABLE t (s1 INT, PRIMARY KEY (s1));
+
+-- Paso 2
+DELIMITER $$
+CREATE PROCEDURE handlerexam(IN a INT, IN b INT, IN c INT, OUT x INT)
+BEGIN
+  DECLARE EXIT HANDLER FOR 1036 SET x = 10;
+  DECLARE EXIT HANDLER FOR 1062 SET x = 30;
+  SET x = 1;
+  INSERT INTO t VALUES (a);
+  SET x = 2;
+  INSERT INTO t VALUES (b);
+  SET x = 3;
+  INSERT INTO t VALUES (c);
+  SET x = 4;
+END$$
+DELIMITER ;</code></pre>
+            <p>¿Qué devolvería la última sentencia <code>SELECT @x</code> en cada caso? Justifica tu respuesta.</p>
+            <pre><code>-- a)
+CALL handlerexam(1, 2, 3, @x);
+SELECT @x;
+
+-- b)
+CALL handlerexam(1, 2, 1, @x);
+SELECT @x;</code></pre>
+          </div>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 2.</strong> Dado el siguiente procedimiento:</p>
+            <pre><code>-- Paso 1
+CREATE TABLE t (s1 INT, PRIMARY KEY (s1));
+
+-- Paso 2
+DELIMITER $$
+CREATE PROCEDURE test(IN a INT, OUT b INT)
+BEGIN
+  SET b = 0;
+  WHILE a &gt; b DO
+    SET b = b + 1;
+    IF b != 2 THEN
+      INSERT INTO t VALUES (b);
+    END IF;
+  END WHILE;
+END$$
+DELIMITER ;</code></pre>
+            <p>¿Qué valores tendría la tabla <code>t</code> y qué valor devuelve <code>SELECT @value</code> en cada caso? Justifica tu respuesta.</p>
+            <pre><code>-- a)
+CALL test(-10, @value);
+SELECT @value;
+
+-- b)
+CALL test(10, @value);
+SELECT @value;</code></pre>
+          </div>
+        </article>
+
+        <article class="box-card">
+          <h2 id="bloque-7-cursores">7. Cursores</h2>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 1 (BD <code>test</code> &ndash; tabla <code>alumnos</code>).</strong> Realiza los siguientes apartados de forma incremental:</p>
+            <ol>
+              <li>Crea una base de datos llamada <code>test</code>, una tabla llamada <code>alumnos</code> y 4 sentencias de inserción para inicializar la tabla. La tabla <code>alumnos</code> tendrá las columnas:
+                <ul>
+                  <li><code>id</code> (entero sin signo y clave primaria)</li>
+                  <li><code>nombre</code> (cadena de caracteres)</li>
+                  <li><code>apellido1</code> (cadena de caracteres)</li>
+                  <li><code>apellido2</code> (cadena de caracteres)</li>
+                  <li><code>fecha_nacimiento</code> (fecha)</li>
+                </ul>
+              </li>
+              <li>Modifica la tabla <code>alumnos</code> para añadir la columna <code>edad</code>, que será un valor calculado a partir de <code>fecha_nacimiento</code>.</li>
+              <li>Escribe una función llamada <code>calcular_edad</code> que reciba una fecha y devuelva el número de años transcurridos hasta la fecha actual.</li>
+              <li>Escribe un procedimiento llamado <code>actualizar_columna_edad</code> que recorra todos los registros de <code>alumnos</code> mediante un cursor, calcule la edad utilizando <code>calcular_edad</code> y actualice la columna <code>edad</code> si no es correcta.</li>
+              <li>Modifica la tabla <code>alumnos</code> para añadir la columna <code>email</code>.</li>
+              <li>Escribe un procedimiento llamado <code>crear_email</code> con parámetros de entrada (<code>nombre</code>, <code>apellido1</code>, <code>apellido2</code>, <code>dominio</code>) y parámetro de salida (<code>email</code>) que genere la dirección con el formato:
+                <ul>
+                  <li>El primer carácter de <code>nombre</code>.</li>
+                  <li>Los tres primeros caracteres de <code>apellido1</code>.</li>
+                  <li>Los tres primeros caracteres de <code>apellido2</code>.</li>
+                  <li>El carácter <code>@</code> seguido de <code>dominio</code>.</li>
+                </ul>
+              </li>
+              <li>Escribe un procedimiento llamado <code>actualizar_columna_email</code> que recorra todos los alumnos con un cursor y actualice la columna <code>email</code> haciendo uso de <code>crear_email</code>.</li>
+              <li>Escribe un procedimiento llamado <code>crear_lista_emails_alumnos</code> que devuelva la lista de emails de la tabla <code>alumnos</code> separados por punto y coma (ejemplo: <code>juan@iescelia.org;maria@iescelia.org;pepe@iescelia.org;lucia@iescelia.org</code>).</li>
+            </ol>
+          </div>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 2 (BD <code>jardineria</code> &ndash; <code>productos_vendidos</code>).</strong> Crea una tabla <code>productos_vendidos</code> con las columnas: <code>id</code> (entero sin signo, <code>AUTO_INCREMENT</code> y <code>PK</code>), <code>codigo_producto</code> (cadena de caracteres) y <code>cantidad_total</code> (entero).</p>
+            <p>Escribe un procedimiento llamado <code>estadisticas_productos_vendidos</code> que realice las siguientes acciones:</p>
+            <ul>
+              <li>Borre el contenido de la tabla <code>productos_vendidos</code>.</li>
+              <li>Recorra cada producto de la tabla <code>producto</code> mediante un cursor.</li>
+              <li>Calcule la cantidad total de unidades vendidas utilizando la función <code>cantidad_total_de_productos_vendidos</code>.</li>
+              <li>Inserte en <code>productos_vendidos</code> el código de producto y la cantidad total de unidades vendidas.</li>
+            </ul>
+          </div>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 3 (BD <code>jardineria</code> &ndash; <code>producto_venta</code>).</strong></p>
+            <ol>
+              <li>Crea en la base de datos <code>jardineria</code> una tabla llamada <code>producto_venta</code> con el identificador de producto y el precio de venta.</li>
+              <li>Crea un procedimiento llamado <code>productos_menores</code> al que se le pasará un valor de precio. Borrará previamente todos los datos de <code>producto_venta</code>, recorrerá con un cursor la tabla <code>producto</code> y almacenará aquellos productos con un <code>precio_venta</code> menor que el indicado en el parámetro.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="box-card">
+          <h2 id="bloque-8-triggers">8. Disparadores (<code>TRIGGER</code>)</h2>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 1 (BD <code>StarWars</code>).</strong> Crea una base de datos llamada <code>StarWars</code> y resuelve:</p>
+            <ol>
+              <li>Crea una tabla <code>Personajes</code> con los campos <code>Nombre</code> y <code>Planeta_Natal</code>. Implementa un trigger que, al insertar un nuevo personaje, verifique si el planeta natal pertenece a un conjunto conocido; si no, establezca automáticamente <code>"Desconocido"</code>.</li>
+              <li>Agrega una tabla <code>Naves_Espaciales</code> con los campos <code>Nombre</code>, <code>Tipo</code> y <code>Clasificacion</code>. Crea un trigger que, al insertar una nueva nave, asigne automáticamente <code>"Combatiente"</code> si su tipo es <code>"Nave de Combate"</code>, o <code>"Transporte"</code> en caso contrario.</li>
+              <li>En <code>Personajes</code>, agrega el campo <code>Puntos_Habilidad</code>. Diseña un trigger que, al insertar un nuevo personaje, asigne automáticamente un número aleatorio de puntos de habilidad entre 1 y 10.</li>
+              <li>Añade a <code>Personajes</code> el campo <code>Rango_Jedi</code>. Implementa un trigger que, al actualizar los puntos de habilidad de un personaje, actualice su rango Jedi según los umbrales (por ejemplo, si supera 15 pasa a <code>"Caballero"</code> y si supera 30 a <code>"Maestro"</code>).</li>
+            </ol>
+          </div>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 2 (BD <code>jardineria</code> &ndash; notificaciones de pagos).</strong> Crea una tabla llamada <code>notificaciones</code> con las columnas:</p>
+            <ul>
+              <li><code>id</code> (entero sin signo, <code>AUTO_INCREMENT</code> y <code>PK</code>)</li>
+              <li><code>fecha_hora</code> (marca de tiempo con el instante del pago)</li>
+              <li><code>total</code> (valor del pago, real)</li>
+              <li><code>codigo_cliente</code> (código del cliente, entero)</li>
+            </ul>
+            <p>Escribe un trigger llamado <code>trigger_notificar_pago</code> que se ejecute sobre la tabla <code>pago</code> después de cada inserción y registre el pago en <code>notificaciones</code>. Incluye sentencias SQL para comprobar su funcionamiento.</p>
+          </div>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 3 (BD <code>jardineria</code> &ndash; actualización de productos menores).</strong> Crea un disparador sobre la tabla <code>producto</code> para que, después de insertar un nuevo producto, se llame al procedimiento <code>productos_menores</code> (del Bloque 7) pasándole el valor medio de los precios de venta.</p>
+          </div>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 4 (BD <code>test</code> &ndash; validación de fechas en <code>alumnos</code>).</strong></p>
+            <ol>
+              <li>Crea un disparador para que, al insertar un nuevo alumno, si no se introduce la fecha de nacimiento o la fecha es posterior a la actual, se genere un error.</li>
+              <li>Crea un disparador para que, al modificar los datos de un alumno, si la fecha de nacimiento es nula o posterior a la actual, se genere un error.</li>
+            </ol>
+          </div>
+
+          <div class="exercise-item">
+            <p><strong>Ejercicio 5 (BD <code>test</code> &ndash; automatización de emails y auditoría en <code>alumnos</code>).</strong> Sobre la tabla <code>alumnos</code> (<code>id</code>, <code>nombre</code>, <code>apellido1</code>, <code>apellido2</code>, <code>email</code>) y reutilizando el procedimiento <code>crear_email</code>:</p>
+            <ol>
+              <li>Escribe el trigger <code>trigger_crear_email_before_insert</code> (<code>BEFORE INSERT</code> en <code>alumnos</code>): si el nuevo <code>email</code> es <code>NULL</code>, lo generará automáticamente usando <code>crear_email</code>; en caso contrario, mantendrá el valor proporcionado.</li>
+              <li>Añade el trigger <code>trigger_guardar_email_after_update</code> (<code>AFTER UPDATE</code> en <code>alumnos</code>): cada vez que un alumno modifique su email, insertará un registro en <code>log_cambios_email</code> con las columnas <code>id</code> (PK autonumérico), <code>id_alumno</code>, <code>fecha_hora</code>, <code>old_email</code> y <code>new_email</code>.</li>
+              <li>Añade el trigger <code>trigger_guardar_alumnos_eliminados</code> (<code>AFTER DELETE</code> en <code>alumnos</code>): cada vez que se elimine un alumno, insertará un registro en <code>log_alumnos_eliminados</code> con las columnas <code>id</code> (PK autonumérico), <code>id_alumno</code>, <code>fecha_hora</code>, <code>nombre</code>, <code>apellido1</code>, <code>apellido2</code> y <code>email</code>.</li>
+            </ol>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><strong>Nota:</strong> Todos los ejercicios se resolverán y corregirán en clase, pero únicamente se entregarán a través de la plataforma aquellos que se indiquen expresamente. Recuerda probar todos los procedimientos, funciones, cursores y triggers en MySQL y documentar los casos de prueba utilizados.</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p class="footer-text">Curso 2026/2027</p>
+    </div>
+  </footer>
+</body>
+
+</html>

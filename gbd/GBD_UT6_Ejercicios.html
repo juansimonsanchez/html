@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GBD - UT6 Actividades de Clase</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>GBD &ndash; UT6 Actividades de clase</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Descargar PDF" aria-label="Descargar PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación por bloques temáticos" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Inicio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section>
+      <header id="a5">
+        <h1 class="title" id="ut6-vistas-e-indices-en-mysql">
+          <span id="a6" class="anchor"></span><br>
+          <br>
+          <strong>UT6 TAREA. VISTAS E ÍNDICES EN MYSQL</strong>
+        </h1>
+      </header>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-1">
+        <summary class="summary-title">Ficha Técnica</summary>
+        <div class="box-card">
+          <h3 id="ficha-tecnica">FICHA TÉCNICA</h3>
+          <div class="table-wrapper">
+            <table>
+              <tbody>
+                <tr class="header">
+                  <td><strong>Unidad de Trabajo</strong></td>
+                  <td>UT6: Vistas e Índices en MySQL (Diseño Físico y Seguridad Lógica)</td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Resultado de Aprendizaje Asociado</strong></td>
+                  <td><strong>RA3:</strong> Lleva a cabo el diseño físico de bases de datos mediante el lenguaje DDL y utilidades gráficas.</td>
+                </tr>
+                <tr class="header">
+                  <td><strong>Criterios de Evaluación</strong></td>
+                  <td>
+                    <p><strong>CE3.a:</strong> Configuración e implementación de las estructuras de almacenamiento físico.</p>
+                    <p><strong>CE3.b:</strong> Creación e inicialización de tablas mediante órdenes de definición.</p>
+                    <p><strong>CE3.c:</strong> Elección idónea de los tipos de datos para cada atributo.</p>
+                    <p><strong>CE3.d:</strong> Establecimiento explícito de los campos clave en las entidades.</p>
+                    <p><strong>CE3.e:</strong> Implementación de las restricciones declaradas en la fase de diseño lógico.</p>
+                    <p><strong>CE3.f:</strong> Validación del esquema implementado frente a datos de prueba.</p>
+                    <p><strong>CE3.g:</strong> Documentación y definición completa del catálogo/diccionario de datos.</p>
+                    <p><strong>CE3.h:</strong> Aplicación práctica y fluida del lenguaje de definición de datos (DDL).</p>
+                  </td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Tiempo Estimado</strong></td>
+                  <td>4 horas prácticas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-2">
+        <summary class="summary-title">Actividades de clase <a class="headerlink" href="#actividades-de-clase" title="Enlace permanente">¶</a></summary>
+
+        <article class="box-card">
+          <h1 id="actividades-de-clase">Actividades de clase</h1>
+          <nav id="a8" class="contents-panel" aria-label="Índice de apartados">
+            <h2 id="indice-de-apartados" class="heading-compact">Índice de apartados</h2>
+            <ul class="list-compact">
+              <li>
+                <a href="#bloque-1-creacion-y-consulta-de-vistas" class="link-primary">1. Creación, consulta y gestión de vistas (BD <code>jardineria</code>)</a>
+                <ul class="list-compact-nested">
+                  <li><a href="#b1-ej-1-2" class="link-muted">Ejercicios 1&ndash;2: Creación de vistas</a></li>
+                  <li><a href="#b1-ej-3-6" class="link-muted">Ejercicios 3&ndash;6: Consultas sobre vistas</a></li>
+                  <li><a href="#b1-ej-7-8" class="link-muted">Ejercicios 7&ndash;8: Modificación y eliminación de vistas</a></li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+
+          <p><strong>TODOS los ejercicios se resolverán y corregirán en clase, pero únicamente se entregarán a través de la plataforma aquellos que se indiquen expresamente.</strong></p>
+
+          <h2 id="bloque-1-creacion-y-consulta-de-vistas">1. Creación, consulta y gestión de vistas (BD <code>jardineria</code>)</h2>
+          <p><em>Realice los siguientes ejercicios utilizando la base de datos <code>jardineria</code>, avanzando desde la creación de vistas hasta su consulta, modificación y eliminación.</em></p>
+
+          <div class="exercise-item" id="b1-ej-1-2">
+            <p><strong>Ejercicio 1.</strong> Escriba una vista que se llame <code>listado_pagos_clientes</code> que muestre un listado donde aparezcan todos los clientes y los pagos que ha realizado cada uno de ellos. La vista deberá tener las siguientes columnas: nombre cliente, nombre y apellidos del contacto concatenados, teléfono, ciudad, país, <code>fecha_pago</code>, total del pago e <code>id</code> de la transacción.</p>
+
+            <p><strong>Ejercicio 2.</strong> Escriba una vista que se llame <code>listado_pedidos_clientes</code> que muestre un listado donde aparezcan todos los clientes y los pedidos que ha realizado cada uno de ellos. La vista debe tener las siguientes columnas: nombre y apellidos del cliente concatenados, teléfono, ciudad, país, código del pedido, fecha del pedido, fecha esperada, fecha de entrega y la cantidad total del pedido, que será la suma del producto de todas las cantidades por el precio de cada unidad que aparecen en cada línea de pedido.</p>
+          </div>
+
+          <div class="exercise-item" id="b1-ej-3-6">
+            <p><strong>Ejercicio 3.</strong> Utilice las vistas que ha creado en los pasos anteriores para devolver un listado de los clientes de la ciudad de <code>Madrid</code> que han realizado pagos.</p>
+
+            <p><strong>Ejercicio 4.</strong> Utilice las vistas que ha creado en los pasos anteriores para devolver un listado de los clientes que todavía no han recibido su pedido.</p>
+
+            <p><strong>Ejercicio 5.</strong> Utilice las vistas que ha creado en los pasos anteriores para calcular el número de pedidos que ha realizado cada uno de los clientes.</p>
+
+            <p><strong>Ejercicio 6.</strong> Utilice las vistas que ha creado en los pasos anteriores para calcular el valor del pedido máximo y mínimo que ha realizado cada cliente.</p>
+          </div>
+
+          <div class="exercise-item" id="b1-ej-7-8">
+            <p><strong>Ejercicio 7.</strong> Modifique el nombre de la vista <code>listado_pagos_clientes</code> y asígnele el nombre <code>listado_de_pagos</code>. Una vez que haya modificado el nombre de la vista, ejecute una consulta utilizando el nuevo nombre para comprobar que sigue funcionando correctamente.</p>
+
+            <p><strong>Ejercicio 8.</strong> Borre las vistas creadas en los ejercicios anteriores.</p>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><strong>Nota:</strong> Todos los ejercicios se resolverán y corregirán en clase, pero únicamente se entregarán a través de la plataforma aquellos que se indiquen expresamente. Recuerda probar todas las sentencias en MySQL y verificar que las columnas, alias y resultados devueltos por cada vista coinciden con lo solicitado.</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p class="footer-text">Curso 2026/2027</p>
+    </div>
+  </footer>
+</body>
+
+</html>
