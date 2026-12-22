@@ -2051,6 +2051,40 @@ body > footer {
 #assist-btn:hover { background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%); }
 #assist-btn svg { width: 28px; height: 28px; }
 
+/* Asistente en GitHub Pages / fuera del servidor del aula */
+#assist-btn.is-remote {
+    background: #475569;
+    opacity: 0.9;
+    cursor: pointer;
+}
+#assist-btn.is-remote:hover {
+    background: #334155;
+    transform: translateY(-2px);
+}
+#assist-panel.is-remote-only {
+    height: auto;
+}
+#assist-panel.is-remote-only #assist-form,
+#assist-panel.is-remote-only #assist-clear {
+    display: none;
+}
+.assist-assistant a.assist-local-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 0.45rem;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+.assist-assistant a.assist-local-link:hover {
+    background: var(--primary-dark);
+}
+
 /* --------------------------------------------------------------------------
    Estilos específicos del proyecto colaborativo
    -------------------------------------------------------------------------- */

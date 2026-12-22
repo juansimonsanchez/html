@@ -1022,9 +1022,20 @@ function descargarPDF() {
    ASISTENTE IA FLOTANTE (vía proxy inverso /api-ia/v1 -> LiteLLM + SGLang)
    ========================================================================== */
 const ASISTENTE_BASE_URL = '/api-ia/v1';
+const ASISTENTE_SCRIPT_BASE_PATH = (() => {
+    const src = document.currentScript?.src;
+    if (!src) return null;
+    try {
+        const pathname = new URL(src).pathname;
+        return pathname.slice(0, pathname.lastIndexOf('/') + 1);
+    } catch {
+        return null;
+    }
+})();
 const ASISTENTE_CONFIG = {
     url: `${ASISTENTE_BASE_URL}/chat/completions`,
     urlEstado: `${ASISTENTE_BASE_URL}/models`, // el proxy del servidor inyecta la Virtual Key
+    urlServidorAula: 'http://172.16.12.102/html',
     modelo: 'gemma-4-chat',       // alias común para Gemma 4 12B (diario) y 26B (--profile 26b)
     intervaloComprobacion: 30000, // ms entre comprobaciones de disponibilidad
     maxCaracteresContexto: 30000, // ~8k tokens, cabe cómodamente en 32k de contexto
@@ -1034,11 +1045,69 @@ const ASISTENTE_CONFIG = {
 
 const asistenteHistorial = [];
 let asistenteDisponible = false;
+let asistenteFueraDelAula = false;
+
+function esServidorAula() {
+    try {
+        return window.location.hostname === new URL(ASISTENTE_CONFIG.urlServidorAula).hostname;
+    } catch {
+        return false;
+    }
+}
+
+function esOrigenSinProxy() {
+    return window.location.protocol === 'file:' || window.location.hostname.endsWith('.github.io');
+}
+
+function obtenerUrlServidorAula() {
+    const baseDestino = ASISTENTE_CONFIG.urlServidorAula.replace(/\/+$/, '');
+    const rutaActual = window.location.pathname;
+    let rutaRelativa;
+
+    if (ASISTENTE_SCRIPT_BASE_PATH && rutaActual.startsWith(ASISTENTE_SCRIPT_BASE_PATH)) {
+        rutaRelativa = rutaActual.slice(ASISTENTE_SCRIPT_BASE_PATH.length);
+    } else if (ASISTENTE_SCRIPT_BASE_PATH && `${rutaActual}/` === ASISTENTE_SCRIPT_BASE_PATH) {
+        rutaRelativa = '';
+    } else {
+        rutaRelativa = rutaActual.replace(/^\/html(?:\/|$)/, '').replace(/^\/+/, '');
+    }
+
+    return `${baseDestino}/${rutaRelativa}${window.location.search}${window.location.hash}`;
+}
+
+function renderizarAvisoServidorAula(panel) {
+    const contenedor = panel.querySelector('#assist-messages');
+    if (!contenedor) return;
+
+    const existente = contenedor.querySelector('.assist-remote-notice');
+    if (existente) {
+        const enlace = existente.querySelector('.assist-local-link');
+        if (enlace) enlace.href = obtenerUrlServidorAula();
+        return;
+    }
+
+    const aviso = document.createElement('div');
+    aviso.className = 'assist-msg assist-assistant assist-remote-notice';
+
+    const p1 = document.createElement('p');
+    p1.textContent = 'El asistente IA solo está disponible desde la red del centro (departamento y aulas).';
+
+    const p2 = document.createElement('p');
+    p2.textContent = 'Si estás en el aula, abre esta misma página en el servidor local:';
+
+    const enlace = document.createElement('a');
+    enlace.className = 'assist-local-link';
+    enlace.href = obtenerUrlServidorAula();
+    enlace.textContent = 'Abrir en el servidor del aula ↗';
+
+    aviso.append(p1, p2, enlace);
+    contenedor.replaceChildren(aviso);
+}
 
 // Comprueba si el proxy del servidor responde y expone el modelo configurado
 async function comprobarAsistente() {
-    if (window.location.protocol === 'file:') {
-        return { ok: false, motivo: 'El asistente solo está disponible en el servidor web del aula' };
+    if (!esServidorAula() && esOrigenSinProxy()) {
+        return { ok: false, fueraDelAula: true, motivo: 'El asistente solo está disponible en el servidor web del aula' };
     }
     const control = new AbortController();
     const temporizador = setTimeout(() => control.abort(), 3000);
@@ -1048,20 +1117,20 @@ async function comprobarAsistente() {
             cache: 'no-store'
         });
         if (resp.status === 404) {
-            return { ok: false, motivo: 'El asistente solo está disponible en el servidor web del aula' };
+            return { ok: false, fueraDelAula: !esServidorAula(), motivo: 'El asistente solo está disponible en el servidor web del aula' };
         }
         if (resp.status === 401 || resp.status === 403) {
-            return { ok: false, motivo: 'Error de autenticación del proxy con el servidor de IA' };
+            return { ok: false, fueraDelAula: false, motivo: 'Error de autenticación del proxy con el servidor de IA' };
         }
-        if (!resp.ok) return { ok: false, motivo: `El servidor de IA respondió con error HTTP ${resp.status}` };
+        if (!resp.ok) return { ok: false, fueraDelAula: false, motivo: `El servidor de IA respondió con error HTTP ${resp.status}` };
         const datos = await resp.json();
         const modelos = (datos.data || []).map(m => m.id);
         if (!modelos.includes(ASISTENTE_CONFIG.modelo)) {
-            return { ok: false, motivo: `El modelo ${ASISTENTE_CONFIG.modelo} no está disponible` };
+            return { ok: false, fueraDelAula: false, motivo: `El modelo ${ASISTENTE_CONFIG.modelo} no está disponible` };
         }
-        return { ok: true };
+        return { ok: true, fueraDelAula: false };
     } catch (err) {
-        return { ok: false, motivo: 'No se puede acceder al asistente IA' };
+        return { ok: false, fueraDelAula: false, motivo: 'No se puede acceder al asistente IA' };
     } finally {
         clearTimeout(temporizador);
     }
@@ -1074,6 +1143,29 @@ async function actualizarEstadoAsistente() {
 
     const estado = await comprobarAsistente();
     asistenteDisponible = estado.ok;
+    asistenteFueraDelAula = Boolean(estado.fueraDelAula);
+
+    if (asistenteFueraDelAula) {
+        btn.classList.remove('is-disabled');
+        btn.classList.add('is-remote');
+        btn.setAttribute('aria-disabled', 'false');
+        btn.title = 'Asistente IA (solo en el aula) — pulsa para abrir esta página en el servidor local';
+        panel.classList.add('is-remote-only');
+        panel.querySelector('#assist-input').disabled = true;
+        panel.querySelector('#assist-send').disabled = true;
+        renderizarAvisoServidorAula(panel);
+        return false;
+    }
+
+    btn.classList.remove('is-remote');
+    panel.classList.remove('is-remote-only');
+    const contenedor = panel.querySelector('#assist-messages');
+    if (contenedor?.querySelector('.assist-remote-notice')) {
+        const saludo = document.createElement('div');
+        saludo.className = 'assist-msg assist-assistant';
+        saludo.textContent = '¡Hola! Solo respondo preguntas sobre el contenido de esta página.';
+        contenedor.replaceChildren(saludo);
+    }
 
     btn.classList.toggle('is-disabled', !estado.ok);
     btn.setAttribute('aria-disabled', String(!estado.ok));
@@ -1136,6 +1228,11 @@ function initAsistente() {
     const form = panel.querySelector('#assist-form');
 
     btn.addEventListener('click', async () => {
+        if (asistenteFueraDelAula) {
+            renderizarAvisoServidorAula(panel);
+            panel.classList.toggle('is-open');
+            return;
+        }
         if (!asistenteDisponible) {
             // Al pulsar estando inhabilitado se vuelve a comprobar por si el servidor ya está en marcha
             btn.classList.add('is-checking');
@@ -1149,10 +1246,12 @@ function initAsistente() {
 
     // Comprobación inicial, periódica y al volver a la pestaña
     actualizarEstadoAsistente();
-    setInterval(actualizarEstadoAsistente, ASISTENTE_CONFIG.intervaloComprobacion);
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) actualizarEstadoAsistente();
-    });
+    if (esServidorAula() || !esOrigenSinProxy()) {
+        setInterval(actualizarEstadoAsistente, ASISTENTE_CONFIG.intervaloComprobacion);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) actualizarEstadoAsistente();
+        });
+    }
 
     panel.querySelector('#assist-clear').addEventListener('click', () => {
         asistenteHistorial.length = 0;
