@@ -1019,7 +1019,7 @@ function descargarPDF() {
 
 
 /* ==========================================================================
-   ASISTENTE IA FLOTANTE (LiteLLM + SGLang en 172.16.0.20)
+   ASISTENTE IA FLOTANTE (LiteLLM + SGLang en 172.16.0.20) ---
    ========================================================================== */
 const ASISTENTE_PLACEHOLDER_KEY = 'sk-REEMPLAZAR-POR-VIRTUAL-KEY';
 const ASISTENTE_BASE_URL = 'http://172.16.0.20:4000/v1';
