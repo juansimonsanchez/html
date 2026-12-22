@@ -1019,15 +1019,12 @@ function descargarPDF() {
 
 
 /* ==========================================================================
-   ASISTENTE IA FLOTANTE (LiteLLM + SGLang en 172.16.0.20) ---
+   ASISTENTE IA FLOTANTE (vía proxy inverso /api-ia/v1 -> LiteLLM + SGLang)
    ========================================================================== */
-const ASISTENTE_PLACEHOLDER_KEY = 'sk-REEMPLAZAR-POR-VIRTUAL-KEY';
-const ASISTENTE_BASE_URL = 'http://172.16.0.20:4000/v1';
+const ASISTENTE_BASE_URL = '/api-ia/v1';
 const ASISTENTE_CONFIG = {
     url: `${ASISTENTE_BASE_URL}/chat/completions`,
-    urlEstado: `${ASISTENTE_BASE_URL}/models`, // comprueba si LiteLLM responde y expone el modelo
-    // Crear una Virtual Key en http://172.16.0.20:4000/ui restringida a gemma-4-chat y con límite de RPM
-    apiKey: 'sk-XgXbkhis0PeggKrRSbUStA',
+    urlEstado: `${ASISTENTE_BASE_URL}/models`, // el proxy del servidor inyecta la Virtual Key
     modelo: 'gemma-4-chat',       // alias común para Gemma 4 12B (diario) y 26B (--profile 26b)
     intervaloComprobacion: 30000, // ms entre comprobaciones de disponibilidad
     maxCaracteresContexto: 30000, // ~8k tokens, cabe cómodamente en 32k de contexto
@@ -1038,38 +1035,33 @@ const ASISTENTE_CONFIG = {
 const asistenteHistorial = [];
 let asistenteDisponible = false;
 
-function cabecerasAsistente(conJson = false) {
-    const cabeceras = {};
-    if (conJson) cabeceras['Content-Type'] = 'application/json';
-    if (ASISTENTE_CONFIG.apiKey) cabeceras['Authorization'] = `Bearer ${ASISTENTE_CONFIG.apiKey}`;
-    return cabeceras;
-}
-
-// Comprueba si LiteLLM responde, acepta la Virtual Key y expone el modelo configurado
+// Comprueba si el proxy del servidor responde y expone el modelo configurado
 async function comprobarAsistente() {
-    if (!ASISTENTE_CONFIG.apiKey || ASISTENTE_CONFIG.apiKey === ASISTENTE_PLACEHOLDER_KEY) {
-        return { ok: false, motivo: 'Configura ASISTENTE_CONFIG.apiKey con una Virtual Key de LiteLLM' };
+    if (window.location.protocol === 'file:') {
+        return { ok: false, motivo: 'El asistente solo está disponible en el servidor web del aula' };
     }
     const control = new AbortController();
     const temporizador = setTimeout(() => control.abort(), 3000);
     try {
         const resp = await fetch(ASISTENTE_CONFIG.urlEstado, {
-            headers: cabecerasAsistente(),
             signal: control.signal,
             cache: 'no-store'
         });
-        if (resp.status === 401 || resp.status === 403) {
-            return { ok: false, motivo: 'Virtual Key de LiteLLM no válida o sin permisos' };
+        if (resp.status === 404) {
+            return { ok: false, motivo: 'El asistente solo está disponible en el servidor web del aula' };
         }
-        if (!resp.ok) return { ok: false, motivo: `LiteLLM respondió con error HTTP ${resp.status}` };
+        if (resp.status === 401 || resp.status === 403) {
+            return { ok: false, motivo: 'Error de autenticación del proxy con el servidor de IA' };
+        }
+        if (!resp.ok) return { ok: false, motivo: `El servidor de IA respondió con error HTTP ${resp.status}` };
         const datos = await resp.json();
         const modelos = (datos.data || []).map(m => m.id);
         if (!modelos.includes(ASISTENTE_CONFIG.modelo)) {
-            return { ok: false, motivo: `El modelo ${ASISTENTE_CONFIG.modelo} no está disponible en LiteLLM` };
+            return { ok: false, motivo: `El modelo ${ASISTENTE_CONFIG.modelo} no está disponible` };
         }
         return { ok: true };
     } catch (err) {
-        return { ok: false, motivo: `No se puede acceder a LiteLLM en ${ASISTENTE_BASE_URL}` };
+        return { ok: false, motivo: 'No se puede acceder al asistente IA' };
     } finally {
         clearTimeout(temporizador);
     }
@@ -1353,7 +1345,7 @@ async function preguntarAsistente(pregunta, burbuja) {
     try {
         const resp = await fetch(ASISTENTE_CONFIG.url, {
             method: 'POST',
-            headers: cabecerasAsistente(true),
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 model: ASISTENTE_CONFIG.modelo,
                 messages: mensajes,
@@ -1362,10 +1354,10 @@ async function preguntarAsistente(pregunta, burbuja) {
             })
         });
         if (resp.status === 401 || resp.status === 403) {
-            throw new Error('Virtual Key de LiteLLM no válida o sin permisos');
+            throw new Error('Error de autenticación entre el proxy y el servidor de IA');
         }
         if (resp.status === 429) {
-            throw new Error('Límite de peticiones alcanzado en LiteLLM (espera un momento y reintenta)');
+            throw new Error('Límite de peticiones alcanzado (espera un momento y reintenta)');
         }
         if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${await resp.text()}`);
 
@@ -1430,10 +1422,10 @@ async function preguntarAsistente(pregunta, burbuja) {
             asistenteHistorial.push({ role: 'user', content: pregunta }, { role: 'assistant', content: respuesta });
         }
     } catch (err) {
-        console.error('Error al contactar con LiteLLM:', err);
+        console.error('Error al contactar con el asistente:', err);
         burbuja.classList.add('assist-error');
-        burbuja.textContent = `No se pudo contactar con LiteLLM en ${ASISTENTE_BASE_URL} (${err.message}). ` +
-            'Comprueba que el servicio esté activo, la Virtual Key sea válida y CORS esté permitido.';
+        burbuja.textContent = `No se pudo contactar con el asistente (${err.message}). ` +
+            'Comprueba que el servicio esté activo en el servidor.';
         actualizarEstadoAsistente();
     }
 }
