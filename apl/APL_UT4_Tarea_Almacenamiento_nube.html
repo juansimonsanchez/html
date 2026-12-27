@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APL - UT4 Tarea Almacenamiento en la nube</title>
+    <link rel="stylesheet" href="../estilos.css">
+    <script src="../script.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <div class="header-bar">
+                <div class="site-title site-title-row"><img src="logo.png" alt="Logo IES Celia Viñas"
+                        class="site-logo"><span>APL
+                        &ndash; UT4 Tarea Almacenamiento en la nube</span></div>
+                <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+                    <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo"
+                        aria-label="Expandir todo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="7 7 12 12 17 7"></polyline>
+                            <polyline points="7 13 12 18 17 13"></polyline>
+                        </svg>
+                    </button>
+                    <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)"
+                        title="Contraer todo" aria-label="Contraer todo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="17 11 12 6 7 11"></polyline>
+                            <polyline points="17 17 12 12 7 17"></polyline>
+                        </svg>
+                    </button>
+                    <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()"
+                        title="Descargar PDF" aria-label="Descargar PDF">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <nav aria-label="Navegación por bloques temáticos" class="main-nav no-print">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section>
+            <header>
+                <h1 class="title" id="tarea-ut4-almacenamiento-y-gestion-de-archivos-web-en-red"><span id="a5"
+                        class="anchor"></span><br>
+                    TAREA: DESPLIEGUE Y ADMINISTRACIÓN DE UN SERVICIO DE<br>
+                    ALMACENAMIENTO Y GESTIÓN DE ARCHIVOS WEB (NEXTCLOUD)</h1>
+            </header>
+        </section>
+
+        <section>
+            <details class="accordion" id="page-section-1">
+                <summary class="summary-title">Ficha Técnica</summary>
+                <div class="box-card">
+                    <h3 id="ficha-tecnica-de-la-actividad">FICHA TÉCNICA DE LA ACTIVIDAD</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <tbody>
+                                <tr class="header">
+                                    <td><strong>Unidad de Trabajo</strong></td>
+                                    <td>UT4: Servicios de almacenamiento y gestión de archivos web en red</td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Nombre de la Tarea</strong></td>
+                                    <td>Despliegue, gestión RBAC, acceso WebDAV, auditoría y copia de seguridad en
+                                        Nextcloud</td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Resultado de Aprendizaje Asociado</strong></td>
+                                    <td><strong>RA3:</strong> Instala servicios de gestión de archivos web,
+                                        identificando sus aplicaciones y verificando su integridad.</td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Criterios de Evaluación</strong></td>
+                                    <td><p><strong>CE3.a:</strong> Se ha establecido la utilidad de un servicio de gestión de archivos web.</p>
+                                    <p><strong>CE3.b:</strong> Se han descrito diferentes aplicaciones de gestión de archivos web.</p>
+                                    <p><strong>CE3.c:</strong> Se ha instalado y adaptado una herramienta de gestión de archivos web.</p>
+                                    <p><strong>CE3.d:</strong> Se han creado y clasificado cuentas de usuario en función de sus permisos.</p>
+                                    <p><strong>CE3.e:</strong> Se han gestionado archivos y directorios.</p>
+                                    <p><strong>CE3.f:</strong> Se han utilizado archivos de información adicional.</p>
+                                    <p><strong>CE3.g:</strong> Se han aplicado criterios de indexación sobre los archivos y directorios.</p>
+                                    <p><strong>CE3.h:</strong> Se ha comprobado la seguridad del gestor de archivos.</p></td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Tiempo Estimado</strong></td>
+                                    <td>6 horas prácticas (3 sesiones de taller)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h4 id="metodo-de-entrega-y-formato">MÉTODO DE ENTREGA Y FORMATO</h4>
+                    <ul>
+                        <li>
+                            <p><strong>[X] Documento:</strong> Documento <strong>[PDF]</strong>
+                                (<code>UT4_Tarea_ApellidosNombre.pdf</code>) con portada, índice, apartados numerados,
+                                explicación razonada de cada fase y capturas de pantalla identificadas. El texto debe
+                                estar <strong>justificado</strong>, con los enunciados en <strong>negrita</strong> y
+                                un comentario técnico debajo de cada captura detallando qué procedimiento se evidencia.
+                            </p>
+                        </li>
+                        <li>
+                            <p><strong>[X] Archivos de Código:</strong> Archivo comprimido <code>.zip</code> que
+                                contenga el script Bash de copia de seguridad adaptado, el script Python de auditoría de
+                                logs y el archivo de configuración del sitio virtual de Apache utilizado.</p>
+                        </li>
+                        <li>
+                            <p><strong>[X] Enlace/Texto:</strong> El servidor Nextcloud debe permanecer operativo y
+                                accesible durante el periodo de corrección en la URL indicada por el profesor (por
+                                ejemplo: <code>http://&lt;TU_IP_FLOTANTE&gt;/nextcloud</code>).</p>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+        <section>
+            <details class="accordion" id="page-section-2">
+                <summary class="summary-title">Actividades <a class="headerlink" href="#page-section-2"
+                        title="Enlace permanente">¶</a></summary>
+                <article class="box-card">
+                    <h1 id="a1-descripcion-general-objetivos">1. DESCRIPCIÓN GENERAL. OBJETIVOS</h1>
+                    <p>Actuando como técnico microinformático de una PYME, deberás implantar un servidor de
+                        almacenamiento y gestión de archivos web autoalojado con <strong>Nextcloud</strong> sobre una
+                        máquina virtual o instancia Linux con stack LAMP. El servicio debe permitir almacenar y
+                        organizar documentación por departamentos, aplicar control de accesos basado en roles (RBAC),
+                        acceder mediante WebDAV, automatizar copias de seguridad y auditar los registros de actividad
+                        para detectar borrados críticos o accesos no autorizados.</p>
+                    <p><strong>Objetivos de Competencia Técnica:</strong></p>
+                    <ol type="1">
+                        <li>
+                            <p>Diferenciar los modelos de servicio Cloud (IaaS, PaaS, SaaS), arquitecturas
+                                (Single-Tenant frente a Multitenant) y tipos de almacenamiento (bloques, archivos y
+                                objetos).</p>
+                        </li>
+                        <li>
+                            <p>Instalar, configurar y adaptar un gestor de archivos web (Nextcloud) sobre Apache,
+                                MariaDB y PHP.</p>
+                        </li>
+                        <li>
+                            <p>Crear usuarios, grupos y cuotas aplicando políticas RBAC y listas de control de acceso
+                                (ACLs) en carpetas compartidas.</p>
+                        </li>
+                        <li>
+                            <p>Gestionar archivos y directorios incorporando etiquetas, comentarios, metadatos e
+                                indexación, y verificar el acceso remoto mediante WebDAV.</p>
+                        </li>
+                        <li>
+                            <p>Comprobar la seguridad del servicio (permisos, HTTPS/TLS, ocultación de datos sensibles,
+                                auditoría de logs y automatización de copias de seguridad).</p>
+                        </li>
+                    </ol>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a2-consideraciones-previas">2. CONSIDERACIONES PREVIAS</h1>
+                    <ul>
+                        <li>
+                            <p>Disponer de una máquina virtual o instancia en OpenStack con Ubuntu/Debian Server
+                                configurada con acceso de red operativo y acceso SSH.</p>
+                        </li>
+                        <li>
+                            <p>Tener disponible la pila LAMP (Apache, MariaDB y PHP con extensiones requeridas por
+                                Nextcloud).</p>
+                        </li>
+                        <li>
+                            <p>En <strong>todas</strong> las capturas de terminal y del navegador debe quedar
+                                identificada la autoría del alumno (prompt con nombre de usuario/equipo o perfil visible
+                                en Nextcloud).</p>
+                        </li>
+                        <li>
+                            <p>No incluyas contraseñas reales en producción ni publiques credenciales en capturas sin
+                                justificar que pertenecen al entorno de laboratorio.</p>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a2-guia-organizada">2.1. GUÍA ORGANIZADA Y DOCUMENTO DE ENTREGA</h1>
+                    <p>Organiza la realización de la tarea siguiendo las cinco fases y comprueba cada hito antes de
+                        pasar al siguiente.</p>
+                    <ol>
+                        <li><strong>Análisis previo.</strong> Compara soluciones de almacenamiento web y justifica la
+                            arquitectura elegida.</li>
+                        <li><strong>Despliegue del servidor.</strong> Prepara LAMP, crea la base de datos e instala
+                            Nextcloud.</li>
+                        <li><strong>Usuarios y permisos (RBAC).</strong> Configura grupos, cuentas, cuotas y carpetas
+                            compartidas.</li>
+                        <li><strong>Metadatos y WebDAV.</strong> Estructura archivos, aplica etiquetas e indexación y
+                            conecta un cliente por WebDAV.</li>
+                        <li><strong>Seguridad, backup y auditoría.</strong> Revisa permisos, ejecuta un backup
+                            automatizado y analiza los logs.</li>
+                    </ol>
+                    <h2>Control antes de entregar</h2>
+                    <ul>
+                        <li>[ ] La tabla comparativa de modelos Cloud y gestores de archivos web está completa.</li>
+                        <li>[ ] Nextcloud está operativo y accesible desde el navegador con los datos de prueba.</li>
+                        <li>[ ] Existen los grupos, usuarios, cuotas y permisos RBAC solicitados.</li>
+                        <li>[ ] Se han aplicado etiquetas, descripciones/metadatos y se ha probado el acceso WebDAV.</li>
+                        <li>[ ] Se adjunta el script de copia de seguridad y el resultado de la auditoría de logs.</li>
+                        <li>[ ] Todas las capturas están identificadas y comentadas en un PDF justificado.</li>
+                    </ul>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a3-explicacion-detallada-paso-a-paso">3. EXPLICACIÓN DETALLADA (PASO A PASO)</h1>
+
+                    <h4 id="fase-1-estudio-previo-y-comparativa">Fase 1: Estudio previo y comparativa tecnológica</h4>
+                    <p>Antes de iniciar el despliegue, elabora en tu memoria un breve análisis técnico que incluya:</p>
+                    <ol type="1">
+                        <li>
+                            <p>Una tabla comparativa entre <strong>tres aplicaciones de gestión de archivos
+                                    web</strong> (por ejemplo: Nextcloud, ownCloud y Google Drive / OneDrive), indicando
+                                licencia, modelo Cloud (IaaS/PaaS/SaaS), tipo de despliegue (autoalojado o en la nube
+                                pública), soporte WebDAV y opciones de trabajo colaborativo.</p>
+                        </li>
+                        <li>
+                            <p>Una explicación razonada de qué tipo de almacenamiento (<strong>bloques, archivos u
+                                    objetos</strong>) utiliza tu servidor Nextcloud para almacenar los ficheros de los
+                                usuarios y qué diferencias existen respecto a un bucket de almacenamiento de objetos.
+                            </p>
+                        </li>
+                        <li>
+                            <p>Justificación de si la instalación del aula sigue una arquitectura
+                                <strong>Single-Tenant</strong> o <strong>Multitenant</strong> y qué implicaciones tiene
+                                para el aislamiento y los backups.</p>
+                        </li>
+                    </ol>
+
+                    <h4 id="fase-2-preparacion-lamp-y-despliegue-nextcloud">Fase 2: Preparación del entorno LAMP e
+                        instalación de Nextcloud</h4>
+                    <p>Conéctate a tu servidor Linux mediante SSH e instala las dependencias necesarias de PHP para
+                        Nextcloud. Crea la base de datos y un usuario dedicado con privilegios limitados únicamente a
+                        esa base de datos:</p>
+                    <pre><code># 1. Instalación de módulos PHP requeridos por Nextcloud
+sudo apt update &amp;&amp; sudo apt install -y apache2 mariadb-server unzip curl \
+  php php-mysql php-gd php-curl php-mbstring php-xml php-zip php-intl php-bcmath php-imagick
+
+# 2. Creación de la base de datos y del usuario aislado
+sudo mysql -e "CREATE DATABASE nextcloud_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+sudo mysql -e "CREATE USER 'nc_user'@'localhost' IDENTIFIED BY 'PasswordLab_2026!';"
+sudo mysql -e "GRANT ALL PRIVILEGES ON nextcloud_db.* TO 'nc_user'@'localhost';"
+sudo mysql -e "FLUSH PRIVILEGES;"</code></pre>
+                    <p>Descarga la última versión estable de Nextcloud, descomprímela en <code>/var/www/html/nextcloud</code>,
+                        crea el directorio de datos <strong>fuera de la raíz web pública</strong>
+                        (<code>/var/nextcloud_data</code>) y ajusta los permisos del usuario <code>www-data</code>:</p>
+                    <pre><code>cd /tmp
+curl -O https://download.nextcloud.com/server/releases/latest.zip
+sudo unzip -q latest.zip -d /var/www/html/
+sudo mkdir -p /var/nextcloud_data
+sudo chown -R www-data:www-data /var/www/html/nextcloud /var/nextcloud_data
+sudo chmod 750 /var/nextcloud_data</code></pre>
+                    <p>Habilita los módulos de Apache necesarios (<code>rewrite</code>, <code>headers</code>,
+                        <code>env</code>, <code>dir</code>, <code>mime</code>), configura el sitio virtual o alias
+                        correspondiente y completa el asistente de instalación accediendo desde el navegador a
+                        <code>http://&lt;IP_DE_TU_SERVIDOR&gt;/nextcloud</code>. Crea la cuenta de administración con
+                        tu nombre (por ejemplo <code>admin_nombre</code>) e indica <code>/var/nextcloud_data</code>
+                        como carpeta de datos.</p>
+                    <p><strong>Evidencias:</strong> Captura del terminal con la creación de la base de datos y la
+                        estructura de permisos, y captura del panel principal de Nextcloud tras iniciar sesión como
+                        administrador.</p>
+
+                    <h4 id="fase-3-usuarios-grupos-cuotas-rbac">Fase 3: Gestión de usuarios, grupos, cuotas y permisos
+                        RBAC</h4>
+                    <p>Configura la estructura organizativa de la empresa aplicando el principio de mínimo privilegio:
+                    </p>
+                    <ul>
+                        <li>
+                            <p>Crea <strong>dos grupos</strong>: <code>Direccion</code> y <code>Tecnicos</code>.</p>
+                        </li>
+                        <li>
+                            <p>Crea al menos <strong>tres cuentas de usuario</strong> (más tu cuenta de
+                                administrador):</p>
+                            <ul>
+                                <li><code>usuario_direccion</code> (grupo <code>Direccion</code>, cuota de
+                                    <strong>5 GB</strong>).</li>
+                                <li><code>usuario_tecnico</code> (grupo <code>Tecnicos</code>, cuota de
+                                    <strong>2 GB</strong>).</li>
+                                <li><code>usuario_invitado</code> (sin grupo, cuota de <strong>500 MB</strong>).</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <p>Crea en Nextcloud una estructura jerárquica de carpetas:
+                                <code>/Empresa/Contabilidad</code>, <code>/Empresa/Proyectos_SMR</code> y
+                                <code>/Empresa/Publico</code>.</p>
+                        </li>
+                        <li>
+                            <p>Asigna los siguientes permisos compartidos (ACLs/RBAC):</p>
+                            <ul>
+                                <li><code>Contabilidad</code>: solo <code>Direccion</code> (Lectura y Escritura).</li>
+                                <li><code>Proyectos_SMR</code>: <code>Tecnicos</code> (Lectura y Escritura) y
+                                    <code>Direccion</code> (Solo lectura).</li>
+                                <li><code>Publico</code>: compartido con <code>usuario_invitado</code> mediante enlace
+                                    protegido con <strong>contraseña</strong>, permiso de <strong>solo lectura</strong>
+                                    y <strong>fecha de caducidad</strong> de 7 días.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Evidencias:</strong> Capturas de la administración de usuarios/cuotas y una prueba de
+                        inicio de sesión con <code>usuario_tecnico</code> y con <code>usuario_invitado</code>
+                        verificando que no pueden acceder ni borrar recursos fuera de sus permisos.</p>
+
+                    <h4 id="fase-4-metadatos-indexacion-webdav">Fase 4: Gestión de archivos, metadatos, indexación y
+                        acceso WebDAV</h4>
+                    <ol type="1">
+                        <li>
+                            <p>Sube al menos <strong>cinco archivos variados</strong> (PDF, imagen, documento de texto,
+                                hoja de cálculo y un archivo comprimido) distribuidos en las carpetas creadas.</p>
+                        </li>
+                        <li>
+                            <p>Utiliza el sistema de <strong>etiquetas colaborativas (Tags)</strong> de Nextcloud para
+                                clasificar los archivos (por ejemplo: <code>Factura</code>, <code>Urgente</code>,
+                                <code>Manual</code>, <code>2026</code>). Añade al menos un <strong>comentario</strong> o
+                                descripción técnica en dos archivos y comprueba el funcionamiento del buscador interno
+                                filtrando por etiqueta y por tipo de archivo.</p>
+                        </li>
+                        <li>
+                            <p>Realiza una <strong>prueba de acceso mediante WebDAV</strong> desde el explorador de
+                                archivos del equipo cliente (Windows, Linux o herramienta como <code>curl</code> /
+                                <code>cadaver</code>) conectándote a la URL WebDAV de tu usuario
+                                (<code>http://&lt;IP_DE_TU_SERVIDOR&gt;/nextcloud/remote.php/dav/files/&lt;USUARIO&gt;/</code>).
+                                Sube o crea un archivo de texto de prueba desde WebDAV y comprueba que aparece en la
+                                interfaz web.</p>
+                        </li>
+                    </ol>
+                    <p><strong>Evidencias:</strong> Captura de los archivos etiquetados, del resultado de búsqueda por
+                        etiqueta/metadato y de la conexión WebDAV operativa con el archivo sincronizado.</p>
+
+                    <h4 id="fase-5-seguridad-backup-auditoria">Fase 5: Seguridad, automatización de copias de seguridad
+                        y auditoría de logs</h4>
+                    <ol type="1">
+                        <li>
+                            <p><strong>Revisión de seguridad (Hardening):</strong> Accede al apartado
+                                <em>Administración &gt; Vista general</em> de Nextcloud y analiza al menos
+                                <strong>tres avisos de seguridad o configuración</strong> que aparezcan. Corrige los que
+                                sean viables en el laboratorio (por ejemplo: permisos de <code>config.php</code> a
+                                <code>640</code>, directorio de datos fuera de <code>/var/www/html</code>, o cabeceras
+                                HTTP de seguridad / HTTPS con certificado autofirmado).</p>
+                        </li>
+                        <li>
+                            <p><strong>Script de copia de seguridad:</strong> Adapta el script Bash visto en la teoría
+                                (apartado 3.3) para empaquetar en <code>.tar.gz</code> los datos de
+                                <code>/var/nextcloud_data</code> (o una carpeta de prueba) y un volcado SQL de
+                                <code>nextcloud_db</code> con <code>mysqldump</code>, guardando un registro en
+                                <code>/var/log/backup_nextcloud.log</code>. Ejecútalo y verifica la integridad del
+                                archivo generado con <code>tar -tzf</code>.</p>
+                        </li>
+                        <li>
+                            <p><strong>Auditoría y parsing de logs:</strong> Revisa el log de auditoría/actividad de
+                                Nextcloud o utiliza el script Python de la teoría (apartado 4.3) adaptando al menos una
+                                nueva línea de log con tu propio usuario y dirección IP para detectar operaciones
+                                <code>DELETE</code> (tanto exitosas <code>204</code> como denegadas <code>403</code>).
+                            </p>
+                        </li>
+                    </ol>
+                    <p><strong>Evidencias:</strong> Captura del panel de seguridad de Nextcloud, permisos de
+                        <code>config.php</code> con <code>ls -l</code>, ejecución del script de backup + contenido del
+                        log y salida del script de auditoría en Python.</p>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a3-preguntas-reflexion">3.1. PREGUNTAS DE REFLEXIÓN</h1>
+                    <p>Responde en la memoria PDF a las siguientes cuestiones de forma razonada y con tus propias
+                        palabras:</p>
+                    <ol type="1">
+                        <li>¿Por qué es recomendable ubicar la carpeta <code>nextcloud_data</code> fuera de
+                            <code>/var/www/html</code>?</li>
+                        <li>¿Qué ventajas aporta el uso de RBAC y grupos frente a asignar permisos uno a uno a cada
+                            usuario?</li>
+                        <li>Explica cómo funciona WebDAV y en qué se diferencia de una descarga HTTP convencional o del
+                            uso de SMB/NFS.</li>
+                        <li>¿Qué papel cumple el cifrado TLS en tránsito y el cifrado en reposo (AES-256) frente a un
+                            ataque <em>Man-in-the-Middle</em> o un robo físico de disco?</li>
+                        <li>¿Qué utilidad tiene automatizar el análisis (<em>parsing</em>) de los registros de
+                            operaciones en un entorno corporativo?</li>
+                    </ol>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a4-calificacion">4. CALIFICACIÓN</h1>
+                    <p><strong>IMPORTANTE:</strong> El retraso en la entrega, la copia total o parcial entre
+                        compañeros, la ausencia de identificadores personales en las capturas o la falta de
+                        explicaciones técnicas debajo de las imágenes penalizará gravemente o anulará la calificación.
+                    </p>
+                    <p>La actividad será evaluada según la siguiente ponderación: <strong>Funcionalidad Técnica
+                            (50%)</strong>, <strong>Memoria y Documentación (35%)</strong>, <strong>Seguridad,
+                            Scripts y Presentación (15%)</strong>.</p>
+                    <h4 id="criterios-de-calificacion-rubrica-general">CRITERIOS DE CALIFICACIÓN (RÚBRICA GENERAL)
+                    </h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr class="header">
+                                    <th scope="col"><strong>Indicador</strong></th>
+                                    <th scope="col"><strong>Excelente (5 pts)</strong></th>
+                                    <th scope="col"><strong>Aceptable (3 pts)</strong></th>
+                                    <th scope="col"><strong>Insuficiente (1-0 pts)</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="odd">
+                                    <td><strong>Funcionalidad Técnica (50%)</strong></td>
+                                    <td>Nextcloud operativo sobre LAMP con base de datos aislada. Grupos, usuarios,
+                                        cuotas y ACLs RBAC funcionan según lo pedido. Etiquetas, búsqueda y WebDAV
+                                        probados sin errores.</td>
+                                    <td>Nextcloud funciona, pero presenta fallos leves en cuotas, permisos compartidos,
+                                        metadatos o en la prueba de conexión WebDAV.</td>
+                                    <td>No se completa la instalación, hay errores persistentes 404/500 o no es posible
+                                        iniciar sesión ni gestionar archivos.</td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Memoria y Documentación (35%)</strong></td>
+                                    <td>PDF impecable, justificado, con portada e índice. Incluye comparativa Cloud,
+                                        todas las preguntas respondidas con rigor y cada captura comentada con claridad.
+                                    </td>
+                                    <td>Memoria completa pero superficial en el análisis teórico o en las respuestas de
+                                        reflexión. Algunas capturas tienen explicaciones breves.</td>
+                                    <td>Documento incompleto, desorganizado, sin justificar o compuesto solo por
+                                        capturas sin explicación técnica.</td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Seguridad, Scripts y Código (15%)</strong></td>
+                                    <td>Permisos restrictivos verificados, directorio de datos fuera de la raíz web,
+                                        scripts de backup y auditoría funcionales y entregados limpios en el
+                                        <code>.zip</code>.</td>
+                                    <td>Se aplican medidas básicas o se entregan los scripts, pero faltan pruebas de
+                                        verificación, comentarios o el archivo <code>.zip</code> está incompleto.</td>
+                                    <td>No se aplican medidas de seguridad ni se entregan los scripts solicitados, o la
+                                        tarea se entrega fuera de plazo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h4 id="criterio-especifico-de-documentacion-y-capturas">CRITERIO ESPECÍFICO DE DOCUMENTACIÓN Y
+                        CAPTURAS (1.5 Puntos)</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <tbody>
+                                <tr class="header">
+                                    <td><strong>Elemento Técnico Evaluado</strong></td>
+                                    <td><strong>Requisito para Obtención Completa del Puntaje</strong></td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Identificación del Alumno en Terminal y Navegador</strong></td>
+                                    <td>Cada captura de terminal debe mostrar el <em>prompt</em> con el nombre del
+                                        alumno o equipo (<code>usuario@servidor-nombrealumno</code>), y las capturas de
+                                        Nextcloud deben mostrar el usuario identificador del alumno.</td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Comentario de Capturas</strong></td>
+                                    <td>No se permite encadenar capturas sin texto. Debajo de cada imagen se debe
+                                        redactar un párrafo explicando qué hito técnico se muestra y qué resultado se
+                                        obtuvo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-text">Curso 2026/2027</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APL - UT5 Tarea Ofimática Web</title>
+    <link rel="stylesheet" href="../estilos.css">
+    <script src="../script.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <div class="header-bar">
+                <div class="site-title site-title-row"><img src="logo.png" alt="Logo IES Celia Viñas"
+                        class="site-logo"><span>APL
+                        &ndash; UT5 Tarea Ofimática Web</span></div>
+                <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+                    <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo"
+                        aria-label="Expandir todo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="7 7 12 12 17 7"></polyline>
+                            <polyline points="7 13 12 18 17 13"></polyline>
+                        </svg>
+                    </button>
+                    <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)"
+                        title="Contraer todo" aria-label="Contraer todo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="17 11 12 6 7 11"></polyline>
+                            <polyline points="17 17 12 12 7 17"></polyline>
+                        </svg>
+                    </button>
+                    <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()"
+                        title="Descargar PDF" aria-label="Descargar PDF">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <nav aria-label="Navegación por bloques temáticos" class="main-nav no-print">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section>
+            <header>
+                <h1 class="title" id="tarea-ut5-ofimatica-web-y-trabajo-colaborativo"><span id="a5"
+                        class="anchor"></span><br>
+                    TAREA: IMPLANTACIÓN, CONFIGURACIÓN Y TRABAJO<br>
+                    COLABORATIVO CON UNA SUITE DE OFIMÁTICA WEB</h1>
+            </header>
+        </section>
+
+        <section>
+            <details class="accordion" id="page-section-1">
+                <summary class="summary-title">Ficha Técnica</summary>
+                <div class="box-card">
+                    <h3 id="ficha-tecnica-de-la-actividad">FICHA TÉCNICA DE LA ACTIVIDAD</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <tbody>
+                                <tr class="header">
+                                    <td><strong>Unidad de Trabajo</strong></td>
+                                    <td>UT5: Ofimática web integrada y herramientas colaborativas de productividad</td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Nombre de la Tarea</strong></td>
+                                    <td>Configuración, elaboración documental, gestión de permisos y colaboración en
+                                        Google Workspace / Google Docs</td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Resultado de Aprendizaje Asociado</strong></td>
+                                    <td><strong>RA4:</strong> Instala aplicaciones de ofimática web, describiendo sus
+                                        características y entornos de uso.</td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Criterios de Evaluación</strong></td>
+                                    <td><p><strong>CE4.a:</strong> Se ha establecido la utilidad de las aplicaciones de ofimática web.</p>
+                                    <p><strong>CE4.b:</strong> Se han descrito diferentes aplicaciones de ofimática web (procesador de textos, hoja de cálculo, entre otras).</p>
+                                    <p><strong>CE4.c:</strong> Se han instalado aplicaciones de ofimática web.</p>
+                                    <p><strong>CE4.d:</strong> Se han gestionado las cuentas de usuario.</p>
+                                    <p><strong>CE4.e:</strong> Se han aplicado criterios de seguridad en el acceso de los usuarios.</p>
+                                    <p><strong>CE4.f:</strong> Se han reconocido las prestaciones específicas de cada una de las aplicaciones instaladas.</p>
+                                    <p><strong>CE4.g:</strong> Se han utilizado las aplicaciones de forma colaborativa.</p></td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Tiempo Estimado</strong></td>
+                                    <td>4 horas prácticas (2 sesiones de taller)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h4 id="metodo-de-entrega-y-formato">MÉTODO DE ENTREGA Y FORMATO</h4>
+                    <ul>
+                        <li>
+                            <p><strong>[X] Documento:</strong> Documento <strong>[PDF]</strong>
+                                (<code>UT5_Tarea_ApellidosNombre.pdf</code>) con portada, índice, apartados numerados,
+                                comparativa técnica, capturas comentadas y respuestas a las preguntas de reflexión. El
+                                texto debe estar completamente <strong>justificado</strong> y con los apartados
+                                destacados en <strong>negrita</strong>.</p>
+                        </li>
+                        <li>
+                            <p><strong>[X] Enlace/Texto:</strong> Enlaces de acceso (en modo lectura o comentador según
+                                indique cada fase) a la carpeta compartida del proyecto en Google Drive, al formulario
+                                publicado y a los documentos colaborativos creados.</p>
+                        </li>
+                        <li>
+                            <p><strong>[X] Archivos Exportados:</strong> Exportación del documento de texto y de la
+                                hoja de cálculo a formatos compatibles estándar (<code>.pdf</code> / <code>.docx</code>
+                                y <code>.xlsx</code> / <code>.ods</code> o <code>.csv</code>) comprimidos en un único
+                                archivo <code>UT5_Exportaciones_ApellidosNombre.zip</code>.</p>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+        <section>
+            <details class="accordion" id="page-section-2">
+                <summary class="summary-title">Actividades <a class="headerlink" href="#page-section-2"
+                        title="Enlace permanente">¶</a></summary>
+                <article class="box-card">
+                    <h1 id="a1-descripcion-general-objetivos">1. DESCRIPCIÓN GENERAL. OBJETIVOS</h1>
+                    <p>En esta tarea trabajarás como responsable de productividad digital de un pequeño equipo de
+                        soporte técnico. Partiendo de una suite de ofimática web (<strong>Google Docs / Google
+                            Workspace</strong>, o su equivalente aprobado por el docente), deberás configurar el
+                        entorno, organizar el repositorio de documentos, generar distintos artefactos ofimáticos
+                        integrados y aplicar políticas de compartición, permisos y colaboración en tiempo real.</p>
+                    <p><strong>Objetivos de Competencia Técnica:</strong></p>
+                    <ol type="1">
+                        <li>
+                            <p>Valorar la utilidad, ventajas e inconvenientes de las suites ofimáticas web frente a las
+                                suites tradicionales de escritorio.</p>
+                        </li>
+                        <li>
+                            <p>Configurar los parámetros generales, de idioma, zona horaria, acceso <em>offline</em> y
+                                privacidad de la suite ofimática web.</p>
+                        </li>
+                        <li>
+                            <p>Elaborar, importar y exportar documentos en procesador de textos, hoja de cálculo,
+                                presentaciones, formularios y dibujos web.</p>
+                        </li>
+                        <li>
+                            <p>Gestionar usuarios, roles de compartición (lector, comentador, editor) y enlaces de
+                                acceso aplicando criterios básicos de seguridad y privacidad.</p>
+                        </li>
+                    </ol>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a2-consideraciones-previas">2. CONSIDERACIONES PREVIAS</h1>
+                    <ul>
+                        <li>
+                            <p>Disponer de un ordenador con conexión a Internet, navegador web actualizado y una cuenta
+                                de usuario de Google (o del dominio educativo del centro).</p>
+                        </li>
+                        <li>
+                            <p>Para la fase de colaboración en tiempo real se deberá trabajar en parejas o compartir los
+                                archivos con un compañero y con el correo del profesor indicado en clase.</p>
+                        </li>
+                        <li>
+                            <p>Todas las capturas deben permitir identificar la autoría del alumno (perfil o correo
+                                visible en la esquina superior derecha del navegador).</p>
+                        </li>
+                        <li>
+                            <p>Evita incluir contraseñas o datos personales reales sensibles en formularios y capturas.
+                            </p>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a2-guia-organizada">2.1. GUÍA ORGANIZADA Y DOCUMENTO DE ENTREGA</h1>
+                    <p>Completa la actividad siguiendo las cinco fases y verifica todos los elementos antes de generar
+                        la entrega final.</p>
+                    <ol>
+                        <li><strong>Análisis y configuración.</strong> Compara suites ofimáticas web y configura tu
+                            entorno (incluyendo acceso sin conexión).</li>
+                        <li><strong>Procesador de textos.</strong> Redacta el informe técnico colaborativo y expórtalo.
+                        </li>
+                        <li><strong>Hoja de cálculo.</strong> Importa datos, aplica fórmulas, inserta un gráfico y
+                            exporta en varios formatos.</li>
+                        <li><strong>Otras herramientas web.</strong> Crea una presentación, un formulario enlazado a
+                            hoja de cálculo y un diagrama.</li>
+                        <li><strong>Administración y seguridad.</strong> Configura permisos, prueba la edición
+                            simultánea y documenta la política de privacidad.</li>
+                    </ol>
+                    <h2>Control antes de entregar</h2>
+                    <ul>
+                        <li>[ ] Se incluye la comparativa de suites ofimáticas web y de escritorio.</li>
+                        <li>[ ] Están documentados los ajustes de idioma, zona horaria y modo <em>offline</em>.</li>
+                        <li>[ ] Todos los archivos están organizados en carpetas/colecciones y accesibles por enlace.
+                        </li>
+                        <li>[ ] Se han probado la importación/exportación de datos y la edición colaborativa simultánea.
+                        </li>
+                        <li>[ ] Los permisos de cada archivo (privado, enlace, lector, comentador, editor) están
+                            justificados.</li>
+                        <li>[ ] El PDF está justificado y cada captura lleva su explicación técnica propia.</li>
+                    </ul>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a3-explicacion-detallada-paso-a-paso">3. EXPLICACIÓN DETALLADA (PASO A PASO)</h1>
+
+                    <h4 id="fase-1-analisis-comparativo-y-configuracion-inicial">Fase 1: Análisis comparativo y
+                        configuración inicial de la suite</h4>
+                    <ol type="1">
+                        <li>
+                            <p>Elabora en tu memoria una tabla comparativa entre <strong>tres suites ofimáticas
+                                    web</strong> (por ejemplo: Google Workspace, Microsoft 365 Online y Zoho Workplace
+                                o OnlyOffice/LibreOffice Online autoalojado), indicando procesador de textos, hoja de
+                                cálculo, presentaciones, almacenamiento incluido, coste/licencia y posibilidad de
+                                instalación en servidor propio.</p>
+                        </li>
+                        <li>
+                            <p>Accede a la configuración de tu cuenta de Google Drive / Google Docs y verifica o
+                                ajusta los siguientes parámetros: <strong>idioma</strong> (Español),
+                                <strong>zona horaria</strong>, <strong>densidad/altura de fila</strong> en la lista de
+                                documentos y <strong>acceso sin conexión (<em>offline</em>)</strong>.</p>
+                        </li>
+                        <li>
+                            <p>Crea una estructura de carpetas (o colecciones) denominada
+                                <code>APL_UT5_ApellidosNombre</code> con subcarpetas: <code>01_Documentos</code>,
+                                <code>02_Hojas_Calculo</code>, <code>03_Presentaciones</code> y
+                                <code>04_Formularios_y_Diagramas</code>.</p>
+                        </li>
+                    </ol>
+                    <p><strong>Evidencias:</strong> Captura de la configuración de Drive/Docs (mostrando idioma y modo
+                        sin conexión) y captura de la estructura de carpetas creada.</p>
+
+                    <h4 id="fase-2-procesador-de-textos-web">Fase 2: Procesador de textos web (Google Docs / Writer)
+                    </h4>
+                    <p>Dentro de <code>01_Documentos</code>, crea un documento titulado
+                        <code>Guia_Soporte_Ofimatica_Web</code> que contenga una guía breve de buenas prácticas para
+                        los trabajadores de la empresa:</p>
+                    <ul>
+                        <li>
+                            <p>Portada o cabecera clara con título, autor y fecha, y al menos <strong>tres estilos de
+                                    encabezado</strong> (Título 1 y Título 2) con índice automático.</p>
+                        </li>
+                        <li>
+                            <p>Al menos un párrafo justificado explicando las <strong>ventajas e inconvenientes</strong>
+                                de la ofimática web.</p>
+                        </li>
+                        <li>
+                            <p>Una <strong>tabla comparativa</strong> formateada, una <strong>lista con viñetas</strong>
+                                o numerada, un <strong>enlace externo</strong> verificado y una <strong>imagen o
+                                    diagrama</strong> con pie de figura.</p>
+                        </li>
+                        <li>
+                            <p>Descarga (exporta) el documento en formato <code>.pdf</code> y en formato
+                                <code>.docx</code> para incluirlos en el <code>.zip</code> de exportaciones.</p>
+                        </li>
+                    </ul>
+                    <p><strong>Evidencias:</strong> Captura del documento abierto mostrando el esquema/índice y la
+                        tabla, y captura del menú de exportación/descarga.</p>
+
+                    <h4 id="fase-3-hoja-de-calculo-web">Fase 3: Hoja de cálculo web (Google Sheets / Spreadsheet)</h4>
+                    <p>Dentro de <code>02_Hojas_Calculo</code>, prepara un pequeño fichero CSV local con el inventario
+                        de al menos <strong>8 equipos o licencias</strong> (campos: <em>Equipo/Servicio, Departamento,
+                            Unidades, Precio unitario, Tipo de licencia</em>) e <strong>impórtalo</strong> desde el
+                        menú <em>Archivo &gt; Importar</em>:</p>
+                    <ol type="1">
+                        <li>
+                            <p>Añade una columna calculada <strong>Coste Total</strong> mediante fórmula
+                                (<code>=C2*D2</code>) y una fila resumen con las funciones <code>SUMA</code>,
+                                <code>PROMEDIO</code>, <code>MAX</code> y <code>MIN</code>.</p>
+                        </li>
+                        <li>
+                            <p>Aplica formato de moneda (€), formato condicional (resaltando los costes mayores a una
+                                cantidad umbral) y crea un <strong>gráfico de barras o circular</strong> que represente
+                                el coste por departamento o tipo de licencia.</p>
+                        </li>
+                        <li>
+                            <p>Exporta la hoja de cálculo en formato <code>.xlsx</code> (o <code>.ods</code>) y
+                                <code>.csv</code> para el archivo <code>.zip</code> de entrega.</p>
+                        </li>
+                    </ol>
+                    <p><strong>Evidencias:</strong> Captura de la hoja con las fórmulas visibles en la barra de fórmulas,
+                        el formato condicional aplicado y el gráfico generado.</p>
+
+                    <h4 id="fase-4-herramientas-complementarias">Fase 4: Presentaciones, Formularios y Dibujos web</h4>
+                    <ol type="1">
+                        <li>
+                            <p><strong>Presentación (Google Slides / Presentations):</strong> Crea en
+                                <code>03_Presentaciones</code> una presentación de al menos <strong>5
+                                    diapositivas</strong> resumiendo los objetivos, herramientas y conclusiones de la
+                                guía de ofimática web. Incluye notas del orador en al menos dos diapositivas e inserta
+                                el gráfico creado en la hoja de cálculo.</p>
+                        </li>
+                        <li>
+                            <p><strong>Formulario (Google Forms):</strong> Crea en <code>04_Formularios_y_Diagramas</code>
+                                un cuestionario de satisfacción/uso de ofimática web con al menos <strong>5
+                                    preguntas</strong> de distintos tipos (opción múltiple, casillas, escala lineal y
+                                texto breve). Vincula las respuestas a una hoja de cálculo y recoge al menos <strong>3
+                                    respuestas de prueba</strong> (por ejemplo, de compañeros de clase).</p>
+                        </li>
+                        <li>
+                            <p><strong>Dibujo / Diagrama (Google Drawings / Draw):</strong> Crea un diagrama sencillo
+                                que muestre el flujo de trabajo colaborativo en la nube (Autor → Documento en la nube →
+                                Permisos → Colaboradores → Exportación/Backup) e insértalo en el documento de texto de
+                                la Fase 2.</p>
+                        </li>
+                    </ol>
+                    <p><strong>Evidencias:</strong> Captura de la vista de diapositivas con notas del orador, captura
+                        de las respuestas del formulario vinculadas a la hoja de cálculo y captura del diagrama creado.
+                    </p>
+
+                    <h4 id="fase-5-administracion-permisos-colaboracion">Fase 5: Administración de usuarios, permisos,
+                        trabajo colaborativo y privacidad</h4>
+                    <ol type="1">
+                        <li>
+                            <p>Configura los siguientes niveles de acceso en tu carpeta y documentos (según los tipos de
+                                permisos vistos en la teoría):</p>
+                            <ul>
+                                <li><code>01_Documentos/Guia_Soporte_Ofimatica_Web</code>: acceso <strong>Privado</strong>,
+                                    compartido explícitamente con un compañero con rol de <strong>Editor</strong> y con
+                                    el profesor con rol de <strong>Comentador</strong>.</li>
+                                <li><code>02_Hojas_Calculo</code>: <strong>Cualquiera con el enlace</strong> en modo
+                                    <strong>Lector</strong> (solo consulta, sin edición).</li>
+                                <li><code>03_Presentaciones</code>: publicado o accesible mediante enlace de lectura
+                                    para revisión externa.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <p><strong>Prueba de edición colaborativa en tiempo real:</strong> Conéctate simultáneamente
+                                con tu compañero sobre <code>Guia_Soporte_Ofimatica_Web</code>, realizad ediciones
+                                concurrentes, añadid al menos <strong>dos comentarios</strong> con mención y resolved
+                                uno de ellos. Revisa el <strong>historial de versiones</strong> y asigna un nombre a la
+                                versión final.</p>
+                        </li>
+                        <li>
+                            <p><strong>Revisión de seguridad y privacidad:</strong> Accede a los ajustes de seguridad y
+                                privacidad de la cuenta (por ejemplo, revisión de seguridad de Google / aplicaciones con
+                                acceso / verificación en dos pasos) y resume en tu memoria cómo se aplican los
+                                principios de privacidad estudiados en el apartado 11 de la teoría.</p>
+                        </li>
+                    </ol>
+                    <p><strong>Evidencias:</strong> Captura de los cuadros de diálogo <em>Compartir</em> con los
+                        distintos permisos, captura del documento durante la edición simultánea con comentarios,
+                        captura del historial de versiones y captura de la revisión de seguridad de la cuenta.</p>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a3-preguntas-reflexion">3.1. PREGUNTAS DE REFLEXIÓN</h1>
+                    <p>Responde en la memoria PDF a las siguientes cuestiones de forma clara y argumentada:</p>
+                    <ol type="1">
+                        <li>¿En qué situaciones empresariales elegirías una suite de ofimática web pública (Google
+                            Workspace / Microsoft 365) frente a una suite autoalojada en servidor local?</li>
+                        <li>¿Qué limitaciones técnicas has detectado en el procesador de textos y la hoja de cálculo
+                            web respecto a sus equivalentes de escritorio?</li>
+                        <li>Explica la diferencia entre compartir un archivo como <em>Privado</em>, <em>Cualquiera con el
+                                enlace</em> y <em>Público en la web</em>. ¿Qué riesgos de fuga de información implica
+                            cada opción?</li>
+                        <li>¿Por qué el trabajo en modo <em>offline</em> es relevante en una suite web y qué precaución
+                            debe tener el usuario antes de cerrar sesión o cambiar de equipo?</li>
+                        <li>Resume con tus palabras los cinco principios de privacidad vistos en la unidad y propón una
+                            buena práctica adicional para proteger los documentos de una empresa.</li>
+                    </ol>
+                </article>
+
+                <article class="box-card">
+                    <h1 id="a4-calificacion">4. CALIFICACIÓN</h1>
+                    <p><strong>IMPORTANTE:</strong> El retraso en la entrega, la copia total o parcial entre
+                        compañeros, la ausencia de identificadores personales en las capturas o enlaces inaccesibles
+                        para el profesor penalizarán severamente la calificación.</p>
+                    <p>La actividad se evalúa con la siguiente ponderación: <strong>Funcionalidad y Contenidos
+                            Ofimáticos (50%)</strong>, <strong>Colaboración, Permisos y Seguridad (25%)</strong>,
+                        <strong>Memoria PDF y Exportaciones (25%)</strong>.</p>
+                    <h4 id="criterios-de-calificacion-rubrica-general">CRITERIOS DE CALIFICACIÓN (RÚBRICA GENERAL)
+                    </h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr class="header">
+                                    <th scope="col"><strong>Indicador</strong></th>
+                                    <th scope="col"><strong>Excelente (5 pts)</strong></th>
+                                    <th scope="col"><strong>Aceptable (3 pts)</strong></th>
+                                    <th scope="col"><strong>Insuficiente (1-0 pts)</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="odd">
+                                    <td><strong>Funcionalidad y Contenidos (50%)</strong></td>
+                                    <td>Documento, hoja de cálculo (importación, fórmulas, gráfico), presentación,
+                                        formulario con respuestas y diagrama completos y bien estructurados.</td>
+                                    <td>Están todas las herramientas solicitadas, pero falta algún elemento de formato,
+                                        fórmula, gráfico o respuesta de prueba.</td>
+                                    <td>Faltan una o varias aplicaciones obligatorias o los enlaces compartidos no
+                                        funcionan.</td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Colaboración, Permisos y Seguridad (25%)</strong></td>
+                                    <td>Roles y niveles de acceso exactos. Edición simultánea, comentarios resueltos,
+                                        historial de versiones y revisión de seguridad bien documentados.</td>
+                                    <td>Se ha compartido la información y existen pruebas de colaboración, pero hay
+                                        permisos incorrectos o falta análisis de privacidad.</td>
+                                    <td>No se aplican permisos diferenciados ni hay evidencia de trabajo colaborativo ni
+                                        de revisión de seguridad.</td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Memoria PDF y Exportaciones (25%)</strong></td>
+                                    <td>PDF impecable, justificado, con portada, índice, comparativa, preguntas
+                                        respondidas y capturas comentadas. Archivo <code>.zip</code> con todas las
+                                        exportaciones correctas.</td>
+                                    <td>Memoria completa pero con explicaciones superficiales o falta algún formato en
+                                        las exportaciones entregadas.</td>
+                                    <td>Entrega desordenada, sin justificar, con capturas sin explicar o sin el archivo
+                                        <code>.zip</code> de exportaciones.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h4 id="criterio-especifico-de-documentacion-y-capturas">CRITERIO ESPECÍFICO DE DOCUMENTACIÓN Y
+                        CAPTURAS (1.5 Puntos)</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <tbody>
+                                <tr class="header">
+                                    <td><strong>Elemento Técnico Evaluado</strong></td>
+                                    <td><strong>Requisito para Obtención Completa del Puntaje</strong></td>
+                                </tr>
+                                <tr class="odd">
+                                    <td><strong>Identificación del Alumno</strong></td>
+                                    <td>Las capturas del navegador deben mostrar de forma visible el icono de perfil o
+                                        correo del alumno para verificar la autoría de la configuración y los archivos
+                                        creados.</td>
+                                </tr>
+                                <tr class="header">
+                                    <td><strong>Comentario de Capturas</strong></td>
+                                    <td>Debajo de cada captura debe aparecer una explicación propia indicando qué
+                                        herramienta se utiliza, qué opción se configuró y qué resultado se comprobó.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-text">Curso 2026/2027</p>
+        </div>
+    </footer>
+</body>
+
+</html>
