@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OGS - UT5 Tarea Entornos de Desarrollo y Control de Versiones</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>OGS &ndash; UT5 Tarea Entornos de Desarrollo y Control de Versiones</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Descargar PDF" aria-label="Descargar PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación por bloques temáticos" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Inicio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <section>
+      <h1 id="tarea-ut5-entornos-git">
+        <strong>UT5 TAREA ENTORNOS DE DESARROLLO Y CONTROL DE VERSIONES</strong>
+      </h1>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-1">
+        <summary class="summary-title">Ficha Técnica de la Actividad</summary>
+        <article class="box-card">
+          <div class="table-wrapper">
+            <table>
+              <tbody>
+                <tr class="header">
+                  <td><strong>Unidad de Trabajo</strong></td>
+                  <td>UT5: Entornos de desarrollo</td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Módulo</strong></td>
+                  <td>Introducción a la Programación y Estructuras de Datos (Optativa - ASIR)</td>
+                </tr>
+                <tr class="header">
+                  <td><strong>Resultado de Aprendizaje Asociado</strong></td>
+                  <td><strong>RA5:</strong> Utiliza entornos de desarrollo integrados y sistemas de control de versiones para depurar, probar e integrar código de forma colaborativa.</td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Criterios de Evaluación</strong></td>
+                  <td>
+                    <p><strong>CE5.a:</strong> Se han utilizado herramientas integradas de depuración (debuggers) de una IDE para inspeccionar variables y trazas de ejecución.</p>
+                    <p><strong>CE5.b:</strong> Se han automatizado pruebas unitarias para garantizar el control de calidad del software.</p>
+                    <p><strong>CE5.c:</strong> Se han resuelto proyectos técnicos colaborativos empleando el sistema de control de versiones Git y repositorios remotos.</p>
+                    <p><strong>CE5.d:</strong> Se han aplicado metodologías ágiles sencillas para organizar el trabajo en equipo en el desarrollo de código.</p>
+                  </td>
+                </tr>
+                <tr class="header">
+                  <td><strong>Tiempo Estimado</strong></td>
+                  <td>6 horas estimadas</td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Herramientas</strong></td>
+                  <td>Visual Studio Code, Python 3 (<code>venv</code>, <code>unittest</code>), Git, GitHub</td>
+                </tr>
+                <tr class="header">
+                  <td><strong>Formato</strong></td>
+                  <td>Enlace al repositorio público/compartido en GitHub y memoria breve con capturas en PDF</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-2">
+        <summary class="summary-title">1. Descripción General y Objetivos <a class="headerlink" href="#page-section-2" title="Enlace permanente">¶</a></summary>
+        <article class="box-card">
+          <p>Esta unidad cierra el bloque presencial capacitando al alumnado en el flujo de trabajo profesional con <strong>Visual Studio Code</strong>, <strong>entornos virtuales</strong>, <strong>depuración visual (debugging)</strong> sin depender de <code>print()</code>, <strong>pruebas unitarias automatizadas</strong> y <strong>control de versiones colaborativo con Git y GitHub</strong>, aplicando una organización ágil básica de tareas mediante tablero Kanban / Issues.</p>
+        </article>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-3">
+        <summary class="summary-title">2. Actividades <a class="headerlink" href="#page-section-3" title="Enlace permanente">¶</a></summary>
+        <article class="box-card">
+          <h4 id="bloque-a-vscode-entornos-virtuales">BLOQUE A: CONFIGURACIÓN DEL IDE Y ENTORNOS VIRTUALES</h4>
+          <ol type="1">
+            <li>
+              <p><strong>Ejercicio 1: Puesta a punto de Visual Studio Code</strong><br>
+              Crea una carpeta de proyecto llamada <code>ut5_utilidades_red</code> y ábrela en VS Code. Instala/verifica las extensiones recomendadas para Python y formateo automático (por ejemplo, <em>Python</em>, <em>Pylance</em> y <em>Black Formatter</em> o <em>autopep8</em>). Documenta con una captura un archivo <code>.py</code> antes y después de aplicar el formateo automático con un clic.</p>
+              <p class="ayuda"><strong>Pista de VS Code:</strong> Abre la paleta de comandos (<code>Ctrl+Shift+P</code>) y busca <em>Format Document</em>, o activa <code>editor.formatOnSave</code> en la configuración del espacio de trabajo.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 2: Creación y aislamiento de un entorno virtual</strong><br>
+              Dentro del proyecto, crea un entorno virtual de Python llamado <code>.venv</code>, selecciónalo como intérprete activo en VS Code e instala una dependencia externa (por ejemplo, <code>requests</code>). Genera el archivo <code>requirements.txt</code> con las dependencias instaladas.</p>
+              <p class="ayuda"><strong>Pista de terminal:</strong> Ejecuta <code>python3 -m venv .venv</code>, activa el entorno y lanza <code>pip freeze &gt; requirements.txt</code> para congelar las versiones exactas.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="box-card">
+          <h4 id="bloque-b-depuracion-pruebas-unitarias">BLOQUE B: DEPURACIÓN VISUAL (DEBUGGING) Y PRUEBAS UNITARIAS</h4>
+          <ol start="3" type="1">
+            <li>
+              <p><strong>Ejercicio 3: Caza de errores con Breakpoints (sin <code>print()</code>)</strong><br>
+              Copia el siguiente script con un fallo lógico en <code>calculo_latencia.py</code>, coloca al menos un <strong>punto de ruptura (breakpoint)</strong> y usa la barra flotante de depuración (<em>Step Over</em>, <em>Step Into</em>, panel <em>Variables</em> y <em>Watch</em>) para localizar por qué la media y la alerta fallan. Adjunta una captura del depurador detenido en el breakpoint mostrando el valor de las variables y entrega el código corregido.</p>
+              <pre><code>def media_latencias(valores):
+    total = 0
+    for i in range(1, len(valores)):
+        total += valores[i]
+    return total / len(valores)
+
+def hay_alerta(latencia_media, umbral=50):
+    if latencia_media &lt; umbral:
+        return True
+    return False
+
+muestras = [20, 35, 80, 90]
+media = media_latencias(muestras)
+print("Media:", media, "Alerta:", hay_alerta(media))</code></pre>
+              <p class="ayuda"><strong>Pista de depuración:</strong> Observa en el panel <em>Variables</em> qué índice se salta el bucle <code>for</code> y cómo evalúa la condición respecto al umbral.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 4: Automatización de pruebas unitarias (<code>unittest</code>)</strong><br>
+              Crea un archivo <code>test_calculo_latencia.py</code> que utilice el módulo estándar <code>unittest</code> para comprobar automáticamente: (a) la media correcta de una lista de latencias, (b) que <code>hay_alerta()</code> devuelve <code>True</code> cuando la media supera el umbral y <code>False</code> cuando está por debajo, y (c) el comportamiento ante una lista vacía.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> Crea una subclase de <code>unittest.TestCase</code> con métodos que empiecen por <code>test_</code> y ejecútalos con <code>python3 -m unittest</code> o desde el panel <em>Testing</em> de VS Code.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="box-card">
+          <h4 id="bloque-c-git-github-colaboracion">BLOQUE C: CONTROL DE VERSIONES CON GIT, GITHUB Y TRABAJO ÁGIL</h4>
+          <ol start="5" type="1">
+            <li>
+              <p><strong>Ejercicio 5: Repositorio local y archivo <code>.gitignore</code></strong><br>
+              Inicializa un repositorio Git en la carpeta del proyecto. Crea un archivo <code>.gitignore</code> adecuado para Python que excluya como mínimo <code>.venv/</code>, <code>__pycache__/</code>, archivos <code>*.pyc</code> y <code>.env</code>. Realiza un primer commit descriptivo (<code>"Estructura inicial del proyecto UT5"</code>) y verifica con <code>git status</code> o el panel de <em>Control de código fuente</em> que el entorno virtual no se rastrea.</p>
+              <p class="ayuda"><strong>Pista de Git:</strong> Crea el <code>.gitignore</code> <em>antes</em> de hacer <code>git add .</code> para evitar subir accidentalmente carpetas pesadas o credenciales.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 6: Publicación en GitHub y ciclo <code>push</code> / <code>pull</code></strong><br>
+              Publica el repositorio en tu cuenta de <strong>GitHub</strong>. Añade un archivo <code>README.md</code> explicando el propósito del proyecto, cómo activar <code>.venv</code> y cómo ejecutar las pruebas unitarias. Haz commit y <code>push</code> de los cambios, y comprueba en el navegador que los archivos aparecen correctamente en el remoto.</p>
+              <p class="ayuda"><strong>Pista de VS Code:</strong> Desde la vista <em>Control de código fuente</em> puedes usar <em>Publish to GitHub</em> y después sincronizar con los botones de <em>Commit</em> y <em>Sync Changes (Push/Pull)</em>.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 7: Mini proyecto colaborativo con ramas e Issues (Metodología ágil)</strong><br>
+              En parejas, trabajad sobre un único repositorio en GitHub. Cread al menos <strong>3 Issues</strong> (por ejemplo: <em>Validación de entrada</em>, <em>Pruebas unitarias</em> y <em>Documentación README</em>) y organizadlas en un tablero simple (<em>Por hacer / En progreso / Hecho</em>). Cada integrante trabajará en una rama distinta (<code>feature/...</code>), realizará al menos un commit y abrirá una <strong>Pull Request</strong> revisada por su compañero/a antes de fusionarla en <code>main</code>.</p>
+              <p class="ayuda"><strong>Pista colaborativa:</strong> Antes de empezar una rama nueva ejecuta siempre <code>git pull</code> en <code>main</code> para trabajar sobre la última versión integrada.</p>
+            </li>
+          </ol>
+        </article>
+
+        <p><em>(Nota: Para la evaluación de esta unidad se comprobará el historial de commits en GitHub, la presencia del archivo <code>.gitignore</code>, la ejecución correcta de los tests unitarios y las evidencias de depuración visual).</em></p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="header-container text-center">
+      <span class="site-title">Curso 2026/2027</span>
+    </div>
+  </footer>
+</body>
+
+</html>

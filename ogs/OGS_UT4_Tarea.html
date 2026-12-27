@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OGS - UT4 Tarea Programación Orientada a Objetos</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>OGS &ndash; UT4 Tarea Programación Orientada a Objetos</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Descargar PDF" aria-label="Descargar PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación por bloques temáticos" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Inicio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <section>
+      <h1 id="tarea-ut4-poo">
+        <strong>UT4 TAREA PROGRAMACIÓN ORIENTADA A OBJETOS, GUI Y BASES DE DATOS</strong>
+      </h1>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-1">
+        <summary class="summary-title">Ficha Técnica de la Actividad</summary>
+        <article class="box-card">
+          <div class="table-wrapper">
+            <table>
+              <tbody>
+                <tr class="header">
+                  <td><strong>Unidad de Trabajo</strong></td>
+                  <td>UT4: Programación orientada a objetos</td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Módulo</strong></td>
+                  <td>Introducción a la Programación y Estructuras de Datos (Optativa - ASIR)</td>
+                </tr>
+                <tr class="header">
+                  <td><strong>Resultado de Aprendizaje Asociado</strong></td>
+                  <td><strong>RA3:</strong> Desarrolla aplicaciones aplicando los principios de la POO.</td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Criterios de Evaluación</strong></td>
+                  <td>
+                    <p><strong>CE3.a:</strong> Se han comprendido los principios fundamentales de la programación orientada a objetos (POO).</p>
+                    <p><strong>CE3.b:</strong> Se han diseñado clases y objetos definiendo atributos y métodos adecuados a los requisitos del problema.</p>
+                    <p><strong>CE3.c:</strong> Se han implementado mecanismos de encapsulamiento, herencia y polimorfismo en programas funcionales.</p>
+                    <p><strong>CE3.d:</strong> Se han utilizado patrones de diseño básicos para la solución estructurada de problemas.</p>
+                    <p><strong>CE3.e:</strong> Se han analizado y optimizado el uso de la memoria en aplicaciones orientadas a objetos, considerando estructuras dinámicas y arrays.</p>
+                  </td>
+                </tr>
+                <tr class="header">
+                  <td><strong>Tiempo Estimado</strong></td>
+                  <td>12 horas estimadas</td>
+                </tr>
+                <tr class="odd">
+                  <td><strong>Herramientas</strong></td>
+                  <td>Visual Studio Code, Python 3, Tkinter, MySQL / MariaDB (<code>mysql-connector-python</code>)</td>
+                </tr>
+                <tr class="header">
+                  <td><strong>Formato</strong></td>
+                  <td>Archivo comprimido <code>.zip</code> con scripts <code>.py</code>, script SQL de prueba y memoria breve en PDF</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-2">
+        <summary class="summary-title">1. Descripción General y Objetivos <a class="headerlink" href="#page-section-2" title="Enlace permanente">¶</a></summary>
+        <article class="box-card">
+          <p>En esta unidad el alumnado aplica el paradigma de la <strong>Programación Orientada a Objetos (POO)</strong> en Python para modelar elementos reales de administración de sistemas y redes. A lo largo de los bloques se practican el diseño de clases, el constructor <code>__init__</code>, las colecciones de instancias, el encapsulamiento, la herencia, la composición, los métodos especiales y el polimorfismo, culminando con el desarrollo de interfaces gráficas básicas mediante <strong>Tkinter</strong> y operaciones CRUD seguras frente a una base de datos <strong>MySQL</strong>.</p>
+        </article>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="page-section-3">
+        <summary class="summary-title">2. Actividades <a class="headerlink" href="#page-section-3" title="Enlace permanente">¶</a></summary>
+        <article class="box-card">
+          <h4 id="bloque-a-clases-objetos-encapsulamiento">BLOQUE A: CLASES, OBJETOS, COLECCIONES Y ENCAPSULAMIENTO</h4>
+          <ol type="1">
+            <li>
+              <p><strong>Ejercicio 1: Modelado de un Servidor de Red</strong><br>
+              Crea una clase <code>Servidor</code> con el método constructor <code>__init__</code> que reciba <code>nombre</code>, <code>ip</code> y <code>estado</code> (por defecto <code>"detenido"</code>). Implementa los métodos <code>iniciar()</code>, <code>detener()</code> y <code>mostrar_info()</code>. Instancia al menos dos servidores distintos y prueba el cambio de estado de cada uno.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> Define el constructor como <code>def __init__(self, nombre, ip, estado="detenido"):</code> y utiliza <code>self.estado</code> para actualizar el estado interno del objeto.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 2: Inventario de Equipos (Lista de Instancias)</strong><br>
+              Partiendo de la clase <code>Equipo</code> (atributos <code>hostname</code>, <code>ram_gb</code> y <code>sistema_operativo</code>), almacena al menos 4 objetos en una lista. Recorre la colección para mostrar los equipos con más de 16 GB de RAM y calcular la memoria RAM total instalada en el laboratorio.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> Usa un bucle <code>for eq in inventario:</code> accediendo a <code>eq.ram_gb</code> o una comprensión de lista como <code>sum(eq.ram_gb for eq in inventario)</code>.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 3: Cuenta de Usuario con Encapsulamiento</strong><br>
+              Diseña una clase <code>CuentaUsuario</code> que proteja los atributos <code>__usuario</code> y <code>__cuota_mb</code>. Implementa métodos <em>getter</em> y <em>setter</em> (o decoradores <code>@property</code>) que impidan asignar cuotas negativas o superiores a <code>10240</code> MB, mostrando un mensaje controlado si el valor no es válido.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> Los atributos privados con doble guion bajo (<code>self.__cuota_mb</code>) evitan modificaciones directas accidentales desde fuera de la clase.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 4: Contador Global de Conexiones (Atributo Estático)</strong><br>
+              Crea una clase <code>SesionSSH</code> que utilice un atributo de clase <code>sesiones_activas = 0</code>. Cada vez que se cree una instancia se incrementará el contador, y al llamar a <code>cerrar()</code> se decrementará (sin bajar de 0). Añade un método de clase <code>@classmethod</code> que devuelva el total de sesiones activas.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> Accede al contador con <code>SesionSSH.sesiones_activas</code> o mediante <code>cls.sesiones_activas</code> dentro de un <code>@classmethod</code>.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="box-card">
+          <h4 id="bloque-b-herencia-composicion-polimorfismo">BLOQUE B: HERENCIA, COMPOSICIÓN, MÉTODOS ESPECIALES Y POLIMORFISMO</h4>
+          <ol start="5" type="1">
+            <li>
+              <p><strong>Ejercicio 5: Jerarquía de Dispositivos de Red (Herencia Simple y <code>super()</code>)</strong><br>
+              Crea una clase base <code>DispositivoRed</code> con <code>nombre</code> e <code>ip</code> y un método <code>descripcion()</code>. Crea dos subclases: <code>Router</code> (añade <code>num_puertos_wan</code>) y <code>Switch</code> (añade <code>num_puertos_lan</code> y <code>gestionable</code>). Reutiliza el constructor del padre con <code>super().__init__(...)</code> y sobrescribe <code>descripcion()</code> en cada subclase.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> En <code>Router.__init__</code> llama primero a <code>super().__init__(nombre, ip)</code> antes de inicializar los atributos propios.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 6: Rack de Comunicaciones (Composición / Delegación)</strong><br>
+              Diseña una clase <code>Rack</code> que contenga una lista de objetos <code>DispositivoRed</code>. Implementa métodos para añadir dispositivos (<code>instalar(dispositivo)</code>), eliminar por nombre (<code>retirar(nombre)</code>) y listar el contenido delegando en el método <code>descripcion()</code> de cada objeto instalado.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> La composición representa una relación "tiene un": el <code>Rack</code> <em>tiene</em> dispositivos en <code>self.dispositivos = []</code>.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 7: Métodos Especiales (<code>__str__</code>, <code>__eq__</code> y <code>__len__</code>)</strong><br>
+              Amplía la clase <code>DispositivoRed</code> para implementar <code>__str__</code> (representación legible al hacer <code>print()</code>) y <code>__eq__</code> (dos dispositivos son iguales si comparten la misma <code>ip</code>). En la clase <code>Rack</code>, implementa <code>__len__</code> para que <code>len(mi_rack)</code> devuelva el número de equipos instalados.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> En <code>__eq__(self, otro)</code> conviene comprobar <code>isinstance(otro, DispositivoRed)</code> antes de comparar <code>self.ip == otro.ip</code>.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 8: Auditoría Polimórfica de Servicios</strong><br>
+              Implementa las clases <code>ServicioWeb</code>, <code>ServicioBD</code> y <code>ServicioSSH</code> con un método común <code>comprobar_estado()</code>. Escribe una función externa <code>auditar_servicios(lista_servicios)</code> que recorra una lista heterogénea e invoque <code>comprobar_estado()</code> en cada elemento, mostrando también su tipo mediante <code>type()</code> o <code>isinstance()</code>.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> El polimorfismo permite tratar distintos tipos de objetos de forma uniforme siempre que implementen la misma interfaz de método.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="box-card">
+          <h4 id="bloque-c-gui-tkinter-mysql">BLOQUE C: INTERFACES GRÁFICAS (TKINTER) Y CONEXIÓN A MYSQL</h4>
+          <ol start="9" type="1">
+            <li>
+              <p><strong>Ejercicio 9: Formulario de Alta de Servidores con Tkinter</strong><br>
+              Desarrolla una ventana gráfica con <code>tkinter</code> que permita introducir el <em>hostname</em>, la <em>dirección IP</em> y el <em>sistema operativo</em> mediante etiquetas (<code>Label</code>) y campos de entrada (<code>Entry</code>). Al pulsar el botón <em>Registrar</em>, valida que no haya campos vacíos, crea una instancia de <code>Servidor</code> y muestra una confirmación usando <code>messagebox</code> o actualizando una etiqueta de resultado.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> Organiza los controles usando <code>.grid(row=..., column=..., padx=5, pady=5)</code> y no olvides iniciar el bucle de eventos con <code>ventana.mainloop()</code>.</p>
+            </li>
+            <li>
+              <p><strong>Ejercicio 10: Mini Gestor CRUD de Incidencias con MySQL</strong><br>
+              Crea una tabla <code>incidencias(id, equipo, descripcion, estado)</code> en MySQL/MariaDB. Implementa una clase <code>RepositorioIncidencias</code> que gestione la conexión segura mediante <code>mysql.connector</code> y ofrezca métodos parametrizados para <strong>insertar</strong>, <strong>listar</strong>, <strong>actualizar estado</strong> y <strong>eliminar</strong> incidencias, cerrando siempre el cursor y la conexión en un bloque <code>finally</code>.</p>
+              <p class="ayuda"><strong>Pista de Python:</strong> Utiliza siempre consultas parametrizadas con marcadores <code>%s</code> (por ejemplo, <code>cursor.execute("INSERT INTO ...", (equipo, desc, estado))</code>) para evitar inyección SQL, y llama a <code>conexion.commit()</code> tras cada modificación.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="box-card">
+          <h4 id="bloque-de-consolidacion-ut4">2.1. ACTIVIDAD INTEGRADORA (AMPLIACIÓN)</h4>
+          <ol type="A">
+            <li>
+              <p><strong>Ejercicio A: Panel de Control de Inventario (POO + Tkinter + MySQL)</strong><br>
+              <strong>Objetivo:</strong> Integrar los conocimientos de la unidad en una única aplicación de escritorio.<br>
+              <strong>Requisitos:</strong> Combina la interfaz Tkinter del Ejercicio 9 con la clase repositorio del Ejercicio 10 para dar de alta, consultar en pantalla y cambiar el estado de los servidores almacenados en MySQL, encapsulando la lógica de negocio en clases independientes de la interfaz.</p>
+              <p class="ayuda"><strong>Pista de arquitectura:</strong> Separa el código en dos archivos: <code>modelos_bd.py</code> (clases POO y acceso a datos) y <code>app_gui.py</code> (interfaz gráfica con Tkinter).</p>
+            </li>
+          </ol>
+        </article>
+
+        <p><em>(Nota: Estas actividades se trabajarán y evaluarán de forma progresiva en las sesiones prácticas del aula para verificar el dominio de la POO, el desarrollo de interfaces gráficas y el acceso seguro a bases de datos).</em></p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="header-container text-center">
+      <span class="site-title">Curso 2026/2027</span>
+    </div>
+  </footer>
+</body>
+
+</html>
