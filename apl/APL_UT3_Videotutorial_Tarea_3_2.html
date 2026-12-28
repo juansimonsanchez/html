@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videotutorial interactivo — APL UT3 Tarea 3.2 · Configuración y Personalización de Moodle</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a30;
+      --panel-alt: #18223d;
+      --border: #263357;
+      --text: #eef2ff;
+      --muted: #9fb0d6;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #fb7185;
+      --code-bg: #070b16;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1b2248 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101f;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    header h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    header p { margin: 0; font-size: 12px; color: var(--muted); }
+    .header-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      transition: 0.15s;
+    }
+    .btn-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      padding: 20px 24px 100px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+      aside { order: 2; }
+    }
+
+    aside {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      height: fit-content;
+      max-height: calc(100vh - 180px);
+      overflow-y: auto;
+    }
+    aside h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 4px 8px 12px;
+    }
+    .scene-list { display: flex; flex-direction: column; gap: 6px; }
+    .scene-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      transition: 0.15s;
+    }
+    .scene-item:hover { background: var(--panel-alt); color: var(--text); }
+    .scene-item.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .scene-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--panel-alt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .scene-item.active .scene-num { background: var(--accent); color: #06101f; }
+    .scene-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .scene-time { font-size: 11px; color: var(--muted); opacity: 0.8; }
+
+    .stage {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .slide { display: none; padding: 28px 32px; animation: fadeIn 0.25s ease; }
+    .slide.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .slide h2 { margin: 0 0 12px; font-size: 26px; line-height: 1.25; }
+    .slide-lead { font-size: 15px; line-height: 1.6; color: #d6e0f5; margin: 0 0 20px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 15px; color: var(--text); }
+    .card p, .card li { font-size: 13.5px; line-height: 1.55; color: #cdd8f2; }
+    .card ul, .card ol { margin: 8px 0 0; padding-left: 18px; }
+
+    .status-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+    .pill-warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .media-box {
+      margin: 14px 0;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .media-box img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .media-caption { margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .callout.warn { border-left-color: var(--warn); background: rgba(251, 191, 36, 0.08); }
+    .callout.ok { border-left-color: var(--ok); background: rgba(52, 211, 153, 0.08); }
+
+    .narration-box {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(167, 139, 250, 0.1);
+      border: 1px dashed rgba(167, 139, 250, 0.45);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e4dcff;
+    }
+    .narration-box strong { color: #c4b5fd; }
+
+    .player-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(11, 16, 32, 0.96);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 12px 24px 14px;
+      z-index: 20;
+    }
+    .progress-track {
+      height: 5px;
+      background: var(--panel-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 8%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ctrl-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06101f; border: none; }
+    .ctrl-btn.active { border-color: var(--ok); color: var(--ok); }
+    .counter { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="badge">VIDEOTUTORIAL · TAREA 3.2</span>
+      <div>
+        <h1>Configuración Inicial y Personalización de Moodle</h1>
+        <p>APL · UT3 · Instancia celia (IES Celia Viñas) · http://172.16.12.102/moodle</p>
+      </div>
+    </div>
+    <div class="header-links">
+      <a class="btn-link" href="APL_UT3_Tarea_3_2_Configuracion_Inicial_y_Personalizacion.html">Ver enunciado Tarea 3.2</a>
+      <a class="btn-link" href="APL_UT3_Videotutorial_Moodle.html">← Videotutorial 3.1</a>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <h2>Escenas del videotutorial</h2>
+      <div class="scene-list" id="sceneList"></div>
+    </aside>
+
+    <section class="stage">
+      <!-- ESCENA 1 -->
+      <article class="slide active" data-title="Introducción y bloques" data-time="00:00 – 00:50" data-narration="Bienvenidos al videotutorial de la Tarea 3.2 de Aplicaciones Web. Partiendo de Moodle 4.5.17 ya instalado y en español, vamos a configurar los ajustes generales, personalizar la apariencia con el tema Classic y bloques, revisar SMTP, probar el modo mantenimiento, crear dos usuarios de prueba, definir el rol Tutor de Apoyo y ajustar la política de contraseñas.">
+        <div class="slide-kicker">Escena 1 · Introducción</div>
+        <h2>Tarea 3.2: Configuración Inicial y Personalización</h2>
+        <p class="slide-lead">Recorrido práctico completo realizado sobre tu Moodle real (<code>http://172.16.12.102/moodle/</code>), alineado con los bloques A, B, C y D de la práctica.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Qué vas a dominar (RA2 · CE2.b, CE2.c, CE2.d)</h3>
+            <ul>
+              <li><strong>Configuración general:</strong> nombre completo/corto, zona horaria <code>Europe/Madrid</code> e idioma <code>es</code>.</li>
+              <li><strong>Apariencia:</strong> tema <code>Classic</code>, bloques <em>Usuarios en línea</em> y <em>Cursos</em>, y escudo del centro.</li>
+              <li><strong>Operación:</strong> correo saliente (SMTP) y modo mantenimiento personalizado.</li>
+              <li><strong>Usuarios, roles y seguridad:</strong> profesor y estudiante de prueba, rol <em>Tutor de Apoyo</em> y política de contraseñas de 10 caracteres.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Entrega y rúbrica</h3>
+            <ul>
+              <li><strong>Archivo:</strong> único PDF <code>Tarea3.2_ApellidosNombre.pdf</code>.</li>
+              <li><strong>Funcionalidad (40%):</strong> todo configurado sin errores.</li>
+              <li><strong>Memoria (50%):</strong> capturas propias identificadas, pies explicativos y preguntas respondidas con tus palabras.</li>
+              <li><strong>Presentación (10%):</strong> portada, índice, texto justificado y conclusión personal.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Partiendo de nuestro Moodle 4.5 ya instalado en español, completaremos los ajustes generales, la apariencia con tema Classic y bloques, la revisión de SMTP, el modo mantenimiento, dos usuarios de prueba, el rol personalizado Tutor de Apoyo y la política de contraseñas.</div>
+      </article>
+
+      <!-- ESCENA 2 -->
+      <article class="slide" data-title="1. Nombre del sitio" data-time="00:50 – 01:35" data-narration="Empezamos por la Configuración General. En Ajustes de la página principal del sitio comprobamos el nombre completo IES Celia Viñas y el nombre corto celia. El nombre corto se usa en la navegación y rutas del sistema, por eso conviene que sea breve y claro.">
+        <div class="slide-kicker">Escena 2 · Bloque A — Configuración general</div>
+        <h2>Ajustes de la página principal del sitio</h2>
+        <p class="slide-lead">Ruta: <strong>Administración del sitio → General → Página principal del sitio → Ajustes de la página principal del sitio</strong> (<code>admin/settings.php?section=frontpagesettings</code>).</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Valores configurados</h3>
+            <ul>
+              <li><code>Full site name</code>: <strong><code>IES Celia Viñas</code></strong></li>
+              <li><code>Short name for site</code>: <strong><code>celia</code></strong></li>
+            </ul>
+            <p style="margin-top:10px;"><span class="status-pill pill-ok">Aplicado</span> Asegúrate de que en la captura se vea tu IP (<code>172.16.12.102</code>) en la barra del navegador.</p>
+          </div>
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_tarea_3_2/01_frontpagesettings.png" alt="Captura real: ajustes de la página principal del sitio">
+            <div class="media-caption">Captura real #1 — <code>frontpagesettings</code></div>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> En los ajustes de la página principal verificamos que el nombre completo es IES Celia Viñas y el nombre corto es celia. Un nombre corto claro evita encabezados saturados y facilita la identificación en los menús.</div>
+      </article>
+
+      <!-- ESCENA 3 -->
+      <article class="slide" data-title="1. Zona horaria e idioma" data-time="01:35 – 02:25" data-narration="Ahora cambiamos la zona horaria predeterminada de Europe/London a Europe/Madrid en Ajustes de ubicación y guardamos los cambios. Después verificamos en Ajustes de idioma que Español Internacional sigue establecido como idioma predeterminado.">
+        <div class="slide-kicker">Escena 3 · Bloque A — Ubicación e idioma</div>
+        <h2>Zona horaria <code>Europe/Madrid</code> e idioma <code>es</code></h2>
+        <p class="slide-lead">Ajustamos la hora real del centro para que entregas, exámenes y registros coincidan, y confirmamos el idioma predeterminado de la plataforma.</p>
+        <div class="grid-2">
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_tarea_3_2/02_locationsettings.png" alt="Captura real: zona horaria Europe/Madrid">
+            <div class="media-caption">Captura real #2 — <code>locationsettings</code> (<code>Europe/Madrid</code>)</div>
+          </div>
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_tarea_3_2/03_langsettings.png" alt="Captura real: idioma predeterminado Español - Internacional">
+            <div class="media-caption">Captura real #3 — <code>langsettings</code> (<code>es</code>)</div>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Ruta exacta para la pregunta del enunciado:</strong> <code>Administración del sitio → General → Idioma → Ajustes de idioma</code> (<code>admin/settings.php?section=langsettings</code>).
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> En Ajustes de ubicación cambiamos la zona horaria a Europe/Madrid y guardamos. En Ajustes de idioma confirmamos que Español Internacional está como idioma predeterminado.</div>
+      </article>
+
+      <!-- ESCENA 4 -->
+      <article class="slide" data-title="2. Tema Classic y bloques" data-time="02:25 – 03:30" data-narration="En Apariencia cambiamos el tema predeterminado a Classic. Luego vamos a la página principal del sitio, activamos el modo de edición y añadimos los bloques Usuarios en línea y Cursos. Por último, subiremos el escudo del IES Celia Viñas en los tres apartados de logotipos.">
+        <div class="slide-kicker">Escena 4 · Bloque B — Apariencia</div>
+        <h2>Tema <code>Classic</code>, bloques y logotipos del centro</h2>
+        <p class="slide-lead">Cambiamos a <strong>Classic</strong> en <code>admin/themeselector.php</code>, activamos el <strong>Modo de edición</strong> en la portada (<code>/?redirect=0</code>) y añadimos los bloques <strong>Usuarios en línea</strong> y <strong>Cursos</strong>.</p>
+        <div class="media-box">
+          <img src="media_videotutorial_tarea_3_2/05_portada_classic_bloques.png" alt="Captura real: portada con tema Classic y bloques Usuarios en línea y Cursos">
+          <div class="media-caption">Captura real #5 — Portada con tema <strong>Classic</strong> activo y bloques <code>Usuarios en línea</code> y <code>Cursos</code>.</div>
+        </div>
+        <div class="callout warn">
+          <strong>Dos toques manuales para completar al 100% el enunciado:</strong>
+          <ul>
+            <li>En <strong>Apariencia → Logotipos</strong>, sube <code>logo.png</code> del IES Celia Viñas en los <strong>tres campos de logotipo</strong>.</li>
+            <li>Si tu profesor pide un tema externo adicional de <code>moodle.org/plugins</code>, instálalo desde <strong>Extensiones → Instalar complementos</strong> antes de volver a dejar <strong>Classic</strong> como predeterminado.</li>
+          </ul>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Activamos el tema Classic en el selector de temas y añadimos en la portada los bloques Usuarios en línea y Cursos. Para rematar la personalización, subimos el logo del IES Celia Viñas en los tres campos de Apariencia, Logotipos.</div>
+      </article>
+
+      <!-- ESCENA 5 -->
+      <article class="slide" data-title="3. Correo saliente (SMTP)" data-time="03:30 – 04:15" data-narration="En Configuración de correo saliente vemos dónde se conecta Moodle a un servidor SMTP real. En esta práctica solo hacemos la captura sin rellenarlo, pero en un entorno real es fundamental para enviar notificaciones, recuperaciones de contraseña y avisos de tareas.">
+        <div class="slide-kicker">Escena 5 · Correo electrónico (solo lectura)</div>
+        <h2>Configuración de correo saliente (SMTP)</h2>
+        <p class="slide-lead">Ruta: <strong>Administración del sitio → Servidor → Correo → Configuración de correo saliente</strong> (<code>admin/settings.php?section=outgoingmailconfig</code>). <strong>Solo captura; no lo modificamos.</strong></p>
+        <div class="grid-2">
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_tarea_3_2/06_smtp_config.png" alt="Captura real: configuración SMTP de Moodle">
+            <div class="media-caption">Captura real #6 — Parámetros SMTP (<code>outgoingmailconfig</code>)</div>
+          </div>
+          <div class="card">
+            <h3>¿Por qué es clave en un sistema real?</h3>
+            <ul>
+              <li>Permite recuperar contraseñas olvidadas y confirmar cuentas nuevas.</li>
+              <li>Envía avisos de entregas, calificaciones, mensajes privados y foros.</li>
+              <li>Sin SMTP configurado y autenticado (TLS/SSL), los correos no salen o acaban en spam.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Aquí vemos los ajustes de servidor SMTP, seguridad y usuario de envío. En la práctica no lo configuramos, pero en producción es indispensable para recuperación de contraseñas, avisos de entregas y notificaciones de cursos.</div>
+      </article>
+
+      <!-- ESCENA 6 -->
+      <article class="slide" data-title="4. Modo mantenimiento" data-time="04:15 – 05:00" data-narration="Activamos el modo mantenimiento con un mensaje personalizado para avisar a los usuarios que no son administradores. Guardamos la captura, y muy importante, lo desactivamos justo después para que la plataforma siga operativa.">
+        <div class="slide-kicker">Escena 6 · Operación del sitio</div>
+        <h2>Modo mantenimiento con mensaje personalizado</h2>
+        <p class="slide-lead">Ruta: <strong>Administración del sitio → Servidor → Modo mantenimiento</strong> (<code>admin/settings.php?section=maintenancemode</code>).</p>
+        <div class="media-box">
+          <img src="media_videotutorial_tarea_3_2/07_modo_mantenimiento_config.png" alt="Captura real: modo mantenimiento activado con mensaje personalizado">
+          <div class="media-caption">Captura real #7 — Mensaje personalizado: <em>«Plataforma IES Celia Viñas en mantenimiento programado. Volvemos en unos minutos.»</em></div>
+        </div>
+        <div class="callout ok">
+          <strong>Ya desactivado:</strong> tras guardar la captura, el modo mantenimiento volvió a ponerse en <strong>Deshabilitar</strong> para que Moodle siga funcionando normalmente. <em>Para la memoria, puedes abrir una ventana de incógnito mientras esté activo para capturar cómo lo ve un usuario sin sesión.</em>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Activamos el modo mantenimiento y escribimos un mensaje claro para los alumnos. Tomamos una captura de cómo lo vería un usuario sin sesión y, al terminar, lo desactivamos para devolver la plataforma a la normalidad.</div>
+      </article>
+
+      <!-- ESCENA 7 -->
+      <article class="slide" data-title="5. Usuarios de prueba" data-time="05:00 – 05:50" data-narration="En el Bloque C creamos manualmente dos cuentas de prueba: Carlos como profesor y Lucía como estudiante. Comprobamos en el listado de usuarios que ambos aparecen junto al administrador.">
+        <div class="slide-kicker">Escena 7 · Bloque C — Usuarios y perfiles</div>
+        <h2>Creación de dos usuarios de prueba</h2>
+        <p class="slide-lead">Ruta: <strong>Administración del sitio → Usuarios → Cuentas → Agregar un usuario</strong> (<code>user/editadvanced.php?id=-1</code>) y comprobación en <strong>Examinar lista de usuarios</strong> (<code>admin/user.php</code>).</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Cuentas creadas en tu Moodle</h3>
+            <ul>
+              <li><strong>Profesor:</strong> <code>profesor.prueba</code> · <em>Carlos Profesor Prueba</em> · <code>profesor.prueba@iescelia.local</code></li>
+              <li><strong>Estudiante:</strong> <code>estudiante.prueba</code> · <em>Lucia Estudiante Prueba</em> · <code>estudiante.prueba@iescelia.local</code></li>
+            </ul>
+            <p style="margin-top:10px;"><span class="status-pill pill-ok">Verificado</span> Los 3 usuarios (<code>admin</code>, <code>profesor.prueba</code>, <code>estudiante.prueba</code>) aparecen en el listado.</p>
+          </div>
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_tarea_3_2/08_listado_usuarios.png" alt="Captura real: listado de usuarios con admin, profesor y estudiante">
+            <div class="media-caption">Captura real #8 — <code>admin/user.php</code></div>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Creamos manualmente las cuentas profesor.prueba y estudiante.prueba. Después entramos en Examinar lista de usuarios para confirmar que ambas están activas junto a la cuenta admin.</div>
+      </article>
+
+      <!-- ESCENA 8 -->
+      <article class="slide" data-title="6. Rol Tutor de Apoyo" data-time="05:50 – 06:50" data-narration="En el Bloque D creamos el rol personalizado Tutor de Apoyo usando como arquetipo Profesor sin permiso de edición. Activando Mostrar avanzadas permitimos ver informes de actividad y bloqueamos ver todos los blogs de usuario.">
+        <div class="slide-kicker">Escena 8 · Bloque D — Roles y permisos</div>
+        <h2>Rol personalizado <code>Tutor de Apoyo</code></h2>
+        <p class="slide-lead">Ruta: <strong>Administración del sitio → Usuarios → Permisos → Definir roles</strong> (<code>admin/roles/define.php?action=add</code>).</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Configuración aplicada (ID <code>9</code>)</h3>
+            <ul>
+              <li><strong>Arquetipo base:</strong> <code>Profesor sin permiso de edición</code> (<code>teacher</code>).</li>
+              <li><strong>Nombre corto / completo:</strong> <code>tutor_apoyo</code> / <strong>Tutor de Apoyo</strong>.</li>
+              <li><code>report/outline:view</code> y <code>report/log:view</code>: <span class="status-pill pill-ok">Permitir</span> (ver informes de actividad).</li>
+              <li><code>moodle/blog:view</code>: <span class="status-pill pill-warn">Prevenir</span> (no ver todos los blogs de usuario).</li>
+            </ul>
+          </div>
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_tarea_3_2/09_rol_tutor_apoyo.png" alt="Captura real: rol Tutor de Apoyo creado">
+            <div class="media-caption">Captura real #9 — <code>define.php?action=view&amp;roleid=9</code></div>
+          </div>
+        </div>
+        <div class="callout warn">
+          <strong>Revisión rápida pendiente:</strong> entra en la pestaña <strong>Permitir asignar roles</strong> y marca las casillas tal como pide la captura de referencia del enunciado (<code>media_APL_UT3_Tarea_3_2_Configuracion_Inicial_y_Personalizacion/image5.png</code>).
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Creamos el rol Tutor de Apoyo basado en Profesor sin permiso de edición. Con Mostrar avanzadas permitimos ver informes de actividad y prevenimos ver todos los blogs. Por último ajustamos la matriz en Permitir asignar roles.</div>
+      </article>
+
+      <!-- ESCENA 9 -->
+      <article class="slide" data-title="7. Política de contraseñas" data-time="06:50 – 07:35" data-narration="En Seguridad, Políticas del sitio, ajustamos la política de contraseñas a un mínimo de 10 caracteres alfanuméricos, exigiendo una mayúscula, una minúscula y un dígito, pero sin obligar a incluir un carácter especial.">
+        <div class="slide-kicker">Escena 9 · Seguridad</div>
+        <h2>Política de contraseñas (10 caracteres alfanuméricos)</h2>
+        <p class="slide-lead">Ruta: <strong>Administración del sitio → Seguridad → Políticas del sitio</strong> (<code>admin/settings.php?section=sitepolicies</code>).</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Valores guardados</h3>
+            <table>
+              <thead><tr><th>Parámetro</th><th>Valor</th></tr></thead>
+              <tbody>
+                <tr><td><code>minpasswordlength</code> (longitud mínima)</td><td><strong><code>10</code></strong></td></tr>
+                <tr><td><code>minpassworddigits</code> (dígitos)</td><td><strong><code>1</code></strong></td></tr>
+                <tr><td><code>minpasswordlower</code> (minúsculas)</td><td><strong><code>1</code></strong></td></tr>
+                <tr><td><code>minpasswordupper</code> (mayúsculas)</td><td><strong><code>1</code></strong></td></tr>
+                <tr><td><code>minpasswordnonalphanum</code> (no alfanuméricos)</td><td><strong><code>0</code></strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_tarea_3_2/10_politica_contrasenas.png" alt="Captura real: política de contraseñas configurada">
+            <div class="media-caption">Captura real #10 — <code>sitepolicies</code></div>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Configuramos la longitud mínima en 10 caracteres con al menos una mayúscula, una minúscula y un número, dejando en cero el mínimo de caracteres no alfanuméricos, y guardamos los cambios.</div>
+      </article>
+
+      <!-- ESCENA 10 -->
+      <article class="slide" data-title="8. Respuestas a preguntas" data-time="07:35 – 08:30" data-narration="Repasamos brevemente las preguntas clave de la Tarea 3.2: por qué importa el nombre corto, cuál es la ruta exacta del idioma predeterminado, qué son los bloques y qué diferencia hay entre usuario, perfil y rol.">
+        <div class="slide-kicker">Escena 10 · Preguntas teóricas</div>
+        <h2>Guía de respuestas para tu memoria (usa tus propias palabras)</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Sobre el nombre corto e idioma</h3>
+            <ul>
+              <li><strong>¿Por qué importa el nombre corto?</strong> Identifica el sitio en la barra de navegación, migas de pan, títulos de pestaña y exportaciones. Si es demasiado largo o ambiguo rompe el diseño móvil y confunde a los usuarios.</li>
+              <li><strong>Ruta exacta del idioma predeterminado:</strong> <code>Administración del sitio → General → Idioma → Ajustes de idioma</code>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Sobre bloques, usuarios, perfiles y roles</h3>
+            <ul>
+              <li><strong>¿Qué son los bloques?</strong> Módulos laterales/adicionales (ej. <em>Usuarios en línea</em>, <em>Cursos</em>) que añaden información y accesos rápidos, mejorando la usabilidad sin recargar la portada.</li>
+              <li><strong>Usuario vs. Perfil vs. Rol:</strong> el <em>usuario</em> es la cuenta de acceso; el <em>perfil</em> son sus datos personales y preferencias; el <em>rol</em> define qué permisos y acciones puede realizar.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Recordad redactar estas respuestas con vuestras propias palabras en el PDF, relacionándolas siempre con las capturas que habéis realizado en vuestra instancia.</div>
+      </article>
+
+      <!-- ESCENA 11 -->
+      <article class="slide" data-title="Cierre y checklist PDF" data-time="08:30 – 09:10" data-narration="Con esto completamos toda la Tarea 3.2. Repasamos el checklist final antes de exportar el PDF: logo subido en los tres campos, matriz Permitir asignar roles revisada, todas las capturas identificadas y texto justificado.">
+        <div class="slide-kicker">Escena 11 · Cierre y entrega</div>
+        <h2>Checklist final para <code>Tarea3.2_ApellidosNombre.pdf</code></h2>
+        <div class="card">
+          <h3>Revisa antes de entregar</h3>
+          <ul>
+            <li>☐ Portada, índice, introducción, apartados numerados, texto justificado y conclusión personal.</li>
+            <li>☐ Capturas identificadas (usuario o IP <code>172.16.12.102</code>) con pie explicativo propio debajo.</li>
+            <li>☐ Subir el escudo del IES Celia Viñas en los tres campos de <strong>Apariencia → Logotipos</strong>.</li>
+            <li>☐ Revisar la pestaña <strong>Permitir asignar roles</strong> (referencia <code>image5.png</code>) y añadir su captura.</li>
+            <li>☐ Confirmar que el modo mantenimiento quedó desactivado y que el PDF incluye todas las respuestas propias.</li>
+          </ul>
+        </div>
+        <div class="callout ok">
+          <strong>Estado actual de tu Moodle:</strong> todo configurado, <strong>modo mantenimiento desactivado</strong>, tema <strong>Classic</strong> activo, usuarios de prueba creados, rol <strong>Tutor de Apoyo</strong> operativo y política de contraseñas guardada.
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> ¡Enhorabuena! Tu plataforma Moodle ya está configurada, personalizada y lista para la Tarea 3.3. Solo falta repasar el checklist y entregar tu memoria en formato PDF.</div>
+      </article>
+    </section>
+  </main>
+
+  <div class="player-bar">
+    <div class="progress-track" id="progressTrack" title="Haz clic para saltar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="controls">
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="prevBtn">← Anterior</button>
+        <button class="ctrl-btn primary" id="playBtn">▶ Reproducir</button>
+        <button class="ctrl-btn" id="nextBtn">Siguiente →</button>
+      </div>
+      <span class="counter" id="counter">Escena 1 / 11</span>
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="voiceBtn">🔊 Narración (es-ES): OFF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const sceneList = document.getElementById('sceneList');
+    const progressFill = document.getElementById('progressFill');
+    const progressTrack = document.getElementById('progressTrack');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const playBtn = document.getElementById('playBtn');
+    const voiceBtn = document.getElementById('voiceBtn');
+
+    let current = 0, playing = false, timer = null, voiceOn = false;
+
+    slides.forEach((slide, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'scene-item' + (i === 0 ? ' active' : '');
+      btn.innerHTML = `<span class="scene-num">${i + 1}</span><span class="scene-meta"><span>${slide.dataset.title}</span><span class="scene-time">${slide.dataset.time}</span></span>`;
+      btn.addEventListener('click', () => goTo(i));
+      sceneList.appendChild(btn);
+    });
+    const items = Array.from(sceneList.querySelectorAll('.scene-item'));
+
+    function stopSpeech() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+    function speakCurrent() {
+      if (!voiceOn || !('speechSynthesis' in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(slides[current].dataset.narration || '');
+      utter.lang = 'es-ES';
+      utter.rate = 1.02;
+      utter.onend = () => { if (playing && current < slides.length - 1) goTo(current + 1); };
+      window.speechSynthesis.speak(utter);
+    }
+    function goTo(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      items.forEach((it, i) => it.classList.toggle('active', i === current));
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      counter.textContent = `Escena ${current + 1} / ${slides.length}`;
+      items[current].scrollIntoView({ block: 'nearest' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (voiceOn && playing) speakCurrent();
+    }
+    function setPlaying(state) {
+      playing = state;
+      playBtn.textContent = playing ? '⏸ Pausar' : '▶ Reproducir';
+      clearInterval(timer);
+      if (playing) {
+        if (voiceOn && 'speechSynthesis' in window) speakCurrent();
+        else timer = setInterval(() => { if (current < slides.length - 1) goTo(current + 1); else setPlaying(false); }, 9000);
+      } else stopSpeech();
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+    playBtn.addEventListener('click', () => setPlaying(!playing));
+    voiceBtn.addEventListener('click', () => {
+      voiceOn = !voiceOn;
+      voiceBtn.textContent = `🔊 Narración (es-ES): ${voiceOn ? 'ON' : 'OFF'}`;
+      voiceBtn.classList.toggle('active', voiceOn);
+      if (!voiceOn) stopSpeech();
+      else if (playing) { clearInterval(timer); speakCurrent(); }
+    });
+    progressTrack.addEventListener('click', (e) => {
+      const rect = progressTrack.getBoundingClientRect();
+      goTo(Math.floor(((e.clientX - rect.left) / rect.width) * slides.length));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') goTo(current + 1);
+      else if (e.key === 'ArrowLeft') goTo(current - 1);
+      else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+    });
+  </script>
+</body>
+</html>
