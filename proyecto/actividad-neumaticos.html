@@ -85,6 +85,36 @@
       padding: 1rem 1.2rem;
       margin-top: 1rem;
     }
+
+    .encuesta-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid #7c3aed;
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn-encuesta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+      padding: 0.6rem 1.15rem;
+      background: #6d28d9;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-encuesta:hover,
+    .btn-encuesta:focus {
+      background: #5b21b6;
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
@@ -123,6 +153,7 @@
           <li><a href="#pruebas" class="nav-link">11 Pruebas</a></li>
           <li><a href="#evaluacion" class="nav-link">Evaluación</a></li>
           <li><a href="#otras-ensenanzas" class="nav-link">Otros ciclos</a></li>
+          <li><a href="#encuesta" class="nav-link">Encuesta</a></li>
         </ul>
       </nav>
     </div>
@@ -563,6 +594,7 @@ mysql -u root -p [COMPLETAR] &lt; copia_ruedas.sql</code></pre>
               <li>Los archivos corregidos de tu actividad.</li>
               <li>Capturas de pantalla donde se vea que funciona correctamente y aparezca tu nombre de usuario en el ordenador.</li>
               <li>Un pequeño texto (5-6 líneas) explicando <strong>qué le preguntaste a la IA local (Open WebUI)</strong> y <strong>si tuviste que corregir algo</strong> de lo que te respondió.</li>
+              <li>Completar la <a href="#encuesta">encuesta del alumnado</a> sobre las actividades y el uso de la IA local.</li>
             </ol>
           </div>
           </article>
@@ -670,6 +702,26 @@ mysql -u root -p [COMPLETAR] &lt; copia_ruedas.sql</code></pre>
           <p><strong>Entregable:</strong> lista priorizada de riesgos, evidencias de configuración y propuesta de mejora verificada.</p>
         </article>
       </details>
+      </details>
+    </section>
+
+    <section>
+      <details class="accordion" id="encuesta" open>
+        <summary class="summary-title">Encuesta para el alumnado <a class="headerlink" href="#encuesta" title="Enlace permanente">¶</a></summary>
+        <article class="box-card">
+          <h2>Valoración de las actividades y del uso de la IA local</h2>
+          <p>Al terminar tu actividad, rellena esta breve encuesta anónima para ayudarnos a mejorar el proyecto. Solo te llevará unos minutos.</p>
+          <div class="encuesta-box">
+            <p><strong>¿Qué valoramos en la encuesta?</strong></p>
+            <ul>
+              <li>Claridad, utilidad y nivel de dificultad de las actividades propuestas.</li>
+              <li>Experiencia de uso del servidor de IA local (Open WebUI / Ollama): calidad de las respuestas, errores detectados y utilidad real.</li>
+              <li>Propuestas de mejora para futuras ediciones del proyecto.</li>
+            </ul>
+            <!-- TODO: Sustituir "#" por la URL real de la encuesta -->
+            <a href="#" class="btn-encuesta" target="_blank" rel="noopener noreferrer">Acceder a la encuesta del alumnado &rarr;</a>
+          </div>
+        </article>
       </details>
     </section>
   </main>
