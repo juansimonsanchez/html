@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videotutorial interactivo — APL UT3 Tarea 3.1 · Instalación de Moodle 4.5</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a30;
+      --panel-alt: #18223d;
+      --border: #263357;
+      --text: #eef2ff;
+      --muted: #9fb0d6;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #fb7185;
+      --code-bg: #070b16;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162247 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101f;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      transition: 0.15s;
+    }
+    .btn-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      padding: 20px 24px 100px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+      aside { order: 2; }
+    }
+
+    aside {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      height: fit-content;
+      max-height: calc(100vh - 180px);
+      overflow-y: auto;
+    }
+    aside h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 4px 8px 12px;
+    }
+
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .scene-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      transition: 0.15s;
+    }
+    .scene-item:hover {
+      background: var(--panel-alt);
+      color: var(--text);
+    }
+    .scene-item.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .scene-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--panel-alt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .scene-item.active .scene-num {
+      background: var(--accent);
+      color: #06101f;
+    }
+    .scene-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .scene-time {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    .stage {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .slide {
+      display: none;
+      padding: 28px 32px;
+      animation: fadeIn 0.25s ease;
+    }
+    .slide.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .slide h2 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    .slide-lead {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #d6e0f5;
+      margin: 0 0 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .card p, .card li {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #cdd8f2;
+    }
+    .card ul, .card ol { margin: 8px 0 0; padding-left: 18px; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+    .pill-warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
+    .pill-err { background: rgba(251, 113, 133, 0.16); color: var(--err); }
+
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .copy-btn {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre code { background: none; padding: 0; }
+
+    .media-box {
+      margin: 16px 0;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .media-box img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .media-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: rgba(251, 191, 36, 0.08);
+    }
+    .callout.ok {
+      border-left-color: var(--ok);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .narration-box {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px dashed rgba(129, 140, 248, 0.45);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #dbe4ff;
+    }
+    .narration-box strong { color: #a5b4fc; }
+
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 16, 32, 0.96);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 12px 24px 14px;
+      z-index: 20;
+    }
+    .progress-track {
+      height: 5px;
+      background: var(--panel-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101f;
+      border: none;
+    }
+    .ctrl-btn.primary:hover { filter: brightness(1.08); color: #06101f; }
+    .ctrl-btn.active {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .counter {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="badge">VIDEOTUTORIAL · TAREA 3.1</span>
+      <div>
+        <h1>Instalación completa de Moodle 4.5.17+</h1>
+        <p>APL · UT3 · Instancia ubuntu@apl-jsss (172.16.12.102) · PHP 8.3 · MySQL 8.0</p>
+      </div>
+    </div>
+    <div class="header-links">
+      <a class="btn-link" href="APL_UT3_Tarea_3_1_Instalacion_Moodle.html">Ver enunciado Tarea 3.1</a>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <h2>Escenas del videotutorial</h2>
+      <div class="scene-list" id="sceneList"></div>
+    </aside>
+
+    <section class="stage" id="stage">
+      <!-- ESCENA 1 -->
+      <article class="slide active" data-title="Introducción y rúbrica" data-time="00:00 – 00:50" data-narration="Bienvenidos a este videotutorial de la Tarea 3.1 de Aplicaciones Web. Vamos a instalar y poner en marcha la plataforma LMS Moodle 4.5.17 sobre nuestro servidor Ubuntu 24.04 con Apache, PHP 8.3 y MySQL 8.0, siguiendo todos los pasos exigidos y resolviendo los errores reales que aparecen en el asistente web.">
+        <div class="slide-kicker">Escena 1 · Introducción</div>
+        <h2>Tarea 3.1: Instalación de Moodle (LMS)</h2>
+        <p class="slide-lead">Guía completa paso a paso alineada con el enunciado <strong>APL – UT3 Tarea 3.1</strong> y con los datos reales de tu servidor <code>ubuntu@apl-jsss</code> (<code>172.16.12.102</code>).</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Qué vas a lograr (RA2 · CE2.a / CE2.b)</h3>
+            <ul>
+              <li>Desplegar la rama estable <code>MOODLE_405_STABLE</code> en <code>/var/www/html/moodle</code>.</li>
+              <li>Crear el directorio privado de datos <code>/var/www/moodledata</code>.</li>
+              <li>Preparar la base de datos y usuario en MySQL 8.0.</li>
+              <li>Configurar <code>config.php</code> y completar el asistente web (<strong>sin registrar</strong> el sitio).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Rúbrica de evaluación</h3>
+            <ul>
+              <li><strong>Funcionalidad (40%):</strong> Moodle, MySQL y permisos funcionando sin errores.</li>
+              <li><strong>Memoria y documentación (50%):</strong> Todas las capturas identificadas (IP o usuario), pies explicativos y las 7 preguntas respondidas.</li>
+              <li><strong>Presentación (10%):</strong> Único PDF <code>Tarea3.1_ApellidosNombre.pdf</code>, texto justificado y portada/índice/conclusión.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Tip para la entrega:</strong> en <em>cada</em> captura obligatoria debe verse tu identificación (usuario <code>ubuntu@apl-jsss</code> o IP <code>172.16.12.102</code>) y debajo añade una explicación escrita con tus propias palabras.
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Bienvenidos a este videotutorial de la Tarea 3.1 de Aplicaciones Web. Vamos a instalar y poner en marcha Moodle 4.5 sobre Ubuntu 24.04 con Apache, PHP 8.3 y MySQL 8.0, resolviendo los errores reales que aparecen en el asistente web.</div>
+      </article>
+
+      <!-- ESCENA 2 -->
+      <article class="slide" data-title="Parte 1: Git y carpetas" data-time="00:50 – 02:10" data-narration="En la Parte 1 descargamos Moodle con Git usando la rama MOODLE_405_STABLE y la opción depth igual a uno para traer solo el último commit y acelerar la descarga. Después creamos la carpeta privada moodledata fuera de la raíz web y aplicamos propietarios y permisos seguros a ambas rutas.">
+        <div class="slide-kicker">Escena 2 · Parte 1 de la Tarea 3.1</div>
+        <h2>Descarga con Git, carpetas y permisos</h2>
+        <p class="slide-lead">Clonamos únicamente el último commit de la rama estable con soporte ampliado (<code>MOODLE_405_STABLE</code>) dentro de <code>/var/www/html/moodle</code> y separamos los datos de usuario en <code>/var/www/moodledata</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Terminal · Clonado de Moodle</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>sudo git clone -b MOODLE_405_STABLE --depth=1 https://github.com/moodle/moodle.git /var/www/html/moodle</code></pre>
+        </div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Terminal · Carpeta privada de datos y permisos</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>sudo mkdir -p /var/www/moodledata
+sudo chown -R www-data:www-data /var/www/moodledata
+sudo chmod -R 770 /var/www/moodledata
+sudo chown -R root:www-data /var/www/html/moodle
+sudo chmod -R 755 /var/www/html/moodle
+cd /var/www/html/moodle && ls -la</code></pre>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>¿Por qué estas opciones de Git?</h3>
+            <ul>
+              <li><code>-b MOODLE_405_STABLE</code>: selecciona exactamente la rama estable 4.5 (las versiones 5.0/5.1 cambian requisitos).</li>
+              <li><code>--depth=1</code>: descarga superficial (solo el último commit), mucho más rápida y ligera.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Captura obligatoria #1</h3>
+            <p>Incluye el clonado, creación de <code>/var/www/moodledata</code>, permisos y el listado <code>ls -la</code> dentro de <code>/var/www/html/moodle</code> con tu prompt o IP visible.</p>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Clonamos Moodle 4.5 estable con depth igual a uno. Creamos moodledata fuera de la carpeta web para proteger los archivos de los cursos, asignamos permisos 770 a moodledata y 755 al código, y verificamos el contenido con ls -la.</div>
+      </article>
+
+      <!-- ESCENA 3 -->
+      <article class="slide" data-title="Parte 2: MySQL" data-time="02:10 – 03:30" data-narration="En la Parte 2 configuramos MySQL añadiendo las tres líneas necesarias en mysqld.cnf, reiniciamos el servicio y creamos la base de datos moodle con codificación utf8mb4 junto con su usuario y privilegios. Terminamos verificando con SHOW DATABASES y SELECT user, host.">
+        <div class="slide-kicker">Escena 3 · Parte 2 de la Tarea 3.1</div>
+        <h2>Configuración de MySQL, base de datos y usuario</h2>
+        <p class="slide-lead">Edita <code>mysqld.cnf</code> añadiendo las tres líneas requeridas, reinicia MySQL y crea la base de datos y el usuario específico para Moodle.</p>
+        <div class="media-box">
+          <img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image10.png" alt="Referencia mysqld.cnf con las 3 líneas añadidas">
+          <div class="media-caption">Referencia Tarea 3.1 — Líneas añadidas al final de <code>mysqld.cnf</code></div>
+        </div>
+        <div class="code-wrap">
+          <div class="code-head"><span>Terminal · Reiniciar MySQL y entrar en la consola</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>sudo systemctl restart mysql
+sudo mysql -u root</code></pre>
+        </div>
+        <div class="code-wrap">
+          <div class="code-head"><span>SQL · Crear base de datos, usuario y comprobar</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>CREATE DATABASE moodle DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER moodle@'localhost' IDENTIFIED BY 'TU_CONTRASENA';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, CREATE TEMPORARY TABLES, DROP, INDEX, ALTER ON moodle.* TO moodle@'localhost';
+FLUSH PRIVILEGES;
+SHOW DATABASES;
+SELECT user, host FROM mysql.user;
+quit;</code></pre>
+        </div>
+        <div class="callout ok">
+          <strong>Capturas obligatorias #2 y #3:</strong> una del archivo <code>mysqld.cnf</code> modificado + reinicio de MySQL, y otra con el resultado de <code>SHOW DATABASES;</code> y <code>SELECT user, host FROM mysql.user;</code>. Al salir, reinicia Apache: <code>sudo systemctl restart apache2</code>.
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Añadimos las tres directivas en mysqld.cnf, reiniciamos MySQL y creamos la base de datos moodle en utf8mb4 junto con el usuario y sus permisos. Guardamos capturas de las consultas de verificación antes de reiniciar Apache.</div>
+      </article>
+
+      <!-- ESCENA 4 -->
+      <article class="slide" data-title="Parte 3: config.php" data-time="03:30 – 04:30" data-narration="En la Parte 3 copiamos config-dist.php como config.php dentro de /var/www/html/moodle y rellenamos la conexión a MySQL, nuestra contraseña, la dirección IP flotante en wwwroot y la ruta /var/www/moodledata en dataroot.">
+        <div class="slide-kicker">Escena 4 · Parte 3 de la Tarea 3.1</div>
+        <h2>Archivo de configuración <code>config.php</code></h2>
+        <p class="slide-lead">Partimos de la plantilla oficial <code>config-dist.php</code> y la adaptamos con los datos de nuestra instancia.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Terminal · Copiar y editar config.php</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>cd /var/www/html/moodle
+sudo cp config-dist.php config.php
+sudo nano config.php</code></pre>
+        </div>
+        <div class="grid-2">
+          <div class="media-box">
+            <img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image11.png" alt="Configuración de base de datos en config.php">
+            <div class="media-caption">Referencia Tarea 3.1 — Parámetros de BD en <code>config.php</code></div>
+          </div>
+          <div class="media-box">
+            <img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image9.png" alt="Configuración de wwwroot y dataroot en config.php">
+            <div class="media-caption">Referencia Tarea 3.1 — <code>wwwroot</code> (tu IP) y <code>dataroot</code> (<code>/var/www/moodledata</code>)</div>
+          </div>
+        </div>
+        <div class="callout warn">
+          <strong>Ojo:</strong> revisa que no queden espacios ni líneas en blanco antes de <code>&lt;?php</code>, que <code>$CFG->wwwroot</code> apunte a <code>http://172.16.12.102/moodle</code> (sin barra final) y que <code>$CFG->dataroot</code> sea exactamente <code>/var/www/moodledata</code>.
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Duplicamos config-dist.php como config.php usando sudo. Configuramos el tipo de base de datos, nombre, usuario, contraseña, nuestra URL con la IP flotante y la ruta privada de moodledata.</div>
+      </article>
+
+      <!-- ESCENA 5 -->
+      <article class="slide" data-title="Parte 4A: Licencia web" data-time="04:30 – 05:15" data-narration="Ahora entramos desde el navegador en http://172.16.12.102/moodle. Aparece la pantalla inicial del instalador de Moodle 4.5.17 con el aviso de derechos de autor GPLv3. Hacemos la captura mostrando la URL y pulsamos Continue.">
+        <div class="slide-kicker">Escena 5 · Parte 4 de la Tarea 3.1 (Web)</div>
+        <h2>Acceso web y confirmación de licencia GPLv3</h2>
+        <p class="slide-lead">Abrimos el asistente en el navegador en <code>http://172.16.12.102/moodle/admin/index.php?lang=en</code>. La primera pantalla muestra <strong>Installation · Moodle 4.5.17+ (Build: 20261215)</strong> y el aviso de licencia GNU GPLv3.</p>
+        <div class="media-box">
+          <img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image5.png" alt="Pantalla inicial de instalación de Moodle">
+          <div class="media-caption">Captura obligatoria #5 — Verifica que se puede acceder a tu Moodle mostrando tu URL en la barra del navegador.</div>
+        </div>
+        <div class="card">
+          <h3>Qué hacer en esta pantalla</h3>
+          <ol>
+            <li>Comprobar que en la barra de direcciones aparece tu IP (<code>172.16.12.102/moodle</code>).</li>
+            <li>Tomar la captura para la memoria de la Tarea 3.1.</li>
+            <li>Pulsar <strong>Continue</strong> para avanzar a las comprobaciones del servidor (<em>Server checks</em>).</li>
+          </ol>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Accedemos a la URL de Moodle en el navegador. Confirmamos que carga la versión 4.5.17, sacamos la captura obligatoria donde se ve nuestra dirección IP y pulsamos Continue.</div>
+      </article>
+
+      <!-- ESCENA 6 -->
+      <article class="slide" data-title="Parte 4B: Server checks" data-time="05:15 – 06:20" data-narration="En la pantalla de comprobaciones del servidor Moodle verifica PHP 8.3.6, MySQL 8.0.46 y todas las extensiones. En nuestra instancia detectó dos errores bloqueantes: falta la extensión gd y el parámetro max_input_vars debe ser al menos 5000. Además aparecen dos avisos no bloqueantes: soap y site not https.">
+        <div class="slide-kicker">Escena 6 · Diagnóstico real del entorno</div>
+        <h2>Comprobaciones del servidor (<em>Server checks</em>)</h2>
+        <p class="slide-lead">Antes de crear las tablas en MySQL, Moodle revisa todo el servidor. Esto fue exactamente lo que detectó tu instancia antes de corregirla:</p>
+        <table>
+          <thead>
+            <tr><th>Comprobación</th><th>Tipo</th><th>Estado inicial</th><th>Acción</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>php 8.3.6</code> / <code>mysql 8.0.46</code></td><td>Requisitos base</td><td><span class="status-pill pill-ok">OK</span></td><td>Cumplen (pide PHP ≥ 8.1 y MySQL ≥ 8.0)</td></tr>
+            <tr><td><code>php_extension: gd</code></td><td><strong>Obligatoria</strong></td><td><span class="status-pill pill-err">Check (bloquea)</span></td><td>Instalar <code>php8.3-gd</code></td></tr>
+            <tr><td><code>max_input_vars</code></td><td><strong>Obligatoria</strong></td><td><span class="status-pill pill-err">Check (bloquea)</span></td><td>Subir a <code>5000</code> en <code>php.ini</code></td></tr>
+            <tr><td><code>php_extension: soap</code></td><td>Recomendada</td><td><span class="status-pill pill-warn">Check (aviso)</span></td><td>Instalar <code>php8.3-soap</code></td></tr>
+            <tr><td><code>site not https</code></td><td>Recomendada</td><td><span class="status-pill pill-warn">Check (aviso)</span></td><td>Ignorable en red local (solo HTTP)</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="media-box">
+            <img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image7.png" alt="Referencia errores en Server checks">
+            <div class="media-caption">Referencia Tarea 3.1 — Errores detectados en <em>Server checks</em></div>
+          </div>
+          <div class="media-box">
+            <img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image3.png" alt="Referencia Other checks">
+            <div class="media-caption">Referencia Tarea 3.1 — Avisos en <em>Other checks</em></div>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Moodle nos frena en Server checks porque faltan la extensión gd y ajustar max_input_vars a 5000. También nos recomienda instalar soap. Guardamos la captura de los errores antes de solucionarlos.</div>
+      </article>
+
+      <!-- ESCENA 7 -->
+      <article class="slide" data-title="Solución 1: gd y soap" data-time="06:20 – 07:10" data-narration="Para solucionar el error bloqueante de gd y el aviso recomendado de soap, nos conectamos por SSH al servidor e instalamos ambos paquetes para PHP 8.3 usando apt update y apt install php8.3-gd php8.3-soap.">
+        <div class="slide-kicker">Escena 7 · Solución de problemas (Paso 1)</div>
+        <h2>Instalar las extensiones <code>php8.3-gd</code> y <code>php8.3-soap</code></h2>
+        <p class="slide-lead">En tu terminal SSH (<code>ubuntu@apl-jsss</code>) instalamos de una vez el requisito obligatorio (<code>gd</code>) y la extensión recomendada (<code>soap</code>).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Terminal · Instalar extensiones PHP 8.3</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>sudo apt update && sudo apt install -y php8.3-gd php8.3-soap
+php -m | grep -E 'gd|soap'</code></pre>
+        </div>
+        <div class="media-box">
+          <img src="media_videotutorial_moodle/captura_apt_gd_soap.jpg" alt="Captura real ejecutando apt update y apt install php8.3-gd php8.3-soap">
+          <div class="media-caption">Tu captura real — <code>ubuntu@apl-jsss:~$ sudo apt update && sudo apt install -y php8.3-gd php8.3-soap</code></div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Conectados por SSH a ubuntu@apl-jsss, actualizamos los repositorios e instalamos php8.3-gd y php8.3-soap. Podemos verificar con php -m que ambas extensiones quedan cargadas.</div>
+      </article>
+
+      <!-- ESCENA 8 -->
+      <article class="slide" data-title="Solución 2: max_input_vars" data-time="07:10 – 08:10" data-narration="El segundo error bloqueante es max_input_vars. Abrimos /etc/php/8.3/apache2/php.ini con nano, quitamos el punto y coma de la línea max_input_vars, cambiamos el valor a 5000, guardamos el archivo y reiniciamos Apache para aplicar todos los cambios.">
+        <div class="slide-kicker">Escena 8 · Solución de problemas (Paso 2)</div>
+        <h2>Ajustar <code>max_input_vars = 5000</code> y reiniciar Apache</h2>
+        <p class="slide-lead">Moodle 4.5 exige al menos <code>5000</code> variables de entrada por petición para formularios complejos de cursos y administración.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Terminal · Editar php.ini y reiniciar Apache</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>sudo nano /etc/php/8.3/apache2/php.ini
+# Descomentar y cambiar a:
+# max_input_vars = 5000
+
+sudo systemctl restart apache2</code></pre>
+        </div>
+        <div class="media-box">
+          <img src="media_videotutorial_moodle/captura_nano_php_ini.jpg" alt="Captura real de nano editando max_input_vars = 5000 en php.ini">
+          <div class="media-caption">Tu captura real — <code>max_input_vars = 5000</code> en <code>/etc/php/8.3/apache2/php.ini</code>. Recuerda guardar (el <code>*</code> arriba desaparece con <code>Ctrl+O</code>, <code>Enter</code>, <code>Ctrl+X</code>) y reiniciar Apache.</div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Editamos el php.ini de Apache con nano, descomentamos max_input_vars y lo fijamos en 5000. Guardamos con Control O y Control X, y reiniciamos el servicio Apache con systemctl restart apache2.</div>
+      </article>
+
+      <!-- ESCENA 9 -->
+      <article class="slide" data-title="Reload, HTTPS y consola" data-time="08:10 – 09:20" data-narration="Volvemos al navegador y pulsamos Reload. Todas las 30 comprobaciones de Server checks pasan a OK, incluido gd y soap, y max_input_vars desaparece de los errores. El único aviso que queda es site not https, que según la Tarea 3.1 podemos ignorar en local. Ahora ya aparece el botón Continue.">
+        <div class="slide-kicker">Escena 9 · Verificación y bonus troubleshooting</div>
+        <h2>Recargar (<em>Reload</em>), aviso HTTPS y error extra de consola</h2>
+        <p class="slide-lead">Al pulsar <strong>Reload</strong> en <code>http://172.16.12.102/moodle/admin/index.php?cache=0&amp;agreelicense=1&amp;lang=en</code> el resultado verificado en tu servidor fue:</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Resultado real tras recargar</h3>
+            <ul>
+              <li><span class="status-pill pill-ok">OK</span> <strong>30 de 30</strong> comprobaciones de <code>Server checks</code> (incluyendo <code>gd</code> y <code>soap</code>).</li>
+              <li><span class="status-pill pill-ok">OK</span> <code>max_input_vars</code> superado.</li>
+              <li><span class="status-pill pill-warn">AVISO</span> <code>site not https</code>: se ignora en la práctica porque trabajamos por HTTP en red local.</li>
+              <li>Mensaje final: <em>“Your server environment meets all minimum requirements.”</em> → <strong>Botón <code>Continue</code> visible.</strong></li>
+            </ul>
+          </div>
+          <div class="media-box" style="margin:0;">
+            <img src="media_APL_UT3_Tarea_3_1_Instalacion_Moodle/image2.png" alt="Aviso site not https ignorable">
+            <div class="media-caption">Referencia Tarea 3.1 — Aviso <code>site not https</code> (ignorable en esta práctica)</div>
+          </div>
+        </div>
+        <div class="callout warn">
+          <strong>Bonus troubleshooting estrella (fallo real encontrado y solucionado):</strong> la consola mostraba <code>net::ERR_CONTENT_DECODING_FAILED</code> y <code>OTS parsing error</code> en <code>fa-solid-900.woff2</code>, rompiendo iconos y el campo de contraseña. Al inspeccionar los bytes vimos <strong>dos saltos de línea extra (<code>0a 0a</code> / <code>\n\n</code>)</strong> antes de <code>wOF2</code> y de las cabeceras <code>gzip</code> causados por líneas en blanco en <code>/var/www/html/moodle/config.php</code> (antes de <code>&lt;?php</code> o tras <code>?&gt;</code>).<br>
+          <strong>Solución:</strong> dejar <code>&lt;?php</code> en la línea 1 sin espacios ni líneas antes, eliminar cualquier <code>?&gt;</code> final, reiniciar Apache (<code>sudo systemctl restart apache2</code>), purgar caché (<code>sudo php /var/www/html/moodle/admin/cli/purge_caches.php</code>) y recargar con <code>Ctrl + Shift + R</code>. Tras hacerlo, <code>fa-solid-900.woff2</code> volvió a empezar por <code>77 4f 46 32</code> (<code>wOF2</code>) y desaparecieron todos los errores.
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Tras recargar, las 30 comprobaciones pasan a OK y ya nos aparece el botón Continue. El aviso site not https podemos ignorarlo en entorno local. Si notáis iconos rotos o fallos en la consola por ERR_CONTENT_DECODING_FAILED, desactivad zlib.output_compression y display_errors en php.ini.</div>
+      </article>
+
+      <!-- ESCENA 10 -->
+      <article class="slide" data-title="Instalación BD (448 plugins)" data-time="09:20 – 10:10" data-narration="Pulsamos Upgrade Moodle database now y tenemos paciencia: este proceso es lento porque Moodle instala 448 plugins y todas las tablas de la base de datos. Puede tardar entre 5 y 10 minutos, así que no cierres ni recargues la pestaña hasta ver el botón Continue al final.">
+        <div class="slide-kicker">Escena 10 · Instalación de base de datos</div>
+        <h2>Instalación de los 448 plugins (proceso lento)</h2>
+        <p class="slide-lead">En <em>Plugins check</em> pulsa <strong>Upgrade Moodle database now</strong>. Moodle comenzará a crear todas las tablas en MySQL y a instalar los 448 plugins del sistema.</p>
+        <div class="callout warn">
+          <strong>⚠️ Proceso lento — no cierres ni recargues la pestaña:</strong> en nuestra instancia real avanzó a ~1 plugin/segundo (<strong>unos 7 minutos en total</strong>). Espera hasta que termine de cargar, comprueba que todos los avisos muestran <strong>Success</strong> y pulsa <strong>Continue</strong> abajo del todo.
+        </div>
+        <div class="media-box">
+          <img src="media_videotutorial_moodle/captura_navegador_448_ok.png" alt="Captura real del navegador: 448 plugins instalados con éxito y botón Continue">
+          <div class="media-caption">Captura real del navegador — 448/448 plugins en <code>Success</code> y botón <strong>Continue</strong> visible al final.</div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Pulsamos Upgrade Moodle database now y esperamos sin cerrar ni recargar la pestaña. Es un proceso lento de entre 5 y 10 minutos. Al ver los 448 plugins en Success, bajamos y pulsamos Continue.</div>
+      </article>
+
+      <!-- ESCENA 11 -->
+      <article class="slide" data-title="Cuenta de administrador" data-time="10:10 – 11:00" data-narration="En la pantalla de cuenta de administrador solo hay cuatro campos mínimos obligatorios: New password con mayúscula, minúscula, número y símbolo; First name y Last name que ya vienen rellenos como Admin y User; y Email address. El resto de campos son opcionales. Al terminar pulsamos Update profile.">
+        <div class="slide-kicker">Escena 11 · Cuenta principal</div>
+        <h2>Cuenta del administrador (<code>admin</code>) — mínimo obligatorio</h2>
+        <p class="slide-lead">En <code>user/editadvanced.php?id=2</code> configuramos el usuario administrador. Para avanzar sin complicarte, rellena únicamente lo obligatorio:</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Campos mínimos obligatorios</h3>
+            <ul>
+              <li><code>New password</code>: <strong>obligatoria</strong> (mín. 8 caracteres, 1 número, 1 minúscula, 1 mayúscula y 1 símbolo como <code>*</code>, <code>-</code> o <code>#</code>).</li>
+              <li><code>First name</code>: <strong>obligatoria</strong> (ya viene como <code>Admin</code>).</li>
+              <li><code>Last name</code>: <strong>obligatoria</strong> (ya viene como <code>User</code>).</li>
+              <li><code>Email address</code>: <strong>obligatoria</strong> (viene vacía; escribe un correo válido).</li>
+            </ul>
+            <p style="margin-top:10px;"><small><code>Username</code> ya es <code>admin</code>. El resto (<code>City/town</code>, <code>Country</code>, <code>Timezone</code>, <code>Description</code>, etc.) es opcional. Al terminar pulsa <strong>Update profile</strong>.</small></p>
+          </div>
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_moodle/captura_navegador_admin_form.png" alt="Captura real del navegador: formulario de cuenta del administrador">
+            <div class="media-caption">Captura real del navegador — Formulario <code>admin</code> (<code>user/editadvanced.php?id=2</code>).</div>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> En el formulario de administrador rellenamos solo los cuatro campos obligatorios: una contraseña segura con mayúscula y símbolo, nombre, apellidos y correo electrónico. Después pulsamos Update profile.</div>
+      </article>
+
+      <!-- ESCENA 12 -->
+      <article class="slide" data-title="Ajustes del sitio (sin registro)" data-time="11:00 – 11:45" data-narration="En Site home settings damos un nombre completo y un nombre corto a nuestra plataforma, por ejemplo IES Celia Viñas y celia. Opcionalmente cambiamos la zona horaria a Europe/Madrid. En la sección New settings - Support contact es obligatorio indicar un correo electrónico en Support email. Pulsamos Save changes y muy importante: según la Tarea 3.1 no debemos completar el registro externo de Moodle.">
+        <div class="slide-kicker">Escena 12 · Configuración inicial del sitio</div>
+        <h2>Ajustes de portada (<code>upgradesettings.php</code>)</h2>
+        <p class="slide-lead">En la última pantalla del asistente definimos los datos públicos de nuestra plataforma Moodle:</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Lo mínimo a rellenar</h3>
+            <ul>
+              <li><code>Full site name</code>: nombre completo (ej. <code>IES Celia Viñas</code>).</li>
+              <li><code>Short name for site</code>: nombre corto (ej. <code>celia</code>).</li>
+              <li><strong><code>New settings - Support contact</code> → <code>Support email</code>:</strong> <strong>obligatorio indicar un correo electrónico válido</strong> (si se deja vacío, Moodle no deja continuar).</li>
+              <li><code>Default timezone</code>: opcional (puedes cambiar <code>Europe/London</code> a <code>Europe/Madrid</code>).</li>
+            </ul>
+            <p style="margin-top:10px;">Pulsa <strong>Save changes</strong> para finalizar.</p>
+          </div>
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_moodle/captura_navegador_site_settings.png" alt="Captura real del navegador: ajustes iniciales del sitio IES Celia Viñas">
+            <div class="media-caption">Captura real del navegador — <code>upgradesettings.php</code> (<code>Full site name: IES Celia Viñas</code>, <code>Short name: celia</code> y sección <em>Support contact</em>).</div>
+          </div>
+        </div>
+        <div class="callout warn">
+          <strong>IMPORTANTE (requisito Tarea 3.1):</strong> deja el registro automático desactivado y <strong>NO completes el registro final de la plataforma</strong> en Moodle.net.
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Configuramos el nombre completo y el nombre corto del sitio, y en <em>New settings - Support contact</em> indicamos obligatoriamente un correo en <em>Support email</em>. Pulsamos Save changes y recordamos no completar el registro externo de la plataforma.</div>
+      </article>
+
+      <!-- ESCENA 13 -->
+      <article class="slide" data-title="Poner Moodle en español" data-time="11:45 – 12:30" data-narration="Si al terminar Moodle aparece en inglés, vamos a Administración del sitio, General, Language y Language packs para comprobar que Español Internacional es esté instalado o instalarlo si falta. Después en Language settings cambiamos Default language a Español Internacional y guardamos. Si tu sesión actual sigue en inglés, cambia el idioma en tu perfil o añade interrogación lang igual a es en la URL.">
+        <div class="slide-kicker">Escena 13 · Idioma de la interfaz</div>
+        <h2>Cómo poner Moodle en español</h2>
+        <p class="slide-lead">Si terminaste la instalación en inglés, puedes pasar todo Moodle a <strong>Español - Internacional (<code>es</code>)</strong> en dos minutos:</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Paso 1 — Paquetes de idioma</h3>
+            <p>Ve a <strong>Site administration → General → Language → Language packs</strong> (<code>admin/tool/langimport/index.php</code>).</p>
+            <ul>
+              <li>Comprueba si <code>Español - Internacional (es)</code> aparece en <strong>Installed language packs</strong>.</li>
+              <li>Si no está, selecciónalo en la columna derecha y pulsa <strong>Install selected language pack(s)</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Paso 2 — Idioma predeterminado</h3>
+            <p>Ve a <strong>Site administration → General → Language → Language settings</strong> (<code>admin/settings.php?section=langsettings</code>).</p>
+            <ul>
+              <li>Cambia <strong><code>Default language</code></strong> a <strong><code>Español - Internacional (es)</code></strong>.</li>
+              <li>Pulsa <strong>Save changes</strong> (confirmación: <em>Changes saved</em>).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout ok">
+          <strong>Truco si tu sesión actual sigue en inglés:</strong> como el usuario <code>admin</code> se creó durante el asistente en inglés, puedes cambiar su idioma desde el menú de usuario (arriba a la derecha → <em>Language</em>) o acceder con <code>http://172.16.12.102/moodle/my/?lang=es</code> para ver inmediatamente <strong>Área personal | celia</strong>.
+        </div>
+        <div class="grid-2">
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_moodle/captura_lang_packs.png" alt="Captura real del navegador: paquetes de idioma con Español Internacional instalado">
+            <div class="media-caption">Captura real del navegador — <code>Language packs</code> con <code>Español - Internacional (es)</code> instalado.</div>
+          </div>
+          <div class="media-box" style="margin:0;">
+            <img src="media_videotutorial_moodle/captura_area_personal_es.png" alt="Captura real del navegador: Área personal de Moodle en español">
+            <div class="media-caption">Captura real del navegador — <strong>Área personal | celia</strong> ya completamente en español (<code>?lang=es</code>).</div>
+          </div>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Si Moodle ha quedado en inglés, verificamos en Language packs que Español Internacional esté instalado. Luego en Language settings cambiamos Default language a es y guardamos. Por último, cambiamos el idioma en el menú de usuario o recargamos con ?lang=es y ya vemos Área personal completamente en español.</div>
+      </article>
+
+      <!-- ESCENA 14 -->
+      <article class="slide" data-title="Cierre y checklist PDF" data-time="12:30 – 13:15" data-narration="Con esto ya tenemos Moodle 4.5.17 funcionando sin errores y en español. Antes de entregar la memoria en PDF, repasamos la lista de verificación: portada, índice, todas las capturas identificadas con IP o usuario y las siete preguntas respondidas con nuestras propias palabras.">
+        <div class="slide-kicker">Escena 14 · Cierre y entrega de la Tarea 3.1</div>
+        <h2>Checklist final para <code>Tarea3.1_ApellidosNombre.pdf</code></h2>
+        <p class="slide-lead">Ya tienes tu plataforma Moodle operativa. Antes de exportar y entregar el PDF de la práctica, revisa estos puntos:</p>
+        <div class="card">
+          <h3>Lista de verificación de la memoria (50% documentación + 10% presentación)</h3>
+          <ul>
+            <li>☐ Portada, índice, introducción breve, apartados numerados y conclusión personal.</li>
+            <li>☐ Todas las capturas obligatorias en orden (clonado y <code>moodledata</code>, <code>mysqld.cnf</code>, consultas SQL, <code>config.php</code>, acceso web, errores, correcciones y pantallas finales).</li>
+            <li>☐ Autoría visible en cada captura (<code>ubuntu@apl-jsss</code> o <code>172.16.12.102</code>) y pie explicativo propio debajo.</li>
+            <li>☐ Respuestas propias a las 7 preguntas (definición LMS, 2 ejemplos, pasos, utilidad de Git, <code>-b MOODLE_405_STABLE</code> y <code>--depth=1</code>, MySQL y errores del asistente).</li>
+            <li>☐ Texto justificado y sin contraseñas personales visibles antes de exportar a PDF.</li>
+          </ul>
+        </div>
+        <div class="narration-box"><strong>Guion de voz:</strong> Con esto terminamos el videotutorial. Solo queda revisar el checklist, verificar que todas las capturas muestren tu identificación y que las siete preguntas estén respondidas con tus propias palabras antes de entregar el PDF.</div>
+      </article>
+    </section>
+  </main>
+
+  <div class="player-bar">
+    <div class="progress-track" id="progressTrack" title="Haz clic para saltar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="controls">
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="prevBtn">← Anterior</button>
+        <button class="ctrl-btn primary" id="playBtn">▶ Reproducir</button>
+        <button class="ctrl-btn" id="nextBtn">Siguiente →</button>
+      </div>
+      <span class="counter" id="counter">Escena 1 / 14</span>
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="voiceBtn">🔊 Narración (es-ES): OFF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const sceneList = document.getElementById('sceneList');
+    const progressFill = document.getElementById('progressFill');
+    const progressTrack = document.getElementById('progressTrack');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const playBtn = document.getElementById('playBtn');
+    const voiceBtn = document.getElementById('voiceBtn');
+
+    let current = 0;
+    let playing = false;
+    let timer = null;
+    let voiceOn = false;
+
+    slides.forEach((slide, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'scene-item' + (i === 0 ? ' active' : '');
+      btn.innerHTML = `<span class="scene-num">${i + 1}</span><span class="scene-meta"><span>${slide.dataset.title}</span><span class="scene-time">${slide.dataset.time}</span></span>`;
+      btn.addEventListener('click', () => goTo(i));
+      sceneList.appendChild(btn);
+    });
+
+    const items = Array.from(sceneList.querySelectorAll('.scene-item'));
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speakCurrent() {
+      if (!voiceOn || !('speechSynthesis' in window)) return;
+      stopSpeech();
+      const text = slides[current].dataset.narration || '';
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'es-ES';
+      utter.rate = 1.02;
+      utter.onend = () => {
+        if (playing && current < slides.length - 1) goTo(current + 1);
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      items.forEach((it, i) => it.classList.toggle('active', i === current));
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      counter.textContent = `Escena ${current + 1} / ${slides.length}`;
+      items[current].scrollIntoView({ block: 'nearest' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (voiceOn && playing) speakCurrent();
+    }
+
+    function setPlaying(state) {
+      playing = state;
+      playBtn.textContent = playing ? '⏸ Pausar' : '▶ Reproducir';
+      clearInterval(timer);
+      if (playing) {
+        if (voiceOn && 'speechSynthesis' in window) {
+          speakCurrent();
+        } else {
+          timer = setInterval(() => {
+            if (current < slides.length - 1) goTo(current + 1);
+            else setPlaying(false);
+          }, 9000);
+        }
+      } else {
+        stopSpeech();
+      }
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+    playBtn.addEventListener('click', () => setPlaying(!playing));
+    voiceBtn.addEventListener('click', () => {
+      voiceOn = !voiceOn;
+      voiceBtn.textContent = `🔊 Narración (es-ES): ${voiceOn ? 'ON' : 'OFF'}`;
+      voiceBtn.classList.toggle('active', voiceOn);
+      if (!voiceOn) stopSpeech();
+      else if (playing) { clearInterval(timer); speakCurrent(); }
+    });
+
+    progressTrack.addEventListener('click', (e) => {
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      goTo(Math.floor(ratio * slides.length));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') goTo(current + 1);
+      else if (e.key === 'ArrowLeft') goTo(current - 1);
+      else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+    });
+
+    function copyCode(btn) {
+      const code = btn.closest('.code-wrap').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+    }
+  </script>
+</body>
+</html>
