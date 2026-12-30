@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explicación clara y técnica de cómo funciona la IA local, los modelos abiertos, los motores de inferencia y el servidor del IES Celia Viñas.">
+  <title>Cómo funciona la IA local y los modelos locales - GT 26/27</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+  <style>
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .concept-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .concept-card.teal { border-top-color: #0f766e; }
+    .concept-card.amber { border-top-color: #d97706; }
+    .concept-card.violet { border-top-color: #6d28d9; }
+
+    .concept-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .concept-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 1rem 0;
+      padding: 0.9rem 1rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+    }
+
+    .flow-node {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    .flow-arrow {
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .warning-rule {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0;
+    }
+
+    .tip-rule {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0;
+    }
+
+    pre.code-sample {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin: 0.5rem 0 1rem;
+      border: 1px solid #1e293b;
+    }
+
+    .pill-good {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .pill-mid {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .pill-warn {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .gt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.05rem;
+      background: #1d4ed8;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 8px;
+    }
+
+    .gt-btn:hover { background: #1e40af; }
+    .gt-btn.teal { background: #0f766e; }
+    .gt-btn.teal:hover { background: #115e59; }
+    .gt-btn.violet { background: #6d28d9; }
+    .gt-btn.violet:hover { background: #5b21b6; }
+
+    .gt-figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    figure.gt-figure {
+      margin: 1rem 0;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.65rem;
+      text-align: center;
+    }
+
+    .gt-figure-grid figure.gt-figure {
+      margin: 0;
+    }
+
+    figure.gt-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figure.gt-figure figcaption {
+      margin-top: 0.45rem;
+      font-size: 0.84rem;
+      color: #475569;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="../logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>CÓMO FUNCIONA LA IA LOCAL &ndash; GT 26/27</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <a href="index.html" class="header-text-link">Inicio GT</a>
+          <a href="actividades.html" class="header-text-link">Actividades</a>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Guardar como PDF" aria-label="Guardar como PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Secciones de la guía de IA local" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Inicio</a></li>
+          <li><a href="#fundamentos" class="nav-link">Fundamentos</a></li>
+          <li><a href="#conceptos" class="nav-link">Parámetros y cuantización</a></li>
+          <li><a href="#arquitectura" class="nav-link">Nuestro servidor</a></li>
+          <li><a href="#motores" class="nav-link">Motores de inferencia</a></li>
+          <li><a href="#modelos" class="nav-link">Modelos evaluados</a></li>
+          <li><a href="#agentes" class="nav-link">Agentes de IA</a></li>
+          <li><a href="#uso-responsable" class="nav-link">Seguridad en aula</a></li>
+          <li><a href="actividades.html" class="nav-link">Ir a actividades</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="project-hero">
+      <p class="project-eyebrow">Guía didáctica y técnica · Basada en la documentación del GT 27401GT076</p>
+      <h1>¿Cómo funciona la IA local y los modelos locales?</h1>
+      <p class="project-lead">Antes de empezar las actividades, esta página resume con lenguaje claro qué hay dentro de un modelo de lenguaje, por qué importa la memoria de la tarjeta gráfica (VRAM), cómo está montado nuestro servidor en el centro y qué ventajas y límites tiene la IA local.</p>
+    </section>
+
+    <section class="content-section">
+      <!-- 1. FUNDAMENTOS -->
+      <article class="content-article">
+        <details class="accordion" id="fundamentos" open>
+          <summary class="summary-title">1. ¿Qué es la IA generativa y cómo piensa un modelo de lenguaje (LLM)? <a class="headerlink" href="#fundamentos" title="Enlace permanente">¶</a></summary>
+          <p>A diferencia de la IA predictiva clásica (que solo clasifica datos, por ejemplo detectar si un correo es spam), la <strong>IA generativa</strong> aprende patrones de grandes volúmenes de texto, código o imágenes para crear contenido nuevo y coherente.</p>
+          <p>Los modelos modernos (como Gemma 4, Qwen, DeepSeek o GPT-OSS) se apoyan en tres pilares:</p>
+          <div class="concept-grid">
+            <article class="concept-card">
+              <h3>Arquitectura Transformer y «atención»</h3>
+              <p>En lugar de leer palabra por palabra en secuencia, procesa la frase completa a la vez. El mecanismo de <strong>atención</strong> conecta palabras relacionadas aunque estén separadas. Por ejemplo, en <em>«El banco de madera junto al río estaba mojado, así que no me senté en él»</em>, sabe por «madera» que «banco» es un asiento y no un banco financiero.</p>
+            </article>
+            <article class="concept-card teal">
+              <h3>Predicción de tokens</h3>
+              <p>Durante el preentrenamiento aprende a predecir el siguiente fragmento de texto (<strong>token</strong>). Ante <em>«El agua hierve a 100 grados…»</em>, calcula probabilidades entre todas las opciones y elige la más plausible (por ejemplo, «Celsius»). No «sabe» hechos como una base de datos: genera texto probable.</p>
+            </article>
+            <article class="concept-card violet">
+              <h3>Ajuste fino y alineación (SFT y RLHF)</h3>
+              <p>Un modelo base solo autocompleta texto. Con <strong>SFT</strong> (ajuste fino supervisado) aprende a responder preguntas siguiendo ejemplos guiados. Con <strong>RLHF</strong> (retroalimentación humana) se premian las respuestas útiles, precisas y seguras, y se penalizan los sesgos o errores.</p>
+            </article>
+          </div>
+          <div class="tip-rule">
+            <strong>Idea clave para el aula:</strong> un modelo local puede equivocarse con total seguridad en el tono (<em>alucinaciones</em>), inventar parámetros de comandos o fallar en datos recientes. Por eso siempre hay que <strong>probar el código</strong> y contrastar datos actuales usando búsqueda web (SearXNG) o documentos propios (RAG).
+          </div>
+          <figure class="gt-figure">
+            <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docs/img/01-introduccion-ia-local-img1.jpg" alt="Esquema ilustrativo del entrenamiento y la predicción probabilística del siguiente token" loading="lazy">
+            <figcaption>Entrenamiento masivo y predicción probabilística del siguiente token (<code>01-introduccion-ia-local.md</code>).</figcaption>
+          </figure>
+        </details>
+      </article>
+
+      <!-- 2. CONCEPTOS CLAVE -->
+      <article class="content-article">
+        <details class="accordion" id="conceptos" open>
+          <summary class="summary-title">2. Conceptos clave: parámetros, cuantización, VRAM y métricas <a class="headerlink" href="#conceptos" title="Enlace permanente">¶</a></summary>
+          <div class="concept-grid">
+            <article class="concept-card">
+              <h3>Parámetros (1.5B, 7B, 12B, 26B…)</h3>
+              <p>Representan el tamaño de la red neuronal en miles de millones (<em>Billions</em>). Más parámetros suelen mejorar el razonamiento y la precisión, pero exigen más memoria VRAM y mayor ancho de banda.</p>
+            </article>
+            <article class="concept-card teal">
+              <h3>Modelos densos vs. MoE</h3>
+              <p>En un modelo <strong>denso</strong> (ej. 14B) se leen todos los parámetros para cada token. En uno <strong>MoE</strong> (<em>Mixture-of-Experts</em>, como Gemma 4 26B-A4B o DeepSeek-Coder-V2 16B) solo se activa una pequeña parte por token, logrando calidad de modelo grande con mucha mayor velocidad.</p>
+            </article>
+            <article class="concept-card amber">
+              <h3>Cuantización (GGUF, AWQ, Q4_K_M, FP8)</h3>
+              <p>Técnica de compresión que reduce la precisión de los pesos (de 16 bits a 4 u 8 bits). Un modelo de 8B sin cuantizar ocupa ~16 GB; cuantizado a 4 bits (<code>Q4_K_M</code> o <code>AWQ</code>) baja a ~4,5–5 GB manteniendo una calidad muy similar.</p>
+            </article>
+            <article class="concept-card violet">
+              <h3>VRAM y desbordamiento a RAM</h3>
+              <p>La <strong>VRAM</strong> de la GPU es el recurso crítico. Mientras el modelo y su caché de contexto (<em>KV Cache</em>) quepan enteros en la tarjeta gráfica, las respuestas vuelan. Si no caben y saltan a RAM/CPU, la velocidad cae en picado (hasta un 80 % menos).</p>
+            </article>
+          </div>
+
+          <h3>¿Cómo medimos si un servidor de IA local va rápido?</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Métrica</th>
+                  <th scope="col">Significado sencillo</th>
+                  <th scope="col">¿Qué indica un buen valor?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Prefill</strong></td>
+                  <td>Tiempo que tarda el modelo en leer y procesar tu pregunta o documento antes de empezar a contestar.</td>
+                  <td>Cuantos más tokens/s, menos esperas al pegar textos largos o PDFs.</td>
+                </tr>
+                <tr>
+                  <td><strong>TTFT</strong> (<em>Time To First Token</em>)</td>
+                  <td>Latencia desde que pulsas «Enviar» hasta que aparece la primera palabra en pantalla.</td>
+                  <td>Por debajo de 1 s se siente inmediato (en modelos con razonamiento interno puede subir mucho).</td>
+                </tr>
+                <tr>
+                  <td><strong>ITL</strong> (<em>Inter-Token Latency</em>)</td>
+                  <td>Tiempo medio entre un token y el siguiente mientras escribe la respuesta.</td>
+                  <td>Por debajo de 50 ms la lectura en pantalla es completamente fluida.</td>
+                </tr>
+                <tr>
+                  <td><strong>TPS</strong> (<em>Tokens por segundo</em>)</td>
+                  <td>Velocidad neta de generación de texto.</td>
+                  <td>40–90+ tok/s resulta más rápido que la lectura humana habitual.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Además, conviene conocer dos parámetros básicos que verás en Open WebUI o al llamar a la API:</p>
+          <ul>
+            <li><strong>Temperatura (<code>temperature</code>):</strong> controla la creatividad. Valores bajos (<code>0.0–0.2</code>) producen respuestas más precisas y deterministas (ideales para código, SQL o análisis de logs). Valores altos (<code>0.7–1.0</code>) dan más variedad creativa.</li>
+            <li><strong>Ventana de contexto (<code>num_ctx</code> / <code>max_tokens</code>):</strong> es la memoria de trabajo de la conversación (lo que envías + lo que responde). Contextos muy grandes consumen más VRAM para el <em>KV Cache</em>.</li>
+            <li><strong>Prompt del sistema (<em>System Prompt</em>):</strong> instrucciones fijas que definen cómo se comporta el asistente (por ejemplo: <em>«no des la solución directa, guía paso a paso»</em> o <em>«responde estrictamente según la normativa adjunta»</em>).</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 3. ARQUITECTURA DE NUESTRO SERVIDOR -->
+      <article class="content-article">
+        <details class="accordion" id="arquitectura" open>
+          <summary class="summary-title">3. Cómo está montado el servidor de IA local del centro <a class="headerlink" href="#arquitectura" title="Enlace permanente">¶</a></summary>
+          <p>El servidor operativo del departamento (<strong><code>172.16.0.20</code></strong>) cuenta con <strong>dos procesadores Intel Xeon</strong>, <strong>470 GiB de RAM</strong>, disco de <strong>1 TB</strong> y una tarjeta gráfica <strong>NVIDIA RTX 5070 Ti de 16 GB de VRAM</strong> (arquitectura Blackwell <code>sm_120</code>).</p>
+
+          <div class="flow-strip" aria-label="Flujo de una consulta en el stack de producción">
+            <span class="flow-node">Alumno / Navegador / VS Code</span>
+            <span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">Open WebUI (:3000) / API</span>
+            <span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">LiteLLM Proxy (:4000)</span>
+            <span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">SGLang · Gemma 4 / llama-coder</span>
+          </div>
+
+          <figure class="gt-figure">
+            <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docker/SGlang-Llama/img/diagrama-despliegue-stack-ia.png" alt="Diagrama completo de arquitectura del stack de IA local en producción" loading="lazy">
+            <figcaption>Diagrama real de despliegue del stack <code>SGlang-Llama</code> (8 contenedores en el servidor <code>172.16.0.20</code>).</figcaption>
+          </figure>
+
+          <div class="gt-figure-grid">
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docker/SGlang-Llama/img/servidor-nvidia-smi.png" alt="Salida real de nvidia-smi en la NVIDIA RTX 5070 Ti de 16 GB" loading="lazy">
+              <figcaption>Salida real de <code>nvidia-smi</code>: ~15,2 GiB ocupados de 16,3 GiB (~665 MiB libres).</figcaption>
+            </figure>
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docker/SGlang-Llama/img/servidor-docker-ps.png" alt="Salida real de docker ps con los 8 contenedores activos" loading="lazy">
+              <figcaption>Salida real de <code>docker ps</code> con los 8 contenedores operativos del stack.</figcaption>
+            </figure>
+          </div>
+
+          <h3>Los 8 contenedores del stack de producción (<code>SGlang-Llama</code>)</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Servicio</th>
+                  <th scope="col">Función en el aula</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>sglang-gemma4-12b</code></td><td>Motor principal de chat diario (<strong>Gemma 4 12B</strong>). Existe perfil opcional <code>--profile 26b</code> para cargar <strong>Gemma 4 26B A4B</strong> bajo demanda (más capaz pero más lento al no caber entero en 16 GB).</td></tr>
+                <tr><td><code>llama-coder</code></td><td>Motor <code>llama.cpp</code> dedicado al autocompletado en tiempo real en VS Code mediante la extensión <strong>Continue</strong> (<code>qwen-coder-autocomplete</code>).</td></tr>
+                <tr><td><code>llama-embed</code></td><td>Genera <em>embeddings</em> (vectores numéricos) en GPU con el modelo <code>BAAI/bge-m3</code> para búsquedas semánticas en documentos propios.</td></tr>
+                <tr><td><code>litellm</code></td><td><strong>API Gateway</strong> compatible con OpenAI. Centraliza las claves API por usuario, cuotas y enrutamiento hacia <code>gemma-4-chat</code> y <code>qwen-coder-autocomplete</code>.</td></tr>
+                <tr><td><code>open-webui</code></td><td>Interfaz web tipo chat (<code>:3000</code>), importación CSV de usuarios, gestión de prompts de sistema y espacios de conocimiento RAG.</td></tr>
+                <tr><td><code>postgres</code></td><td>Base de datos relacional que guarda los datos persistentes de Open WebUI y LiteLLM.</td></tr>
+                <tr><td><code>qdrant</code></td><td>Base de datos vectorial donde se almacenan los fragmentos de PDFs y apuntes para el sistema <strong>RAG</strong>.</td></tr>
+                <tr><td><code>searxng</code></td><td>Metabuscador privado en formato JSON que permite a Open WebUI buscar información actualizada en Internet sin filtrar datos del alumnado.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Dos herramientas clave dentro de Open WebUI y guía rápida de uso</h3>
+          <ul>
+            <li><strong>Poner la interfaz en español:</strong> <em>Menú de usuario &gt; Ajustes &gt; General &gt; Idioma &gt; Spanish (Español)</em>.</li>
+            <li><strong>Chat temporal:</strong> útil para consultas rápidas que no necesites guardar en tu historial.</li>
+            <li><strong>Adjuntar archivos o capturas (visión):</strong> pulsa el botón <code>+</code> / <em>Más</em> en la caja del chat.</li>
+            <li><strong>Búsqueda Web (SearXNG):</strong> cuando preguntas algo posterior al entrenamiento del modelo o necesitas documentación reciente, activa el icono de búsqueda web (configuración interna: <code>http://searxng:8080/search?q=&lt;query&gt;</code>, 5 resultados, 10 peticiones concurrentes).</li>
+            <li><strong>Conocimiento / RAG (<em>Retrieval-Augmented Generation</em>):</strong> en <em>Espacio de Trabajo &gt; Conocimiento</em> se suben PDFs, manuales o normativa. <code>llama-embed</code> convierte esos textos en vectores que se guardan en <code>Qdrant</code>; al preguntar, el modelo lee solo los fragmentos relevantes y responde basándose en ellos.</li>
+            <li><strong>Parámetros del modelo:</strong> en <em>Ajustes &gt; Modelos</em> se pueden ajustar el <em>Prompt del sistema</em>, la <em>Temperatura</em> y <code>max_tokens</code> (ignora los parámetros etiquetados con <code>(Ollama)</code>).</li>
+          </ul>
+          <div class="gt-figure-grid">
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docker/SGlang-Llama/img/openwebui-inicio-chat.png" alt="Pantalla de inicio y chat de Open WebUI" loading="lazy">
+              <figcaption>Interfaz principal de Open WebUI (<code>http://172.16.0.20:3000</code>).</figcaption>
+            </figure>
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docker/SGlang-Llama/img/openwebui-busqueda-web.png" alt="Configuración de búsqueda web con SearXNG en Open WebUI" loading="lazy">
+              <figcaption>Búsqueda web privada mediante <code>SearXNG</code>.</figcaption>
+            </figure>
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docker/SGlang-Llama/img/openwebui-conocimiento.png" alt="Sección Espacio de Trabajo > Conocimiento para RAG en Open WebUI" loading="lazy">
+              <figcaption><em>Espacio de Trabajo &gt; Conocimiento</em> (RAG con <code>BAAI/bge-m3</code> y <code>Qdrant</code>).</figcaption>
+            </figure>
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docker/SGlang-Llama/img/openwebui-parametros-modelo.png" alt="Ajustes de prompt del sistema, temperatura y max_tokens en Open WebUI" loading="lazy">
+              <figcaption>Parámetros del modelo: <em>System Prompt</em>, <em>Temperatura</em> y <code>max_tokens</code>.</figcaption>
+            </figure>
+          </div>
+
+          <div class="warning-rule">
+            <strong>Regla de oro del servidor GPU:</strong> solo puede haber <strong>un único motor principal activo en la GPU</strong> a la vez para evitar errores <code>CUDA Out of Memory</code>. Por ejemplo, el stack diario ocupa ~15,2 GiB de los 16,3 GiB disponibles. Antes de cambiar de motor o perfil, se detiene el anterior y se comprueba con <code>nvidia-smi</code>.
+          </div>
+        </details>
+      </article>
+
+      <!-- 4. MOTORES DE INFERENCIA -->
+      <article class="content-article">
+        <details class="accordion" id="motores">
+          <summary class="summary-title">4. Comparativa de motores de inferencia probados en el GT <a class="headerlink" href="#motores" title="Enlace permanente">¶</a></summary>
+          <p>En la fase de pruebas de motores del GT <code>27401GT076</code> se compararon 5 motores usando <code>qwen2.5:7b</code> (Ollama) y <code>Qwen2.5-7B-Instruct-AWQ</code> (resto) tanto con <strong>1 usuario</strong> como simulando un aula de <strong>30 usuarios simultáneos</strong>:</p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Motor</th>
+                  <th scope="col">1 usuario (TPS)</th>
+                  <th scope="col">30 usuarios (throughput global)</th>
+                  <th scope="col">TTFT (30 usr)</th>
+                  <th scope="col">Ideal para…</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ollama</strong></td>
+                  <td>128,44 tok/s</td>
+                  <td>N/A (encolado secuencial, trunca salidas)</td>
+                  <td>0,0001 s (cola no medida)</td>
+                  <td>Uso individual y pruebas rápidas en portátil. No recomendado para aulas con 30 alumnos a la vez.</td>
+                </tr>
+                <tr>
+                  <td><strong>SGLang</strong></td>
+                  <td>25,94 tok/s</td>
+                  <td>~660 tok/s (22,1–22,7 por hilo)</td>
+                  <td><strong>0,0003 s</strong> (RadixAttention)</td>
+                  <td>Entornos educativos donde muchos alumnos comparten el mismo enunciado o <em>system prompt</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>vLLM</strong></td>
+                  <td>28,59 tok/s</td>
+                  <td>~790 tok/s (26,3–27,4 por hilo)</td>
+                  <td>0,097–0,162 s</td>
+                  <td>Estabilidad multiusuario muy equilibrada con <em>PagedAttention</em> (reserva VRAM al inicio).</td>
+                </tr>
+                <tr>
+                  <td><strong>LMDeploy</strong></td>
+                  <td>95,19 tok/s</td>
+                  <td><strong>~2.130 tok/s</strong> (66,3–72,7 por hilo)</td>
+                  <td>0,18–2,72 s</td>
+                  <td>Máxima velocidad bruta multiusuario sobre pesos AWQ (en la RTX 5070 Ti requirió instalación nativa con PyTorch <code>cu128</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>TensorRT-LLM</strong></td>
+                  <td>87,23 tok/s</td>
+                  <td>~2.115 tok/s (70,0–70,6 por hilo)</td>
+                  <td>0,012–0,271 s</td>
+                  <td>Alto rendimiento global con latencia inicial muy baja.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>¿Por qué Ollama se queda corto en un aula completa?</strong> Porque procesa las peticiones de forma mayormente secuencial y bajo 30 usuarios simultáneos trunca respuestas (1.539–1.850 tokens en vez de 2.048). En cambio, motores con <em>Continuous Batching</em> (SGLang, vLLM, LMDeploy, TensorRT-LLM) atienden a toda la clase en paralelo de forma justa y estable.</p>
+          <div class="gt-figure-grid">
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docs/img/04-informe-rendimiento-motores-img1.png" alt="Cabecera y comparativa del informe de rendimiento de motores LLM" loading="lazy">
+              <figcaption>Resumen visual del informe comparativo de motores (<code>04-informe-rendimiento-motores.md</code>).</figcaption>
+            </figure>
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docs/img/02-fase-pruebas-motores-img6.png" alt="Ejemplo real de ejecución del script benchmark.sh" loading="lazy">
+              <figcaption>Salida real del script <code>benchmark.sh</code> midiendo TTFT, ITL y TPS en streaming.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </article>
+
+      <!-- 5. MODELOS EVALUADOS -->
+      <article class="content-article">
+        <details class="accordion" id="modelos">
+          <summary class="summary-title">5. Modelos locales evaluados y cuál elegir <a class="headerlink" href="#modelos" title="Enlace permanente">¶</a></summary>
+          <p>En la evaluación del GT se probaron <strong>10 modelos locales</strong> frente a una batería de <strong>16 prompts</strong> de programación (Python, Java), web (HTML5/CSS3), Bash/Linux, MySQL, Docker, análisis de logs y docencia. <em>(Nota: la velocidad de esa prueba se midió en una GPU de 8 GB, por lo que sirve para comparar entre modelos en esa misma máquina, no como límite de la RTX 5070 Ti de 16 GB del centro).</em></p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Modelo</th>
+                  <th scope="col">Tamaño</th>
+                  <th scope="col">Calidad media</th>
+                  <th scope="col">Velocidad (GPU 8 GB)</th>
+                  <th scope="col">Valoración práctica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>gemma4:26b-text</code></td><td>16,33 GB</td><td><strong>9,64 / 10</strong></td><td>54,23 tok/s</td><td><span class="pill-good">Recomendado</span> Máxima calidad y consistencia sin verborrea.</td></tr>
+                <tr><td><code>gemma4:26b</code></td><td>17,44 GB</td><td>9,57 / 10</td><td>52,55 tok/s</td><td><span class="pill-good">Recomendado</span> Calidad de élite y añade visión (capturas, diagramas).</td></tr>
+                <tr><td><code>gpt-oss:20b</code></td><td>12,85 GB</td><td>9,50 / 10</td><td>37,98 tok/s</td><td><span class="pill-good">Razonamiento</span> Muy riguroso, pero tarda más en empezar por su <em>thinking</em> obligatorio (TTFT ~33 s).</td></tr>
+                <tr><td><code>gemma4:e4b</code></td><td>6,13 GB</td><td>9,32 / 10</td><td>96,49 tok/s</td><td><span class="pill-good">Mejor compacto</span> Ideal en portátiles de 8 GB VRAM; visión, audio y respuesta inmediata.</td></tr>
+                <tr><td><code>qwen3.8:27b</code></td><td>16,52 GB</td><td>9,30 / 10</td><td>8,22 tok/s</td><td><span class="pill-mid">Lento</span> Gran rigor técnico pero muy verboso y lento en pruebas largas.</td></tr>
+                <tr><td><code>qwen3.5:9b</code></td><td>6,10 GB</td><td>8,57 / 10</td><td>34,23 tok/s</td><td><span class="pill-mid">Correcto</span> Bien en docencia y logs; algunos fallos en Python/Bash.</td></tr>
+                <tr><td><code>qwen2.5-coder:7b</code></td><td>4,36 GB</td><td>7,97 / 10</td><td>38,16 tok/s</td><td><span class="pill-mid">Básico</span> Cumple en tareas sencillas/medias; flojea en Docker o concurrencia.</td></tr>
+                <tr><td><code>deepseek-coder-v2:16b</code></td><td>8,29 GB</td><td>7,66 / 10</td><td>36,95 tok/s</td><td><span class="pill-mid">Irregular</span> Rápido (MoE), pero comete fallos graves en tareas avanzadas.</td></tr>
+                <tr><td><code>deepseek-coder:33b</code></td><td>17,53 GB</td><td>7,44 / 10</td><td>3,57 tok/s</td><td><span class="pill-warn">Obsoleto</span> Muy lento y superado por modelos actuales más pequeños.</td></tr>
+                <tr><td><code>qwen2.5-coder:1.5b</code></td><td>0,92 GB</td><td>4,66 / 10</td><td>170,66 tok/s</td><td><span class="pill-warn">Solo FIM</span> Demasiados errores en chat; útil únicamente para autocompletado instantáneo en el editor.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>En una estación con <strong>16 GB de VRAM</strong> (como el servidor del centro), <strong>Gemma 4 12B</strong> ofrece el mejor equilibrio diario entre calidad, velocidad y espacio para contexto; y <strong>Qwen 2.5 Coder 1.5B/3B</strong> encaja perfectamente como modelo secundario de autocompletado en VS Code.</p>
+          <div class="gt-figure-grid">
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docs/img/07-informe-evaluacion-modelos-img1.png" alt="Mapa de calor de calidad por modelo y prompt (P1 a P16)" loading="lazy">
+              <figcaption><strong>Gráfica 1:</strong> Mapa de calor de calidad por modelo y prompt (P1–P16).</figcaption>
+            </figure>
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docs/img/07-informe-evaluacion-modelos-img2.png" alt="Calidad media por nivel de complejidad frente a la media global" loading="lazy">
+              <figcaption><strong>Gráfica 2:</strong> Calidad media por bloque (Avanzado, Intermedio y Didáctico).</figcaption>
+            </figure>
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docs/img/07-informe-evaluacion-modelos-img3.png" alt="Comparativa de rendimiento en tok/s, tiempo total y tokens generados" loading="lazy">
+              <figcaption><strong>Gráfica 3:</strong> Rendimiento comparado (velocidad, tiempo total y volumen de tokens).</figcaption>
+            </figure>
+            <figure class="gt-figure">
+              <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docs/img/07-informe-evaluacion-modelos-img4.png" alt="Matriz de calidad global frente a velocidad de generación" loading="lazy">
+              <figcaption><strong>Gráfica 4:</strong> Calidad global vs. velocidad (frontera de eficiencia: familia Gemma 4).</figcaption>
+            </figure>
+          </div>
+        </details>
+      </article>
+
+      <!-- 6. QUÉ SON LOS AGENTES DE IA -->
+      <article class="content-article">
+        <details class="accordion" id="agentes" open>
+          <summary class="summary-title">6. ¿Qué son los agentes de IA y cómo funcionan de forma segura? <a class="headerlink" href="#agentes" title="Enlace permanente">¶</a></summary>
+          <p>Un <strong>chatbot normal</strong> solo recibe un texto y responde con otro texto. Un <strong>agente de IA</strong> va un paso más allá: además de generar texto, puede <strong>elegir y pedir la ejecución de herramientas externas</strong> (<em>tool calling</em> / <em>function calling</em>) para consultar datos reales —por ejemplo, leer el espacio libre en disco, revisar las últimas líneas de un log o consultar <code>docker ps</code>— y redactar una respuesta basada en esos hechos.</p>
+
+          <div class="flow-strip" aria-label="Ciclo básico de un agente seguro">
+            <span class="flow-node">1. Pregunta del usuario</span>
+            <span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">2. IA elige herramienta (JSON)</span>
+            <span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">3. Código valida lista blanca</span>
+            <span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">4. Dato real (solo lectura)</span>
+            <span class="flow-arrow">&rarr;</span>
+            <span class="flow-node">5. Resumen final</span>
+          </div>
+
+          <div class="concept-grid">
+            <article class="concept-card">
+              <h3>Chatbot vs. Agente</h3>
+              <p>Si le preguntas a un chatbot <em>«¿cuánta RAM libre tengo?»</em>, no puede saberlo. Un agente sí puede solicitar una función <code>ver_ram()</code>, leer la salida real de <code>free -h</code> y explicártela.</p>
+            </article>
+            <article class="concept-card teal">
+              <h3>Herramientas de solo lectura</h3>
+              <p>En clase empezamos siempre por agentes que <strong>solo observan</strong> (hardware, logs, estado de servicios o contenedores). No borran archivos, no reinician servidores ni bloquean IPs por su cuenta (<em>human-in-the-loop</em>).</p>
+            </article>
+            <article class="concept-card violet">
+              <h3>Lista blanca y control</h3>
+              <p>La IA <strong>nunca ejecuta comandos libres</strong>. Solo devuelve el nombre de una herramienta en JSON y nuestro código Python comprueba si está permitida antes de llamarla.</p>
+            </article>
+          </div>
+
+          <div class="warning-rule">
+            <strong>Regla de oro de seguridad en agentes:</strong> nunca uses <code>shell=True</code>, <code>eval()</code> ni <code>os.system()</code> con texto generado por un modelo. El control real se impone siempre en el código (lista blanca + validación de argumentos + registro de auditoría), no solo en el <em>system prompt</em>.
+          </div>
+          <p>En las actividades <strong>21, 22, 23 y 24</strong> de <a href="ficha-actividades.html#act-21">la ficha guiada</a> construirás agentes sencillos de control de hardware, logs, Docker y auditoría defensiva.</p>
+        </details>
+      </article>
+
+      <!-- 7. USO RESPONSABLE, SEGURIDAD Y COMANDOS -->
+      <article class="content-article">
+        <details class="accordion" id="uso-responsable" open>
+          <summary class="summary-title">7. Seguridad en el acceso al servidor y en las actividades de aula <a class="headerlink" href="#uso-responsable" title="Enlace permanente">¶</a></summary>
+          <div class="tip-rule">
+            <strong>Criterio de reparto de carga en el centro:</strong> todas las actividades que puedan ejecutarse en el equipo del alumno se realizarán <strong>en local (Ollama en CPU, sin GPU, en <code>127.0.0.1:11434</code>)</strong>. El servidor <code>172.16.0.20</code> se reserva para <strong>Open WebUI (<code>:3000</code>)</strong>, las <strong>prácticas con agentes (21–24)</strong> y los <strong>módulos de 2.º curso</strong> que requieran un modelo mayor o autocompletado en VS Code.
+          </div>
+          <p>Para que todo el alumnado pueda practicar sin poner en riesgo el servidor <code>172.16.0.20</code> ni los datos del centro, el acceso se organiza en <strong>tres niveles separados</strong>:</p>
+          <div class="concept-grid">
+            <article class="concept-card teal">
+              <h3>1. Acceso de alumnado (solo servicios HTTP)</h3>
+              <p>El alumnado <strong>nunca necesita SSH</strong> al servidor principal. Solo accede desde la red del aula (o VPN autorizada) a <code>Open WebUI (:3000)</code> con su cuenta personal <code>user</code> y a la API <code>LiteLLM (:4000/v1)</code> con una <strong>clave virtual temporal</strong> con límite de gasto/tokens y ritmo (<em>rate limit</em>).</p>
+            </article>
+            <article class="concept-card">
+              <h3>2. Aislamiento de prácticas técnicas</h3>
+              <p>Las actividades de Docker, SQL, Python, PHP, cortafuegos, logs y <em>prompt injection</em> se ejecutan en el <strong>equipo local o máquina virtual del alumno</strong>, nunca sobre los contenedores reales ni la base de datos de producción del centro.</p>
+            </article>
+            <article class="concept-card amber">
+              <h3>3. Acceso de administración (solo profesorado)</h3>
+              <p>SSH (<code>usuario@172.16.0.20</code>), <code>docker compose</code>, <code>nvidia-smi</code>, el panel admin de LiteLLM (<code>:4000/ui</code>) y la administración de Open WebUI quedan reservados al profesorado (preferiblemente con claves SSH, sin contraseña compartida y con firewall restringiendo por IP/VLAN).</p>
+            </article>
+          </div>
+
+          <h3>Medidas técnicas recomendadas en el servidor <code>172.16.0.20</code></h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Capa</th>
+                  <th scope="col">Medida de seguridad concreta</th>
+                  <th scope="col">Qué problema evita</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Red y cortafuegos</strong></td>
+                  <td>Restringir puertos <code>3000</code> y <code>4000</code> solo a la VLAN de aulas/VPN; mantener <code>PostgreSQL (5432)</code>, <code>Qdrant (6333)</code>, <code>SearXNG (8080)</code>, <code>SGLang</code> y <code>llama.cpp</code> solo en la red interna de Docker (sin <code>ports:</code> al exterior o en <code>127.0.0.1</code>).</td>
+                  <td>Evita accesos directos sin autenticación a la BD, a los vectores RAG o a los motores GPU.</td>
+                </tr>
+                <tr>
+                  <td><strong>LiteLLM (claves virtuales)</strong></td>
+                  <td>Crear una clave virtual por grupo/práctica con <code>max_budget</code> / <code>rpm_limit</code> (peticiones por minuto) y fecha de caducidad; nunca repartir la <code>LITELLM_MASTER_KEY</code>.</td>
+                  <td>Impide que un script en bucle o una clave filtrada sature la GPU o afecte a otras clases.</td>
+                </tr>
+                <tr>
+                  <td><strong>Open WebUI (roles)</strong></td>
+                  <td>Importar alumnado siempre con rol <code>user</code>, desactivar el registro público abierto (<code>ENABLE_SIGNUP=false</code>) y usar colecciones RAG solo con material docente autorizado.</td>
+                  <td>Evita borrado accidental de usuarios, cambios de modelo o subida de material no autorizado.</td>
+                </tr>
+                <tr>
+                  <td><strong>HTTPS / Proxy inverso</strong></td>
+                  <td>Opcionalmente colocar Caddy o Nginx con TLS interno delante de <code>:3000</code> y <code>:4000</code> para cifrar contraseñas y claves <code>Bearer</code> en tránsito.</td>
+                  <td>Evita que credenciales y API keys viajen en texto plano por la red del aula.</td>
+                </tr>
+                <tr>
+                  <td><strong>Secretos y repositorio</strong></td>
+                  <td>Guardar todas las credenciales en <code>.env</code> (excluido en <code>.gitignore</code>), usar solo <code>.env.example</code> y pedir capturas con la API key tapada.</td>
+                  <td>Evita fugas de claves en GitHub, Moodle o entregas de clase.</td>
+                </tr>
+                <tr>
+                  <td><strong>Monitorización y copias</strong></td>
+                  <td>Comprobar periódicamente <code>nvidia-smi</code>, espacio en disco y copias de <code>PostgreSQL</code>/volúmenes antes de cambios de perfil (12B ↔ 26B).</td>
+                  <td>Minimiza caídas en clase y pérdidas de usuarios o colecciones RAG.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Normas obligatorias para el alumnado</h3>
+          <ul>
+            <li><strong>Privacidad:</strong> aunque el servidor es local, nunca pegues contraseñas reales, claves privadas, DNIs ni datos personales reales de terceros.</li>
+            <li><strong>No saturar el servicio:</strong> prohibido lanzar bucles infinitos o pruebas de estrés contra <code>172.16.0.20</code> sin autorización del profesorado (en la act. 12 el máximo es <code>3</code> peticiones concurrentes).</li>
+            <li><strong>Verificación:</strong> ejecuta siempre el código, los comandos y las consultas SQL que sugiera la IA; recuerda que los modelos pueden alucinar.</li>
+            <li><strong>Transparencia:</strong> indica siempre qué preguntaste a la IA local y qué errores detectaste o corregiste.</li>
+          </ul>
+          <p>Comandos rápidos de comprobación (solo para profesorado o laboratorio autorizado):</p>
+          <pre class="code-sample"><code># 1. Comprobar que el servidor web de Open WebUI responde
+curl -I http://172.16.0.20:3000
+
+# 2. Listar los modelos disponibles a través de LiteLLM (con clave virtual)
+curl http://172.16.0.20:4000/v1/models \
+  -H "Authorization: Bearer TU_CLAVE_VIRTUAL"
+
+# 3. En el propio servidor (SSH solo profesorado): comprobar GPU y contenedores activos
+nvidia-smi && docker ps</code></pre>
+          <div class="cta-row">
+            <a href="actividades.html" class="gt-btn teal">Ver actividades por ciclo &rarr;</a>
+            <a href="ficha-actividades.html" class="gt-btn violet">Abrir ficha guiada de actividades &rarr;</a>
+          </div>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p class="footer-text">GT 27401GT076 · Cómo funciona la IA local · IES Celia Viñas (Almería) · Curso 2026/2027</p>
+    </div>
+  </footer>
+</body>
+
+</html>

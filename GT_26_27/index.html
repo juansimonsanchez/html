@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal del Grupo de Trabajo 27401GT076 sobre el servidor de IA local del IES Celia Viñas y actividades independientes para SMR, ASIR, DAW, DAM y Ciberseguridad.">
+  <title>GT 26/27 · IA Local en FP - IES Celia Viñas</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+  <style>
+    .gt-hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .gt-badge {
+      display: inline-block;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .gt-badge.smr { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .gt-badge.asir { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .gt-badge.daw { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+    .gt-badge.dam { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+    .gt-badge.ciber { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+
+    .gt-access-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .gt-access-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .gt-access-card.green { border-top-color: #0f766e; }
+    .gt-access-card.violet { border-top-color: #6d28d9; }
+    .gt-access-card.amber { border-top-color: #d97706; }
+
+    .gt-access-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .gt-access-card p {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .gt-url {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.25rem 0.55rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 6px;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.84rem;
+      word-break: break-all;
+    }
+
+    .gt-nav-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+      margin: 1.25rem 0;
+    }
+
+    .gt-nav-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gt-nav-card:hover {
+      transform: translateY(-2px);
+      border-color: #2563eb;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.10);
+    }
+
+    .gt-nav-card h3 {
+      margin: 0 0 0.4rem;
+      color: #0f172a;
+      font-size: 1.1rem;
+    }
+
+    .gt-nav-card p {
+      margin: 0 0 0.9rem;
+      color: #475569;
+      font-size: 0.94rem;
+    }
+
+    .gt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      background: #1d4ed8;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 8px;
+      align-self: flex-start;
+      transition: background-color 0.2s ease;
+    }
+
+    .gt-btn:hover { background: #1e40af; }
+    .gt-btn.violet { background: #6d28d9; }
+    .gt-btn.violet:hover { background: #5b21b6; }
+    .gt-btn.teal { background: #0f766e; }
+    .gt-btn.teal:hover { background: #115e59; }
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+      margin-top: 0.9rem;
+    }
+
+    .form-box {
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .form-box.alumnado {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+      border-left: 4px solid #7c3aed;
+    }
+
+    .form-box.profesorado {
+      background: #f0fdfa;
+      border-color: #ccfbf1;
+      border-left: 4px solid #0f766e;
+    }
+
+    .form-box h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .form-box p {
+      margin: 0 0 0.65rem;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .form-box ul {
+      margin: 0 0 0.9rem 1.15rem;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .form-note {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: 0.55rem;
+      display: block;
+    }
+
+    .gt-figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.1rem 0;
+    }
+
+    figure.gt-figure {
+      margin: 0;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.65rem;
+      text-align: center;
+    }
+
+    figure.gt-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figure.gt-figure figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.84rem;
+      color: #475569;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="../logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>GT 26/27 (27401GT076) &ndash; IA LOCAL EN FP</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <a href="como-funciona-ia-local.html" class="header-text-link" title="Cómo funciona la IA local">Guía IA Local</a>
+          <a href="actividades.html" class="header-text-link" title="Ver actividades por ciclo">Actividades</a>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(true)" title="Expandir todo" aria-label="Expandir todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleAllDetails(false)" title="Contraer todo" aria-label="Contraer todo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Guardar como PDF" aria-label="Guardar como PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Secciones del grupo de trabajo" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Inicio</a></li>
+          <li><a href="como-funciona-ia-local.html" class="nav-link">Cómo funciona la IA local</a></li>
+          <li><a href="actividades.html" class="nav-link">Actividades por ciclo</a></li>
+          <li><a href="ficha-actividades.html" class="nav-link">Ficha completa guiada</a></li>
+          <li><a href="#servidor" class="nav-link">Servidor actual</a></li>
+          <li><a href="#formularios" class="nav-link">Formularios</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <main class="main-content">
+      <section class="project-hero">
+        <p class="project-eyebrow">Grupo de Trabajo 27401GT076 · CEP de Almería · Curso 2026/2027</p>
+        <h1>Implantación y uso de la IA Local en los ciclos de Informática</h1>
+        <p class="project-lead">Actividades independientes y muy guiadas para que el alumnado de todos los ciclos formativos de Informática y Comunicaciones del <strong>IES Celia Viñas</strong> aproveche el servidor de Inteligencia Artificial local ya operativo en el departamento, tanto para <strong>buscar información y estudiar (Open WebUI, SearXNG y RAG)</strong> como para <strong>programar y consumir su API</strong>.</p>
+        <div class="gt-hero-badges" aria-label="Ciclos y enseñanzas destinatarias">
+          <span class="gt-badge smr">SMR</span>
+          <span class="gt-badge asir">ASIR</span>
+          <span class="gt-badge daw">DAW</span>
+          <span class="gt-badge dam">DAM</span>
+          <span class="gt-badge ciber">CE Ciberseguridad</span>
+        </div>
+      </section>
+
+      <section aria-label="Datos del entorno desplegado" class="project-grid">
+        <article class="project-card">
+          <strong>RTX 5070 Ti</strong>
+          <span>16 GB VRAM · 470 GiB RAM · 2× Intel Xeon</span>
+        </article>
+        <article class="project-card">
+          <strong>8 contenedores</strong>
+          <span>Stack producción <code>SGlang-Llama</code> activo</span>
+        </article>
+        <article class="project-card">
+          <strong>24 actividades</strong>
+          <span>SMR, ASIR, DAW, DAM, Ciber + Agentes IA</span>
+        </article>
+        <article class="project-card">
+          <strong>100 % local</strong>
+          <span>Privacidad RGPD · Sin coste por token</span>
+        </article>
+      </section>
+
+      <section class="content-section">
+        <article class="content-article">
+          <details class="accordion" id="recorridos" open>
+            <summary class="summary-title">Explora los materiales del GT 26/27 <a class="headerlink" href="#recorridos" title="Enlace permanente">¶</a></summary>
+            <div class="gt-nav-cards">
+              <article class="gt-nav-card">
+                <div>
+                  <h3>1. Cómo funciona la IA local</h3>
+                  <p>Entiende qué es un LLM, cómo funcionan la atención y la cuantización, qué modelos y motores se han probado en el centro y cómo usar nuestro servidor sin desbordar la VRAM.</p>
+                </div>
+                <a href="como-funciona-ia-local.html" class="gt-btn">Leer guía de IA local &rarr;</a>
+              </article>
+              <article class="gt-nav-card">
+                <div>
+                  <h3>2. Actividades por ciclo</h3>
+                  <p>Línea interactiva con filtro para <strong>SMR, ASIR, DAW, DAM y Ciberseguridad</strong>. Incluye modalidad (individual o en grupos de 2–3), tipo de uso y RA/CE asociados.</p>
+                </div>
+                <a href="actividades.html" class="gt-btn teal">Ver línea de actividades &rarr;</a>
+              </article>
+              <article class="gt-nav-card">
+                <div>
+                  <h3>3. Ficha completa guiada</h3>
+                  <p>Enunciados paso a paso partiendo de ejemplos reales (código, comandos, YAML y logs) listos para copiar y adaptar, retos de ampliación y referencia legal de RA y CE.</p>
+                </div>
+                <a href="ficha-actividades.html" class="gt-btn violet">Abrir ficha completa &rarr;</a>
+              </article>
+            </div>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="servidor" open>
+            <summary class="summary-title">Acceso rápido al servidor de IA local actual <a class="headerlink" href="#servidor" title="Enlace permanente">¶</a></summary>
+            <p>Nuestro servidor está disponible dentro de la red del departamento (o mediante conexión VPN autorizada) en la IP <code>172.16.0.20</code>. No requiere suscripciones de pago ni envía datos fuera del centro.</p>
+            <div class="gt-access-grid">
+              <article class="gt-access-card">
+                <h3>Open WebUI (Chat, RAG y Admin)</h3>
+                <span class="gt-url">http://172.16.0.20:3000</span>
+                <p>Interfaz web para chatear con <code>gemma-4-chat</code>, subir PDFs a colecciones RAG y activar búsqueda web privada con SearXNG.</p>
+              </article>
+              <article class="gt-access-card green">
+                <h3>API OpenAI (LiteLLM Proxy)</h3>
+                <span class="gt-url">http://172.16.0.20:4000/v1</span>
+                <p>Endpoint compatible con OpenAI para programas en Python/PHP/JS y para la extensión <strong>Continue</strong> en VS Code (<code>qwen-coder-autocomplete</code>).</p>
+              </article>
+              <article class="gt-access-card violet">
+                <h3>Panel de claves LiteLLM</h3>
+                <span class="gt-url">http://172.16.0.20:4000/ui</span>
+                <p>Gestión de claves API por usuario, cuotas y seguimiento básico de consumo del laboratorio.</p>
+              </article>
+              <article class="gt-access-card amber">
+                <h3>SearXNG (diagnóstico interno)</h3>
+                <span class="gt-url">http://127.0.0.1:8080</span>
+                <p>Metabuscador privado conectado internamente a Open WebUI para respuestas actualizadas sin exponer los prompts del alumnado.</p>
+              </article>
+            </div>
+            <div class="gt-figure-grid">
+              <figure class="gt-figure">
+                <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docker/SGlang-Llama/img/diagrama-despliegue-stack-ia.png" alt="Diagrama de despliegue del stack de IA local con 8 contenedores" loading="lazy">
+                <figcaption><strong>Arquitectura actual:</strong> SGLang (12B/26B), <code>llama-coder</code>, <code>llama-embed</code>, LiteLLM, Open WebUI, PostgreSQL, Qdrant y SearXNG.</figcaption>
+              </figure>
+              <figure class="gt-figure">
+                <img src="https://raw.githubusercontent.com/juansimonsanchez/GT_IA/main/docker/SGlang-Llama/img/openwebui-inicio-chat.png" alt="Pantalla principal de chat de Open WebUI con el selector gemma-4-chat" loading="lazy">
+                <figcaption><strong>Open WebUI (<code>:3000</code>):</strong> selector <code>gemma-4-chat</code>, adjuntos/visión (<code>+</code>), búsqueda web y barra lateral de chats.</figcaption>
+              </figure>
+            </div>
+            <p><strong>Material de apoyo del repositorio oficial:</strong> <a href="https://github.com/juansimonsanchez/GT_IA/blob/main/docs/tutorial-servidor-ia-guion.md" target="_blank" rel="noopener noreferrer">Guión del vídeo tutorial (05:44 min) &rarr;</a> &nbsp;|&nbsp; <a href="https://github.com/juansimonsanchez/GT_IA" target="_blank" rel="noopener noreferrer">Repositorio <code>GT_IA</code> en GitHub &rarr;</a></p>
+            <div class="project-callout">
+              <p><strong>Criterio de uso (local vs. servidor):</strong> las actividades que puedan realizarse en el equipo del alumno (<strong>Ollama en CPU <code>127.0.0.1:11434</code></strong>: prácticas 16–20, consola, HTML/JS, Python y Java) se harán <strong>en local</strong>. El servidor <code>172.16.0.20</code> se reserva para <strong>Open WebUI (<code>:3000</code>, rol <code>user</code>)</strong>, las <strong>prácticas con agentes (21–24)</strong> y los <strong>módulos de 2.º curso</strong> (con clave virtual temporal en <code>LiteLLM :4000/v1</code>). Sin acceso SSH para alumnado. Más detalle en <a href="como-funciona-ia-local.html#uso-responsable">Seguridad y acceso al servidor</a>.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="por-que-independientes" open>
+            <summary class="summary-title">Enfoque didáctico de las actividades <a class="headerlink" href="#por-que-independientes" title="Enlace permanente">¶</a></summary>
+            <ul>
+              <li><strong>Actividades independientes:</strong> cada profesor puede elegir una o varias prácticas sueltas sin necesidad de coordinar un proyecto común entre ciclos.</li>
+              <li><strong>Planificación de 1 hora (+ 2.ª hora opcional):</strong> todas las fichas están pensadas para completarse en una sesión de 60 minutos, con un bloque opcional de ampliación para sesiones de 2 horas.</li>
+              <li><strong>Atención a la diversidad (NEAE / DUA):</strong> cada actividad incluye orientaciones de adaptación (plantillas con huecos, pasos guiados, glosario, apoyo en pareja y alternativas de entrega).</li>
+              <li><strong>Muy guiadas y documentadas:</strong> todas parten de un fragmento funcional y bien comentado (SQL, YAML, Bash, HTML/CSS/JS, Python, Java o Continue) que el alumnado prueba, entiende y adapta.</li>
+              <li><strong>Agrupamiento flexible:</strong> las prácticas más cortas pueden hacerse individualmente o por parejas; las de mayor dificultad (despliegue Docker, cliente móvil o auditoría de incidentes) están planteadas en <strong>grupos de 2 o 3 alumnos</strong>.</li>
+              <li><strong>Normativa oficial (RA y CE):</strong> cada actividad indica el módulo, los Resultados de Aprendizaje y los Criterios de Evaluación de referencia para Andalucía (Órdenes autonómicas) o estatales (Real Decreto 479/2020 para el CE de Ciberseguridad).</li>
+              <li><strong>Uso crítico obligatorio:</strong> ninguna respuesta de la IA local debe copiarse sin probarla y verificarla. El alumnado registra siempre qué preguntó y qué corrigió.</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="content-article">
+          <details class="accordion" id="formularios" open>
+            <summary class="summary-title">Formularios de valoración (Alumnado y Profesorado) <a class="headerlink" href="#formularios" title="Enlace permanente">¶</a></summary>
+            <p>Para evaluar la utilidad real de las actividades y del servidor de IA local durante el curso 2026/2027, disponemos de dos formularios independientes:</p>
+            <div class="forms-grid">
+              <article class="form-box alumnado">
+                <h3>Formulario para el alumnado</h3>
+                <p>Recoge la experiencia tras realizar una actividad concreta:</p>
+                <ul>
+                  <li>Ciclo, actividad realizada y si fue individual o en grupo (2–3).</li>
+                  <li>Claridad de los ejemplos guiados y dificultad percibida.</li>
+                  <li>Calidad y utilidad de la IA local (Open WebUI, SearXNG, RAG o API).</li>
+                  <li>Errores detectados en las respuestas y propuestas de mejora.</li>
+                </ul>
+                <!-- TODO: Sustituir "#" por el enlace real del formulario para alumnado -->
+                <a href="#" class="gt-btn violet" target="_blank" rel="noopener noreferrer">Abrir formulario del alumnado &rarr;</a>
+                <span class="form-note">Enlace provisional pendiente de sustituir por la URL definitiva del formulario.</span>
+              </article>
+              <article class="form-box profesorado">
+                <h3>Formulario para el profesorado</h3>
+                <p>Recoge la valoración docente para el seguimiento y memoria del GT <code>27401GT076</code>:</p>
+                <ul>
+                  <li>Módulo, ciclo y adecuación de los RA y CE propuestos.</li>
+                  <li>Estabilidad y rendimiento del servidor con el grupo en clase.</li>
+                  <li>Tiempo real invertido y nivel de autonomía del alumnado.</li>
+                  <li>Sugerencias de nuevas actividades o ajustes técnicos.</li>
+                </ul>
+                <!-- TODO: Sustituir "#" por el enlace real del formulario para profesorado -->
+                <a href="#" class="gt-btn teal" target="_blank" rel="noopener noreferrer">Abrir formulario del profesorado &rarr;</a>
+                <span class="form-note">Enlace provisional pendiente de sustituir por la URL definitiva del formulario.</span>
+              </article>
+            </div>
+          </details>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="project-footer">
+        <p class="footer-text">GT 27401GT076 · IES Celia Viñas (Almería) · CEP de Almería · Curso 2026/2027 · CC BY-SA 4.0 / MIT</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

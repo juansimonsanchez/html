@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo interactivo de actividades independientes con IA local para SMR, ASIR, DAW, DAM y Ciberseguridad en el IES Celia Viñas.">
+  <title>Actividades por ciclo - GT 26/27 IA Local</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <script src="../script.js"></script>
+  <style>
+    .v-timeline-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #eef4ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .filter-status {
+      font-size: 0.9rem;
+      color: #475569;
+      margin: 0.4rem 0 0;
+    }
+
+    .v-timeline {
+      position: relative;
+      max-width: 940px;
+      margin: 1.75rem auto 2.5rem;
+      padding: 0.5rem 0 0.5rem 2.75rem;
+    }
+
+    .v-timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 1.35rem;
+      width: 4px;
+      background: linear-gradient(180deg, #0f766e 0%, #1d4ed8 45%, #6d28d9 75%, #b91c1c 100%);
+      border-radius: 999px;
+    }
+
+    .v-step {
+      position: relative;
+      margin-bottom: 1.35rem;
+    }
+
+    .v-step[hidden] {
+      display: none !important;
+    }
+
+    .v-point {
+      position: absolute;
+      left: -2.55rem;
+      top: 0.95rem;
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #1d4ed8;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .v-step[data-ciclo="smr"] .v-point { border-color: #0f766e; color: #0f766e; }
+    .v-step[data-ciclo="daw"] .v-point { border-color: #6d28d9; color: #6d28d9; }
+    .v-step[data-ciclo="dam"] .v-point { border-color: #c2410c; color: #c2410c; }
+    .v-step[data-ciclo="ciber"] .v-point { border-color: #b91c1c; color: #b91c1c; }
+
+    .v-step:hover .v-point,
+    .v-step:focus-within .v-point,
+    .v-step.is-open .v-point {
+      background: #1d4ed8;
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .v-step[data-ciclo="smr"]:hover .v-point,
+    .v-step[data-ciclo="smr"].is-open .v-point { background: #0f766e; }
+    .v-step[data-ciclo="daw"]:hover .v-point,
+    .v-step[data-ciclo="daw"].is-open .v-point { background: #6d28d9; }
+    .v-step[data-ciclo="dam"]:hover .v-point,
+    .v-step[data-ciclo="dam"].is-open .v-point { background: #c2410c; }
+    .v-step[data-ciclo="ciber"]:hover .v-point,
+    .v-step[data-ciclo="ciber"].is-open .v-point { background: #b91c1c; }
+
+    .v-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .v-step:hover .v-card,
+    .v-step:focus-within .v-card,
+    .v-step.is-open .v-card {
+      border-color: #2563eb;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.10);
+    }
+
+    .v-trigger {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .v-title-group h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    .v-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .v-module-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .v-module-badge.smr { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
+    .v-module-badge.daw { color: #5b21b6; background: #f5f3ff; border-color: #ddd6fe; }
+    .v-module-badge.dam { color: #9a3412; background: #fff7ed; border-color: #fed7aa; }
+    .v-module-badge.ciber { color: #991b1b; background: #fef2f2; border-color: #fecaca; }
+
+    .v-meta-chip {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .v-meta-chip.group {
+      color: #92400e;
+      background: #fef3c7;
+      border-color: #fde68a;
+    }
+
+    .v-chevron {
+      font-size: 0.85rem;
+      color: #64748b;
+      transition: transform 0.25s ease;
+      user-select: none;
+    }
+
+    .v-step:hover .v-chevron,
+    .v-step:focus-within .v-chevron,
+    .v-step.is-open .v-chevron {
+      transform: rotate(180deg);
+      color: #1d4ed8;
+    }
+
+    .v-dropdown {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease, padding-top 0.25s ease;
+      border-top: 1px solid transparent;
+    }
+
+    .v-step:hover .v-dropdown,
+    .v-step:focus-within .v-dropdown,
+    .v-step.is-open .v-dropdown {
+      max-height: 540px;
+      opacity: 1;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top-color: #e2e8f0;
+    }
+
+    .v-dropdown p {
+      margin: 0 0 0.55rem;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    .v-dropdown ul {
+      margin: 0 0 0.85rem 1.2rem;
+      padding: 0;
+      color: #334155;
+      font-size: 0.92rem;
+    }
+
+    .v-ra {
+      font-size: 0.84rem;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 3px solid #3b82f6;
+      padding: 0.45rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+    }
+
+    .v-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #1d4ed8;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.89rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .v-link-btn:hover { background: #1e40af; }
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .form-box {
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .form-box.alumnado { background: #f5f3ff; border-color: #ddd6fe; border-left: 4px solid #7c3aed; }
+    .form-box.profesorado { background: #f0fdfa; border-color: #ccfbf1; border-left: 4px solid #0f766e; }
+
+    .form-box h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    .form-box p { margin: 0 0 0.75rem; font-size: 0.9rem; color: #334155; }
+
+    .gt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #ffffff !important;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .gt-btn.violet { background: #6d28d9; }
+    .gt-btn.violet:hover { background: #5b21b6; }
+    .gt-btn.teal { background: #0f766e; }
+    .gt-btn.teal:hover { background: #115e59; }
+
+    @media print {
+      .v-dropdown { max-height: none !important; opacity: 1 !important; margin-top: 0.75rem !important; padding-top: 0.75rem !important; border-top-color: #cbd5e1 !important; }
+      .v-chevron { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-bar">
+        <div class="site-title site-title-row">
+          <img src="../logo.png" alt="Logo IES Celia Viñas" class="site-logo">
+          <span>ACTIVIDADES POR CICLO &ndash; GT 26/27</span>
+        </div>
+        <div class="header-actions no-print" role="group" aria-label="Controles de visualización y descarga">
+          <a href="como-funciona-ia-local.html" class="header-text-link">Guía IA Local</a>
+          <button type="button" class="btn-icon-header" onclick="toggleTimelineAll(true)" title="Expandir todas las actividades" aria-label="Expandir todas las actividades">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 7 12 12 17 7"></polyline><polyline points="7 13 12 18 17 13"></polyline></svg>
+          </button>
+          <button type="button" class="btn-icon-header" onclick="toggleTimelineAll(false)" title="Contraer todas las actividades" aria-label="Contraer todas las actividades">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 17 12 12 7 17"></polyline></svg>
+          </button>
+          <button type="button" id="btn-pdf" class="btn-icon-header btn-pdf-accent" onclick="descargarPDF()" title="Guardar como PDF" aria-label="Guardar como PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Navegación de actividades" class="main-nav no-print">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Inicio</a></li>
+          <li><a href="como-funciona-ia-local.html" class="nav-link">Cómo funciona la IA local</a></li>
+          <li><a href="#catalogo" class="nav-link">Catálogo interactivo</a></li>
+          <li><a href="ficha-actividades.html" class="nav-link">Ficha completa guiada</a></li>
+          <li><a href="#formularios" class="nav-link">Formularios</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="project-hero activity-intro">
+      <p class="project-eyebrow">Actividades independientes · Servidor 172.16.0.20 (Open WebUI / SearXNG / RAG / LiteLLM API)</p>
+      <h1>Catálogo de actividades guiadas con IA local</h1>
+      <p class="project-lead">Veinticuatro actividades independientes para cualquier ciclo de Informática (<strong>SMR, ASIR, DAW, DAM y CE Ciberseguridad</strong>), planificadas para <strong>1 hora (+ 2.ª hora opcional)</strong>, con <strong>código documentado</strong> y <strong>adaptaciones NEAE</strong>. Incluye IA local en CPU, HTML/CSS/JS, Python, Java y <strong>agentes sencillos en local</strong>.</p>
+      <span class="v-timeline-hint">Pasa el ratón por encima de cada punto (o pulsa en él) para ver el resumen</span>
+    </section>
+
+    <section id="catalogo" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Filtrar por ciclo formativo</h2>
+      <div class="filter-bar no-print" role="group" aria-label="Filtrar actividades por ciclo">
+        <button type="button" class="filter-btn" data-filter="todos" aria-pressed="true">Todos (24)</button>
+        <button type="button" class="filter-btn" data-filter="smr" aria-pressed="false">SMR (5)</button>
+        <button type="button" class="filter-btn" data-filter="asir" aria-pressed="false">ASIR (9)</button>
+        <button type="button" class="filter-btn" data-filter="daw" aria-pressed="false">DAW (8)</button>
+        <button type="button" class="filter-btn" data-filter="dam" aria-pressed="false">DAM (8)</button>
+        <button type="button" class="filter-btn" data-filter="ciber" aria-pressed="false">Ciberseguridad (6)</button>
+      </div>
+      <p class="filter-status" id="filter-status" role="status" aria-live="polite">Mostrando las 24 actividades disponibles.</p>
+
+      <div class="v-timeline" role="list" id="timeline-gt">
+        <!-- 01 SMR -->
+        <article class="v-step" role="listitem" data-ciclo="smr">
+          <div class="v-point" tabindex="0">01</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Diagnóstico de red y conectividad hacia el servidor de IA local</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge smr">SMR · Redes locales (RL)</span>
+                  <span class="v-meta-chip group">Parejas (2 alumnos)</span>
+                  <span class="v-meta-chip">Open WebUI</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Comprobar el acceso a <code>172.16.0.20:3000</code> y <code>:4000</code> desde un equipo cliente, documentar la configuración de red y usar Open WebUI como asistente para interpretar una incidencia.</p>
+              <ul>
+                <li>Partir de una plantilla de comandos (<code>ip</code>, <code>ping</code>, <code>curl</code>) para adaptarla al aula.</li>
+                <li>Simular una incidencia de red y contrastar la causa propuesta por la IA local.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 07/07/2009):</strong> RA4 (CE e, f, g) y RA5 (CE a, b, d, e, g, h).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-01">Abrir actividad 01 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 SMR -->
+        <article class="v-step" role="listitem" data-ciclo="smr">
+          <div class="v-point" tabindex="0">02</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Búsqueda de información con Open WebUI, SearXNG y documentos (RAG)</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge smr">SMR · Aplicaciones web (AW)</span>
+                  <span class="v-meta-chip">Individual o parejas</span>
+                  <span class="v-meta-chip">Búsqueda Web / RAG</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Comparar respuestas de la IA local <strong>sin búsqueda web</strong>, <strong>con SearXNG</strong> y <strong>sobre un PDF propio (RAG)</strong> para evaluar fiabilidad y fuentes.</p>
+              <ul>
+                <li>Usar el prompt de ejemplo proporcionado y adaptarlo a una herramienta ofimática web o gestor de contenidos.</li>
+                <li>Completar una tabla de contraste detectando posibles errores o datos desactualizados.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 07/07/2009):</strong> RA4 (CE a, b, d, e, f, g).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-02">Abrir actividad 02 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 SMR -->
+        <article class="v-step" role="listitem" data-ciclo="smr">
+          <div class="v-point" tabindex="0">03</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Importación de usuarios CSV y administración básica de Open WebUI</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge smr">SMR · Aplicaciones web (AW)</span>
+                  <span class="v-meta-chip group">Parejas (2 alumnos)</span>
+                  <span class="v-meta-chip">Open WebUI Admin</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Preparar y validar un archivo CSV UTF-8 con cuentas de prueba para Open WebUI y documentar la diferencia entre roles de usuario y administrador.</p>
+              <ul>
+                <li>Partir de la plantilla CSV (<code>Name,Email,Password,Role</code>) usada en el centro y adaptarla.</li>
+                <li>Crear un pequeño manual de bienvenida con normas de uso seguro y privacidad.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 07/07/2009):</strong> RA1 (CE a, b, c, d, e) y RA5 (CE d, e).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-03">Abrir actividad 03 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 ASIR -->
+        <article class="v-step" role="listitem" data-ciclo="asir">
+          <div class="v-point" tabindex="0">04</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Despliegue web conectado a la API local con Docker Compose</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge">ASIR · Implantación de aplicaciones web (IAW)</span>
+                  <span class="v-meta-chip group">Grupo (2–3 alumnos)</span>
+                  <span class="v-meta-chip">Docker + API LiteLLM</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Adaptar un <code>docker-compose.yml</code> que levanta Nginx conectado al proxy <code>LiteLLM</code> local, verificando los puertos y la respuesta JSON desde terminal.</p>
+              <ul>
+                <li>Corregir un archivo Compose de ejemplo con 3 fallos guiados.</li>
+                <li>Consultar el endpoint <code>/v1/chat/completions</code> mediante <code>curl</code> y explicar el resultado.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 19/07/2010):</strong> RA1 (CE a, b, c, d, e, g, i).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-04">Abrir actividad 04 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 ASIR -->
+        <article class="v-step" role="listitem" data-ciclo="asir">
+          <div class="v-point" tabindex="0">05</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Bastionado de contenedores y cortafuegos en el stack de IA</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge">ASIR · Seguridad y alta disponibilidad (SAD)</span>
+                  <span class="v-meta-chip group">Parejas (2 alumnos)</span>
+                  <span class="v-meta-chip">Docker + Open WebUI</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Proteger credenciales en <code>.env</code>, cerrar puertos internos y resolver el caso práctico real de un puerto Docker expuesto pese a <code>firewall-cmd</code>.</p>
+              <ul>
+                <li>Partir del archivo inseguro de ejemplo y pasar las claves a variables de entorno.</li>
+                <li>Contrastar con la IA local dos soluciones de filtrado en Netfilter/Docker sin cortar la salida a internet.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 19/07/2010):</strong> RA1 (CE a, c, e, g, h) y RA2 (CE a, b, c, g).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-05">Abrir actividad 05 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 ASIR -->
+        <article class="v-step" role="listitem" data-ciclo="asir">
+          <div class="v-point" tabindex="0">06</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Optimización de consultas SQL e índices con ayuda de Open WebUI</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge">ASIR · ASGBD (ASGBD)</span>
+                  <span class="v-meta-chip group">Parejas (2 alumnos)</span>
+                  <span class="v-meta-chip">MySQL 8 + Open WebUI</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Analizar con <code>EXPLAIN</code> una consulta lenta que ignora índices por usar funciones en <code>WHERE</code>, reescribirla en formato <em>SARGable</em> y crear un índice compuesto <em>covering</em>.</p>
+              <ul>
+                <li>Pedir una propuesta de optimización a Open WebUI y comprobarla con <code>EXPLAIN</code> real en MySQL.</li>
+                <li>Documentar la diferencia entre el plan de ejecución antes y después.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 19/07/2010):</strong> RA5 (CE a, b, c, d, e).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-06">Abrir actividad 06 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 DAW -->
+        <article class="v-step" role="listitem" data-ciclo="daw">
+          <div class="v-point" tabindex="0">07</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Mini-servicio web que consume la API local compatible con OpenAI</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge daw">DAW · Desarrollo web en entorno servidor (DWES)</span>
+                  <span class="v-meta-chip group">Parejas (2 alumnos)</span>
+                  <span class="v-meta-chip">API OpenAI (:4000/v1)</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Adaptar un ejemplo en <strong>Python (Flask)</strong> o <strong>PHP (cURL)</strong> para enviar un texto a <code>http://172.16.0.20:4000/v1/chat/completions</code> y devolver un resumen estructurado en JSON.</p>
+              <ul>
+                <li>Configurar la clave API mediante variable de entorno (nunca escrita en el código).</li>
+                <li>Gestionar errores de conexión o respuesta vacía devolviendo códigos HTTP adecuados.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 16/06/2011):</strong> RA7 (CE a, b, c, d, e, f, g).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-07">Abrir actividad 07 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08 DAW -->
+        <article class="v-step" role="listitem" data-ciclo="daw">
+          <div class="v-point" tabindex="0">08</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Autocompletado local en VS Code (Continue) y separación de capas</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge daw">DAW · Desarrollo web en entorno servidor (DWES)</span>
+                  <span class="v-meta-chip">Individual o parejas</span>
+                  <span class="v-meta-chip">VS Code + Continue</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Conectar la extensión <strong>Continue</strong> al servidor local (<code>gemma-4-chat</code> y <code>qwen-coder-autocomplete</code>) y refactorizar un script PHP/HTML separando lógica y vista.</p>
+              <ul>
+                <li>Adaptar la plantilla de configuración <code>config.yaml</code> para VS Code.</li>
+                <li>Revisar aciertos y fallos del autocompletado local.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 16/06/2011):</strong> RA5 (CE a, b, c, d) y RA7 (CE d, f).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-08">Abrir actividad 08 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 09 DAW -->
+        <article class="v-step" role="listitem" data-ciclo="daw">
+          <div class="v-point" tabindex="0">09</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Interfaz web interactiva con validación y DOM dinámico para la IA</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge daw">DAW · Desarrollo web en entorno cliente (DWEC)</span>
+                  <span class="v-meta-chip">Individual o parejas</span>
+                  <span class="v-meta-chip">HTML/JS + API local</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Construir un pequeño panel cliente en JavaScript que valide el prompt antes de enviarlo, cree dinámicamente tarjetas en el DOM para cada pregunta/respuesta y permita limpiar el historial.</p>
+              <ul>
+                <li>Usar <code>textContent</code> en lugar de <code>innerHTML</code> para evitar riesgos de XSS.</li>
+                <li>Mostrar avisos claros ante campos vacíos o error de red.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 16/06/2011):</strong> RA5 (CE d, e, f, h) y RA6 (CE c, e, f, g, h).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-09">Abrir actividad 09 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 DAM -->
+        <article class="v-step" role="listitem" data-ciclo="dam">
+          <div class="v-point" tabindex="0">10</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Prototipo móvil de consulta a la API local con gestión de estados</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge dam">DAM · Prog. multimedia y dispositivos móviles (PMDM)</span>
+                  <span class="v-meta-chip group">Grupo (2–3 alumnos)</span>
+                  <span class="v-meta-chip">API OpenAI (:4000/v1)</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Adaptar una pantalla cliente (móvil/emulador) que envíe una consulta a la API local, muestre estado de carga, maneje errores de red e incluya un aviso de revisión humana.</p>
+              <ul>
+                <li>Partir de la función de ejemplo con <em>timeout</em> de 10 s y adaptarla.</li>
+                <li>Probar respuesta correcta, campo vacío y servidor no disponible.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa estatal / Andalucía (RD 450/2010):</strong> RA1 (CE a, b, c, d, f, g, h).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-10">Abrir actividad 10 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11 DAM -->
+        <article class="v-step" role="listitem" data-ciclo="dam">
+          <div class="v-point" tabindex="0">11</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Historial persistente de consultas a la IA local en SQLite</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge dam">DAM · Acceso a datos (AD)</span>
+                  <span class="v-meta-chip group">Parejas (2 alumnos)</span>
+                  <span class="v-meta-chip">Python + SQLite + API</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Guardar en una base de datos embebida <code>sqlite3</code> cada prompt, modelo utilizado, respuesta y fecha usando <strong>consultas parametrizadas</strong> y transacciones seguras.</p>
+              <ul>
+                <li>Evitar concatenar texto del usuario o de la IA dentro de sentencias SQL.</li>
+                <li>Implementar una búsqueda por palabra clave en el historial guardado.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa estatal / Andalucía (RD 450/2010):</strong> RA2 (CE b, c, d, e, f, h, i, j).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-11">Abrir actividad 11 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12 DAM -->
+        <article class="v-step" role="listitem" data-ciclo="dam">
+          <div class="v-point" tabindex="0">12</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Cliente asíncrono concurrente con semáforo y medición de latencia</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge dam">DAM · Prog. de servicios y procesos (PSP)</span>
+                  <span class="v-meta-chip group">Grupo (2–3 alumnos)</span>
+                  <span class="v-meta-chip">API OpenAI + Concurrencia</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Adaptar un script asíncrono en Python (<code>asyncio</code> + <code>httpx</code>) con semáforo de concurrencia máxima, <em>timeout</em> y reintentos con <em>backoff</em> para lanzar 5 consultas controladas y comparar tiempos.</p>
+              <ul>
+                <li>Evitar saturar el servidor: limitar a máx. 3–5 peticiones simultáneas.</li>
+                <li>Registrar latencia total por petición y compararla con el rendimiento individual.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa estatal / Andalucía (RD 450/2010):</strong> RA3 (programación concurrente/comunicaciones) y RA4 (consumo de servicios en red).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-12">Abrir actividad 12 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13 CIBER -->
+        <article class="v-step" role="listitem" data-ciclo="ciber">
+          <div class="v-point" tabindex="0">13</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Análisis defensivo de logs de incidentes y bastionado</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge ciber">CE Ciberseguridad · Incidentes (IC) / Bastionado (BRS)</span>
+                  <span class="v-meta-chip group">Grupo (2–3 alumnos)</span>
+                  <span class="v-meta-chip">Open WebUI + RAG</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Correlacionar logs de un incidente simulado (fuerza bruta SSH, caída por OOM Killer en MySQL y errores HTTP 500) apoyándose en la IA local y redactar medidas de contención.</p>
+              <ul>
+                <li>Adaptar el prompt estructurado sobre un extracto real de logs de laboratorio.</li>
+                <li>Contrastar cada recomendación y documentar evidencias en un informe breve.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa estatal (RD 479/2020):</strong> IC (detección, análisis y respuesta ante incidentes) y BRS (plan de securización).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-13">Abrir actividad 13 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14 CIBER -->
+        <article class="v-step" role="listitem" data-ciclo="ciber">
+          <div class="v-point" tabindex="0">14</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Auditoría y bastionado de un Dockerfile multi-etapa</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge ciber">CE Ciberseguridad · Puesta en producción segura (PPS)</span>
+                  <span class="v-meta-chip group">Parejas (2 alumnos)</span>
+                  <span class="v-meta-chip">Docker + Open WebUI</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Partir de un <code>Dockerfile</code> inseguro (ejecutando como <code>root</code> y con imagen pesada) y transformarlo en un despliegue multi-etapa con usuario no privilegiado (UID <code>10001</code>) y <em>healthcheck</em> real.</p>
+              <ul>
+                <li>Comprobar con Open WebUI posibles mejoras y verificar que no introduce paquetes innecesarios como <code>curl</code> en imágenes <em>slim</em>.</li>
+                <li>Documentar la reducción de superficie de ataque antes y después.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa estatal (RD 479/2020):</strong> PPS (prueba, detección y mitigación de vulnerabilidades y despliegue seguro).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-14">Abrir actividad 14 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 15 CIBER -->
+        <article class="v-step" role="listitem" data-ciclo="ciber">
+          <div class="v-point" tabindex="0">15</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Pruebas defensivas de Prompt Injection y protección del sistema</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge ciber">CE Ciberseguridad · Incidentes (IC) / Producción segura (PPS)</span>
+                  <span class="v-meta-chip group">Grupo (2–3 alumnos)</span>
+                  <span class="v-meta-chip">Open WebUI (System Prompt)</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Probar en un entorno controlado cómo un usuario puede intentar saltarse las instrucciones de un asistente (<em>prompt injection</em> básico) y diseñar un <em>system prompt</em> y controles externos que reduzcan el riesgo.</p>
+              <ul>
+                <li>Probar solo sobre un chat de laboratorio propio sin datos reales.</li>
+                <li>Registrar qué ataques funcionaron, por qué el <em>system prompt</em> por sí solo no basta y qué medidas de defensa en profundidad aplican.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa estatal (RD 479/2020):</strong> IC (prevención y concienciación) y PPS (riesgos y mitigación en aplicaciones).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-15">Abrir actividad 15 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 16 SMR / ASIR CPU-ONLY -->
+        <article class="v-step" role="listitem" data-ciclo="smr asir">
+          <div class="v-point" tabindex="0">16</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Monta tu propia IA local en CPU (sin GPU) con Ollama por consola</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge smr">SMR · Aplicaciones web (AW) / ASIR · IAW (IAW)</span>
+                  <span class="v-meta-chip">Individual o parejas</span>
+                  <span class="v-meta-chip">100 % local · Solo CPU</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Instalar Ollama en tu propio equipo (o en Docker solo CPU), descargar un modelo diminuto (~0,9–1,3 GB como <code>qwen2.5:1.5b</code> o <code>qwen2.5-coder:1.5b</code>) y chatear con él directamente desde la terminal.</p>
+              <ul>
+                <li>Medir el consumo de RAM y CPU con <code>ollama ps</code> y <code>free -h</code> / Administrador de tareas.</li>
+                <li>Comparar velocidad y precisión frente al servidor con GPU del centro (<code>172.16.0.20</code>).</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía:</strong> SMR · AW RA1/RA4 (Orden 07/07/2009) · ASIR · IAW RA1 (Orden 19/07/2010).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-16">Abrir actividad 16 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 17 ASIR / DAW / DAM / CIBER API CPU-ONLY -->
+        <article class="v-step" role="listitem" data-ciclo="asir daw dam ciber">
+          <div class="v-point" tabindex="0">17</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Consumir tu IA local en CPU desde la consola con <code>curl</code> y scripts</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge">Transversal · ASIR / DAW / DAM / Ciberseguridad</span>
+                  <span class="v-meta-chip group">Parejas (2 alumnos)</span>
+                  <span class="v-meta-chip">Terminal + API localhost:11434</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Interactuar por consola con tu propio modelo pequeño en CPU usando <code>curl</code> contra <code>http://127.0.0.1:11434</code> (sin depender del servidor del aula), probando <code>temperature</code> y detectando errores típicos de modelos de 1.5B.</p>
+              <ul>
+                <li>Adaptar un script Bash/PowerShell sencillo para enviar preguntas desde terminal y mostrar solo el texto de respuesta.</li>
+                <li>Comparar salidas con <code>temperature: 0.0</code> vs. <code>0.8</code> y verificar un fragmento de código generado.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa:</strong> ASIR · IAW RA1 · DAW · DWES RA7 · DAM · PSP RA4 · CE Ciber · PPS (RD 479/2020).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-17">Abrir actividad 17 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 18 HTML/CSS/JS -->
+        <article class="v-step" role="listitem" data-ciclo="smr daw dam">
+          <div class="v-point" tabindex="0">18</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Mini-chat web sencillo con HTML, CSS y JavaScript</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge daw">SMR (AW) / DAW (DWEC) / DAM</span>
+                  <span class="v-meta-chip">Individual o parejas</span>
+                  <span class="v-meta-chip">HTML + CSS + JS (fetch)</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Crear una única página <code>chat_simple.html</code> con HTML, CSS y JavaScript (<code>fetch</code>) que permita escribir una pregunta, pulsar <em>Enviar</em> y ver la respuesta de tu Ollama local (o LiteLLM con clave virtual).</p>
+              <ul>
+                <li>Personalizar estilos CSS (colores, fuentes, diseño adaptable a móvil) y el <em>system prompt</em>.</li>
+                <li>Mostrar la respuesta de forma segura usando <code>textContent</code>.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía:</strong> DAW · DWEC RA5/RA6 (Orden 16/06/2011) · SMR · AW RA1/RA4 (Orden 07/07/2009).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-18">Abrir actividad 18 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 19 PYTHON -->
+        <article class="v-step" role="listitem" data-ciclo="asir daw dam">
+          <div class="v-point" tabindex="0">19</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Script sencillo en Python para chatear con la IA local</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge">ASIR / DAW / DAM · Python</span>
+                  <span class="v-meta-chip">Individual o parejas</span>
+                  <span class="v-meta-chip">Python + requests</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Partir de un script corto en Python (<code>chat_simple.py</code>) con <code>requests</code> que lee preguntas por consola en un bucle, llama a <code>/v1/chat/completions</code> y muestra la respuesta con gestión básica de errores.</p>
+              <ul>
+                <li>Funciona igual contra Ollama local (<code>127.0.0.1:11434</code>) o contra LiteLLM (<code>172.16.0.20:4000</code>).</li>
+                <li>Adaptar el <em>system prompt</em> para convertirlo en un tutor o traductor técnico.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa:</strong> DAW · DWES RA7 (Orden 16/06/2011) · ASIR · IAW RA1 (Orden 19/07/2010) · DAM · PSP RA4 (RD 450/2010).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-19">Abrir actividad 19 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 20 JAVA -->
+        <article class="v-step" role="listitem" data-ciclo="daw dam">
+          <div class="v-point" tabindex="0">20</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Programa sencillo en Java para consultar la IA local</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge dam">DAW / DAM · Programación (PROG)</span>
+                  <span class="v-meta-chip">Individual o parejas</span>
+                  <span class="v-meta-chip">Java 11+ (HttpClient)</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Usar únicamente la librería estándar de Java 11+ (<code>java.net.http.HttpClient</code>, sin dependencias externas) para enviar una petición POST en JSON a la IA local e imprimir la respuesta por consola.</p>
+              <ul>
+                <li>Compilar y ejecutar con <code>javac ChatLocal.java && java ChatLocal</code>.</li>
+                <li>Escapar correctamente comillas y saltos de línea al construir el JSON y manejar errores HTTP.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa estatal / Andalucía:</strong> PROG (RD 450/2010 y RD 686/2010) · DAW · DWES RA7 · DAM · PSP RA4.</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-20">Abrir actividad 20 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 21 AGENTE HARDWARE Y SERVICIOS -->
+        <article class="v-step" role="listitem" data-ciclo="asir">
+          <div class="v-point" tabindex="0">21</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Agente sencillo de control de recursos hardware y servicios</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge">ASIR · SAD (SAD) / IAW (IAW)</span>
+                  <span class="v-meta-chip group">Grupo (2–3 alumnos)</span>
+                  <span class="v-meta-chip">Agente Python · Solo lectura</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Crear un agente local en Python con <strong>lista blanca de herramientas de solo lectura</strong> (CPU/RAM, disco y estado de servicios) para que la IA elija qué comprobar y redacte un resumen del estado del equipo.</p>
+              <ul>
+                <li>Nunca ejecuta comandos libres generados por la IA: solo funciones Python permitidas.</li>
+                <li>Planificado para 1 h (+ 2.ª hora opcional con alertas por umbral y NEAE).</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa Andalucía (Orden 19/07/2010):</strong> SAD RA2/RA6 · IAW RA1.</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-21">Abrir actividad 21 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 22 AGENTE LOGS -->
+        <article class="v-step" role="listitem" data-ciclo="asir ciber">
+          <div class="v-point" tabindex="0">22</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Agente local de vigilancia y clasificación de logs</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge ciber">ASIR (SAD) / CE Ciberseguridad (IC)</span>
+                  <span class="v-meta-chip group">Parejas (2 alumnos)</span>
+                  <span class="v-meta-chip">Agente Python · Logs locales</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Construir un agente que lea las últimas líneas de un archivo de logs simulado, filtre eventos sospechosos y pida a la IA local clasificar la gravedad (<code>BAJA/MEDIA/ALTA</code>) y proponer pasos de revisión humana.</p>
+              <ul>
+                <li>No aplica bloqueos automáticos: genera un informe estructurado para el administrador.</li>
+                <li>Ideal para entender la diferencia entre alerta real y falso positivo.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa:</strong> ASIR · SAD RA6 (Orden 19/07/2010) · CE Ciber · IC (RD 479/2020).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-22">Abrir actividad 22 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 23 AGENTE DOCKER -->
+        <article class="v-step" role="listitem" data-ciclo="asir daw dam">
+          <div class="v-point" tabindex="0">23</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Agente supervisor de contenedores Docker (solo lectura)</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge daw">ASIR (IAW) / DAW (DWES) / DAM (PSP)</span>
+                  <span class="v-meta-chip group">Grupo (2–3 alumnos)</span>
+                  <span class="v-meta-chip">Agente Python + Docker local</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Conectar un agente sencillo a <code>docker ps</code>, <code>docker stats --no-stream</code> y <code>docker logs --tail 25</code> (solo sobre contenedores permitidos) para diagnosticar caídas o consumos altos en local.</p>
+              <ul>
+                <li>Sin <code>shell=True</code> y sin permisos de borrado ni reinicio automático.</li>
+                <li>Trabaja sobre contenedores de prueba en el equipo o VM del alumno.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa:</strong> ASIR · IAW RA1 · DAW · DWES RA7 · DAM · PSP RA4.</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-23">Abrir actividad 23 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 24 AGENTE AUDITOR DEFENSIVO -->
+        <article class="v-step" role="listitem" data-ciclo="ciber">
+          <div class="v-point" tabindex="0">24</div>
+          <div class="v-card">
+            <div class="v-trigger" tabindex="0">
+              <div class="v-title-group">
+                <h3>Agente auditor con lista blanca, bloqueo y registro de acciones</h3>
+                <div class="v-badges">
+                  <span class="v-module-badge ciber">CE Ciberseguridad · IC / BRS / PPS</span>
+                  <span class="v-meta-chip group">Grupo (2–3 alumnos)</span>
+                  <span class="v-meta-chip">Seguridad de agentes</span>
+                </div>
+              </div>
+              <span class="v-chevron" aria-hidden="true">&#9660;</span>
+            </div>
+            <div class="v-dropdown">
+              <p>Blindar un agente sencillo frente a órdenes peligrosas (<em>prompt injection</em>): validar cada herramienta solicitada contra una lista blanca estricta, bloquear las no autorizadas y registrar todo en <code>auditoria_agente.log</code>.</p>
+              <ul>
+                <li>Probar peticiones legítimas y peticiones prohibidas (ej. <code>rm -rf</code>, <code>cat /etc/shadow</code>).</li>
+                <li>Verificar que ninguna acción fuera de la lista blanca llega a ejecutarse.</li>
+              </ul>
+              <div class="v-ra"><strong>Normativa estatal (RD 479/2020):</strong> IC (incidentes), BRS (bastionado) y PPS (producción segura).</div>
+              <a class="v-link-btn" href="ficha-actividades.html#act-24">Abrir actividad 24 guiada &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="formularios" aria-labelledby="titulo-formularios">
+      <h2 id="titulo-formularios">Formularios de recogida de información</h2>
+      <div class="forms-grid">
+        <article class="form-box alumnado">
+          <h3>Encuesta para el alumnado</h3>
+          <p>Al terminar cualquiera de las actividades, comparte tu experiencia sobre la guía y el funcionamiento de la IA local.</p>
+          <!-- TODO: Sustituir "#" por la URL real del formulario de alumnado -->
+          <a href="#" class="gt-btn violet" target="_blank" rel="noopener noreferrer">Formulario del alumnado &rarr;</a>
+        </article>
+        <article class="form-box profesorado">
+          <h3>Encuesta para el profesorado</h3>
+          <p>Valoración docente de las actividades, ajuste de RA/CE y rendimiento del servidor para la memoria del GT 27401GT076.</p>
+          <!-- TODO: Sustituir "#" por la URL real del formulario de profesorado -->
+          <a href="#" class="gt-btn teal" target="_blank" rel="noopener noreferrer">Formulario del profesorado &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p class="footer-text">GT 27401GT076 · Actividades por ciclo · IES Celia Viñas (Almería) · Curso 2026/2027</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTimelineAll(open) {
+      document.querySelectorAll('.v-step').forEach(function (step) {
+        if (open) step.classList.add('is-open');
+        else step.classList.remove('is-open');
+      });
+    }
+
+    document.querySelectorAll('.v-step .v-trigger, .v-step .v-point').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var step = el.closest('.v-step');
+        if (step) step.classList.toggle('is-open');
+      });
+    });
+
+    var filterButtons = document.querySelectorAll('.filter-btn');
+    var steps = Array.from(document.querySelectorAll('#timeline-gt .v-step'));
+    var statusEl = document.getElementById('filter-status');
+
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.dataset.filter;
+        var count = 0;
+        filterButtons.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        steps.forEach(function (s) {
+          var ciclos = (s.dataset.ciclo || '').split(' ');
+          var show = filter === 'todos' || ciclos.includes(filter);
+          s.hidden = !show;
+          if (show) count++;
+        });
+        statusEl.textContent = filter === 'todos'
+          ? 'Mostrando las ' + count + ' actividades disponibles.'
+          : 'Mostrando ' + count + ' actividad(es) para ' + btn.textContent.replace(/\s*\(\d+\)/, '') + '.';
+      });
+    });
+  </script>
+</body>
+</html>
